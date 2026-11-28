@@ -14,12 +14,14 @@ function App() {
   return (
     <div className="mx-auto max-w-6xl">
       <Header />
-      <Hero />
-      <About />
-      <Experience />
-      <Skills />
-      <Projects />
-      <Contact />
+      <main>
+        <Hero />
+        <About />
+        <Experience />
+        <Skills />
+        <Projects />
+        <Contact />
+      </main>
       <Footer />
       <BackToTop />
     </div>
