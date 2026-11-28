@@ -1,12 +1,19 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 import { Analytics } from '@vercel/analytics/react'
 
-createRoot(document.getElementById('root')).render(
+const root = document.getElementById('root')
+const page = (
   <StrictMode>
     <App />
     <Analytics />
-  </StrictMode>,
+  </StrictMode>
 )
+
+if (root.hasChildNodes()) {
+  hydrateRoot(root, page)
+} else {
+  createRoot(root).render(page)
+}
