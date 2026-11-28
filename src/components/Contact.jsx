@@ -2,38 +2,52 @@ import Input from "./UI/Input";
 import { H2 } from "./UI/Header";
 import Section from "./UI/Section";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { trackEvent } from "../utils/analytics";
 
 export default function Contact() {
   const [status, setStatus] = useState("idle");
   // "idle" | "loading" | "success" | "error"
+  const confirmationRef = useRef(null);
+  const submittingRef = useRef(false);
+
+  useEffect(() => {
+    if (status === "success") confirmationRef.current.focus();
+  }, [status]);
 
   async function handleSubmit(e) {
     e.preventDefault();
+    if (submittingRef.current) return;
+    submittingRef.current = true;
+    setStatus("loading");
 
-    const formData = new FormData(e.target);
+    const form = e.currentTarget;
+    const formData = new FormData(form);
 
-    const response = await fetch("/api/contact", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        name: formData.get("name"),
-        email: formData.get("email"),
-        message: formData.get("message"),
-      }),
-    });
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.get("name"),
+          email: formData.get("email"),
+          message: formData.get("message"),
+        }),
+      });
 
-    const result = await response.json();
+      const result = await response.json();
 
-    if (result.success) {
+      if (!response.ok || !result.success) {
+        setStatus("error");
+        return;
+      }
+      form.reset();
       trackEvent("Contact Form Submitted", { result: "success" });
       setStatus("success");
-      e.target.reset();
-    } else {
+    } catch {
       setStatus("error");
+    } finally {
+      submittingRef.current = false;
     }
   }
 
@@ -83,93 +97,117 @@ export default function Contact() {
           </div>
         </div>
 
-        {status !== "success" && (
-          <form onSubmit={handleSubmit} className="space-y-5">
-            <Input type="text" id="name" label="Name" placeholder="Your name" />
-            <Input
-              type="email"
-              id="email"
-              label="Email"
-              placeholder="your.email@example.com"
-            />
-            <div>
-              <label
-                htmlFor="message"
-                className="mb-2 block text-lg font-semibold text-slate-900"
+        <div>
+          <p role="status" className="sr-only">
+            {status === "loading" && "Sending message."}
+            {status === "success" && "Message sent successfully."}
+          </p>
+          {status !== "success" && (
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <Input
+                type="text"
+                id="name"
+                label="Name"
+                autoComplete="name"
+                placeholder="Your name"
+              />
+              <Input
+                type="email"
+                id="email"
+                label="Email"
+                autoComplete="email"
+                placeholder="your.email@example.com"
+              />
+              <div>
+                <label
+                  htmlFor="message"
+                  className="mb-2 block text-lg font-semibold text-slate-900"
+                >
+                  Message
+                </label>
+                <textarea
+                  className="w-full resize-none rounded-lg bg-slate-100 px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-theme focus:ring-4 focus:ring-theme/20"
+                  id="message"
+                  name="message"
+                  rows="5"
+                  placeholder="How can I help?"
+                  required
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                disabled={status === "loading"}
+                className="w-full rounded-lg bg-theme px-6 py-3 font-semibold text-white transition hover:cursor-pointer hover:bg-theme-hover hover:underline focus:outline-none focus:ring-4 focus:ring-theme/30 active:bg-theme-dark active:text-white"
               >
-                Message
-              </label>
-              <textarea
-                className="w-full resize-none rounded-lg bg-slate-100 px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-theme focus:ring-4 focus:ring-theme/20"
-                id="message"
-                name="message"
-                rows="5"
-                placeholder="How can I help?"
-                required
-              ></textarea>
-            </div>
+                {status === "loading" ? "Sending..." : "Send message"}
+              </button>
 
-            <button
-              type="submit"
-              disabled={status === "loading"}
-              className="w-full rounded-lg bg-theme px-6 py-3 font-semibold text-white transition hover:cursor-pointer hover:bg-theme-hover hover:underline focus:outline-none focus:ring-4 focus:ring-theme/30 active:bg-theme-dark active:text-white"
-            >
-              {status === "loading" ? "Sending..." : "Send message"}
-            </button>
-
-            {status === "error" && (
-              <p className="text-red-500">
-                Something went wrong. Please try again.
+              <p
+                role="alert"
+                className={status === "error" ? "text-red-500" : "sr-only"}
+              >
+                {status === "error" &&
+                  "Something went wrong. Please try again."}
               </p>
-            )}
-          </form>
-        )}
+            </form>
+          )}
 
-        {status === "success" && (
-          <div className="inset-0 flex flex-col items-center justify-center bg-white/90 text-center p-6">
-            <h2 className="text-xl font-bold text-green-600">
-              Message sent successfully
-            </h2>
+          {status === "success" && (
+            <div className="inset-0 flex flex-col items-center justify-center bg-white/90 text-center p-6">
+              <h3
+                ref={confirmationRef}
+                tabIndex={-1}
+                className="text-xl font-bold text-green-600"
+              >
+                Message sent successfully
+              </h3>
 
-            <p className="mt-2 text-slate-600">
-              Thanks — I’ll get back to you soon.
-            </p>
+              <p className="mt-2 text-slate-600">
+                Thanks — I’ll get back to you soon.
+              </p>
 
-            {/* Animated tick */}
-            <div className="w-10 h-10 mt-4">
-              <svg viewBox="0 0 52 52" className="w-full h-full">
-                <circle
-                  cx="26"
-                  cy="26"
-                  r="25"
-                  fill="none"
-                  stroke="#22c55e"
-                  strokeWidth="3"
-                  className="opacity-0 animate-fade-in"
-                />
+              {/* Animated tick */}
+              <div className="w-10 h-10 mt-4">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 52 52"
+                  className="w-full h-full"
+                >
+                  <circle
+                    cx="26"
+                    cy="26"
+                    r="25"
+                    fill="none"
+                    stroke="#22c55e"
+                    strokeWidth="3"
+                    className="opacity-0 animate-fade-in"
+                  />
 
-                <path
-                  d="M14 27 L22 35 L38 18"
-                  fill="none"
-                  stroke="#22c55e"
-                  strokeWidth="4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeDasharray="50"
-                  strokeDashoffset="50"
-                  className="animate-draw"
-                />
-              </svg>
+                  <path
+                    d="M14 27 L22 35 L38 18"
+                    fill="none"
+                    stroke="#22c55e"
+                    strokeWidth="4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeDasharray="50"
+                    strokeDashoffset="50"
+                    className="animate-draw"
+                  />
+                </svg>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setStatus("idle")}
+                className="mt-6 underline hover:cursor-pointer"
+              >
+                Send another message
+              </button>
             </div>
-
-            <button
-              onClick={() => setStatus("idle")}
-              className="mt-6 underline hover:cursor-pointer"
-            >
-              Send another message
-            </button>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </Section>
   );

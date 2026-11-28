@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { trackEvent } from "../utils/analytics";
 
 function ArrowIcon({ direction }) {
@@ -20,7 +20,13 @@ export default function ProjectGallery({ media, title }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [reduceMotion, setReduceMotion] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+
+  const dialogRef = useRef(null);
+  const closeButtonRef = useRef(null);
+  const openerRef = useRef(null);
+
   const activeItem = media[activeIndex];
+  const isVideo = activeItem.type === "video";
   const hasMultipleItems = media.length > 1;
 
   useEffect(() => {
@@ -38,16 +44,11 @@ export default function ProjectGallery({ media, title }) {
   useEffect(() => {
     if (!lightboxOpen) return;
 
-    const closeOnEscape = (event) => {
-      if (event.key === "Escape") setLightboxOpen(false);
-    };
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", closeOnEscape);
 
     return () => {
       document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", closeOnEscape);
     };
   }, [lightboxOpen]);
 
@@ -70,13 +71,21 @@ export default function ProjectGallery({ media, title }) {
     });
   }
 
-  function openLightbox() {
+  function openLightbox(event) {
+    openerRef.current = event.currentTarget;
+    dialogRef.current.showModal();
+    closeButtonRef.current.focus();
     setLightboxOpen(true);
     trackEvent("Gallery Media Enlarged", {
       project: title,
       media: activeItem.caption || `Media ${activeIndex + 1}`,
       type: activeItem.type,
     });
+  }
+
+  function handleLightboxClose() {
+    setLightboxOpen(false);
+    openerRef.current?.focus();
   }
 
   return (
@@ -91,20 +100,8 @@ export default function ProjectGallery({ media, title }) {
           <span className="h-2 w-2 rounded-full bg-emerald-400" />
         </div>
 
-        <div
-          className="group relative aspect-[36/25] cursor-zoom-in overflow-hidden bg-slate-950 transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme active:brightness-90"
-          onClick={openLightbox}
-          role="button"
-          tabIndex="0"
-          aria-label={`Enlarge ${activeItem.caption || title}`}
-          onKeyDown={(event) => {
-            if (event.key === "Enter" || event.key === " ") {
-              event.preventDefault();
-              openLightbox();
-            }
-          }}
-        >
-          {activeItem.type === "video" ? (
+        <div className="relative aspect-[36/25] overflow-hidden bg-slate-950">
+          {isVideo && (
             <video
               key={activeItem.src}
               className="h-full w-full object-contain"
@@ -118,23 +115,38 @@ export default function ProjectGallery({ media, title }) {
               preload="metadata"
               aria-label={activeItem.alt}
             />
-          ) : (
-            <img
-              key={activeItem.src}
-              src={activeItem.src}
-              alt={activeItem.alt}
-              className="h-full w-full object-contain"
-            />
           )}
+
+          <button
+            type="button"
+            onClick={openLightbox}
+            aria-label={`Enlarge ${activeItem.alt || activeItem.caption || title}`}
+            aria-haspopup="dialog"
+            className={`group absolute cursor-zoom-in focus-visible:outline-2 focus-visible:outline-white ${
+              isVideo
+                ? "right-2 top-2 rounded-full focus-visible:outline-offset-2"
+                : "inset-0 w-full focus-visible:-outline-offset-4"
+            }`}
+          >
+            {!isVideo && (
+              <img
+                src={activeItem.src}
+                alt=""
+                className="h-full w-full object-contain transition group-hover:brightness-95"
+              />
+            )}
+            <span
+              className={`block rounded-full bg-slate-950/85 px-3 py-2 text-sm font-medium text-white group-hover:bg-theme ${isVideo ? "" : "absolute right-2 top-2"}`}
+            >
+              Enlarge
+            </span>
+          </button>
 
           {hasMultipleItems && (
             <>
               <button
                 type="button"
-                onClick={(event) => {
-                  event.stopPropagation();
-                  showPrevious();
-                }}
+                onClick={showPrevious}
                 aria-label={`Show previous ${title} media`}
                 className="absolute left-2 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-theme/75 text-white shadow transition hover:bg-theme hover:cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-95"
               >
@@ -142,10 +154,7 @@ export default function ProjectGallery({ media, title }) {
               </button>
               <button
                 type="button"
-                onClick={(event) => {
-                  event.stopPropagation();
-                  showNext();
-                }}
+                onClick={showNext}
                 aria-label={`Show next ${title} media`}
                 className="absolute right-2 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-theme/75 text-white shadow transition hover:bg-theme hover:cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-95"
               >
@@ -198,27 +207,27 @@ export default function ProjectGallery({ media, title }) {
         </div>
       )}
 
-      {lightboxOpen && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/95 p-3 sm:p-8"
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${title} media viewer`}
-          onClick={() => setLightboxOpen(false)}
+      <dialog
+        ref={dialogRef}
+        className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none items-center justify-center bg-slate-950/95 p-3 open:flex sm:p-8"
+        aria-label={`${title} media viewer`}
+        onClose={handleLightboxClose}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+      >
+        <button
+          type="button"
+          ref={closeButtonRef}
+          onClick={() => dialogRef.current.close()}
+          className="absolute right-4 top-4 z-10 grid h-11 w-11 place-items-center rounded-full bg-theme/15 text-2xl text-white transition hover:bg-theme/95 hover:cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-95 active:bg-white/20"
+          aria-label="Close enlarged media"
         >
-          <button
-            type="button"
-            onClick={() => setLightboxOpen(false)}
-            className="absolute right-4 top-4 z-10 grid h-11 w-11 place-items-center rounded-full bg-theme/15 text-2xl text-white transition hover:bg-theme/95 hover:cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-95 active:bg-white/20"
-            aria-label="Close enlarged media"
-          >
-            ×
-          </button>
+          ×
+        </button>
 
-          <figure
-            className="flex max-h-full w-full max-w-7xl flex-col items-center"
-            onClick={(event) => event.stopPropagation()}
-          >
+        {lightboxOpen && (
+          <figure className="flex max-h-full w-full max-w-7xl flex-col items-center">
             <div className="relative flex min-h-0 w-full flex-1 items-center justify-center">
               {activeItem.type === "video" ? (
                 <video
@@ -268,8 +277,8 @@ export default function ProjectGallery({ media, title }) {
               </figcaption>
             )}
           </figure>
-        </div>
-      )}
+        )}
+      </dialog>
     </div>
   );
 }
