@@ -22,7 +22,7 @@ export default function BackToTop() {
       type="button"
       onClick={returnToTop}
       aria-label="Return to top"
-      className={`fixed bottom-5 right-5 z-40 grid h-12 w-12 place-items-center rounded-full bg-theme text-white shadow-lg transition duration-200 hover:bg-theme-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-dark active:scale-95 active:bg-theme-dark active:text-white sm:bottom-6 sm:right-6 ${
+      className={`fixed bottom-5 right-5 z-40 grid h-12 w-12 place-items-center rounded-full bg-theme text-white shadow-lg transition duration-200 hover:bg-theme-hover hover:cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-dark active:scale-95 active:bg-theme-dark active:text-white sm:bottom-6 sm:right-6 ${
         visible
           ? "translate-y-0 opacity-100"
           : "pointer-events-none translate-y-3 opacity-0"

@@ -47,7 +47,11 @@ export default function About() {
         </p>
       </div>
       <div className="order-1 m-auto flex w-full max-w-60 flex-col gap-4 sm:order-none sm:col-start-2 sm:row-start-2 sm:m-0 md:max-w-90">
-        <img src={profileImage} alt="Profile" className="h-auto w-full" />
+        <img
+          src={profileImage}
+          alt="A photo of Martyn Roberts"
+          className="h-auto w-full"
+        />
       </div>
     </Section>
   );
