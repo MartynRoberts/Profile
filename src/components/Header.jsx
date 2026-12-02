@@ -8,7 +8,7 @@ const navigation = [
   ["Contact", "#contact"],
 ];
 
-export default function Header() {
+export default function Header({ homePrefix = "" }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleRef = useRef(null);
 
@@ -60,7 +60,7 @@ export default function Header() {
           <ul className="flex items-center gap-8 text-base font-light text-slate-900">
             {navigation.map(([label, href]) => (
               <li key={href}>
-                <a className="underline-offset-4 hover:underline" href={href}>
+                <a className="underline-offset-4 hover:underline" href={homePrefix + href}>
                   {label}
                 </a>
               </li>
@@ -80,7 +80,7 @@ export default function Header() {
             <li key={href}>
               <a
                 className="block rounded-lg px-3 py-3 transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-theme"
-                href={href}
+                href={homePrefix + href}
                 onClick={() => setMenuOpen(false)}
               >
                 {label}

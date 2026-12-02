@@ -7,7 +7,7 @@ import { Analytics } from '@vercel/analytics/react'
 const root = document.getElementById('root')
 const page = (
   <StrictMode>
-    <App />
+    <App pathname={window.location.pathname} />
     <Analytics />
   </StrictMode>
 )

@@ -3,6 +3,7 @@ import Section from "./UI/Section";
 import ProjectGallery from "./ProjectGallery";
 import { useEffect, useRef } from "react";
 import { trackEvent } from "../utils/analytics";
+import { caseStudyAction } from "../data/caseStudies";
 
 function ExternalLinkIcon() {
   return (
@@ -78,6 +79,7 @@ const projects = [
       },
     ],
     title: "Transfer Dashboard",
+    caseStudyPath: "/projects/transfer-dashboard",
     link: "https://football-transfer-dashboard.vercel.app/",
     repo: "https://github.com/MartynRoberts/football-transfer-dashboard",
     caseStudy:
@@ -134,6 +136,7 @@ const projects = [
       },
     ],
     title: "MiniStore",
+    caseStudyPath: "/projects/ministore",
     link: "https://ministore-eight.vercel.app/",
     repo: "https://github.com/MartynRoberts/ministore",
     caseStudy: "https://github.com/MartynRoberts/ministore#readme",
@@ -205,6 +208,9 @@ export default function Projects() {
 
                 <div className="min-w-0 flex-1">
                   <div className="mt-4 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 sm:flex sm:flex-wrap lg:mt-0">
+                    <a href={project.caseStudyPath} className={caseStudyAction}>
+                      View case study
+                    </a>
                     <a
                       href={project.link}
                       target="_blank"
@@ -214,7 +220,7 @@ export default function Projects() {
                           project: project.title,
                         })
                       }
-                      className="inline-flex min-w-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-theme px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-theme-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-dark active:scale-[0.98] active:bg-theme-dark active:text-white"
+                      className="inline-flex min-w-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 transition hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-dark"
                     >
                       View live project
                       <ExternalLinkIcon />

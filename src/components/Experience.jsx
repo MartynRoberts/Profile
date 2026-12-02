@@ -1,12 +1,14 @@
 import logoMap from "../data/brandLogos";
 import { H2 } from "./UI/Header";
 import Section from "./UI/Section";
+import { caseStudyAction } from "../data/caseStudies";
 
 const roles = [
   {
     logo: "logo_jd.jpg",
     title: "Senior Front-End Developer",
     company: "JD Outdoor",
+    caseStudyPath: "/projects/master-site",
     dates: "Jul 2023 - 2026",
     duration: "3 yrs",
     location: "Bury (hybrid)",
@@ -145,6 +147,11 @@ export default function Experience() {
                       </li>
                     ))}
                   </ul>
+                  {role.caseStudyPath && (
+                    <a href={role.caseStudyPath} className={`mt-6 ${caseStudyAction}`}>
+                      View Master Site case study
+                    </a>
+                  )}
                   {role.technologies && (
                     <div className="mt-6">
                       <div className="flex flex-wrap gap-2">

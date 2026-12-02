@@ -1,15 +1,14 @@
 import { trackEvent } from "../utils/analytics";
+import { H1 } from "./UI/Header";
 
 export default function Hero() {
   return (
     <section className="px-5 py-12 text-slate-900 sm:px-6 sm:py-20 lg:py-28">
       <div className="max-w-4xl">
         <p className="mb-4 font-serif text-sm font-medium uppercase tracking-[0.18em] text-theme sm:text-base">
-          Building accessible, data-rich React applications.
+          Building accessible, data-rich React applications
         </p>
-        <h1 className="font-serif text-[2.125rem] font-light leading-[1.22] tracking-tight sm:text-5xl sm:leading-tight lg:text-6xl">
-          Martyn Roberts, Front-End Developer
-        </h1>
+        <H1>Martyn Roberts, Front-End Developer</H1>
         <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:mt-6 sm:text-xl sm:leading-8">
           I create responsive, maintainable web experiences that turn complex
           requirements and data into clear, intuitive interfaces.
