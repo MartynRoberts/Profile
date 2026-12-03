@@ -24,59 +24,28 @@ export const caseStudies = [
     slug: "transfer-dashboard",
     title: "Transfer Dashboard",
     summary:
-      "Making football transfer data easy to explore across clubs, leagues and seasons.",
-    scope: "Personal project · Full-stack development",
+      "A full-stack analytics app for exploring transfers, squad valuations and club spending across Europe’s top five leagues.",
+    scope: "Personal project / Full-stack development",
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Recharts"],
     live: "https://football-transfer-dashboard.vercel.app/",
     source: "https://github.com/MartynRoberts/football-transfer-dashboard",
     images: [
       {
+        type: "image",
         src: "/projects/transfer-dashboard/case-study-desktop.jpg",
         alt: "Latest transfers shown as a table with clubs, fee, valuation and rating columns",
-        caption: "Desktop · Scan fees and valuations across rows",
+        caption: "Desktop",
         width: 1440,
         height: 900,
       },
       {
+        type: "image",
         src: "/projects/transfer-dashboard/case-study-mobile.jpg",
         alt: "Latest transfers shown as individually labelled cards on a phone-sized screen",
-        caption: "Mobile · Read each transfer with its field labels",
+        caption: "Mobile",
         width: 390,
         height: 844,
       },
-    ],
-    flow: [
-      "Football data API",
-      "Staged imports",
-      "PostgreSQL via Prisma",
-      "Next.js dashboard",
-    ],
-    sections: [
-      [
-        "From a football interest to a usable dashboard",
-        "I wanted to show that I could build a data-rich web app that still felt easy to use. Football analytics gave me a subject I already cared about and a set of familiar questions to design around: who moved, what did the club pay, and how did the fee compare with the player's valuation? The dashboard brings those questions together across Europe's top five leagues.",
-      ],
-      [
-        "Build the dataset in stages",
-        "The import starts with leagues and clubs, then uses first-team squads to establish player records. Later stages enrich those records with transfers, market values, injuries and playing statistics. A transfer involving an in-scope club can retain an out-of-scope club as a minimal reference, so the move still has both sides when the data provides them.",
-        "Derived player metrics run after the source imports. Prisma upserts and season-specific sync markers let selected stages be rerun without starting the entire import over. The upstream service is the community Transfermarkt API, which can run in Docker during bulk imports. The imported records support the app's queries and comparisons.",
-      ],
-      [
-        "Compare fees with valuations",
-        "A rating uses the transfer fee divided by the recorded market value. A zero fee with a positive valuation receives the highest rating. A missing fee or a missing or non-positive valuation leaves the transfer unrated. The associated percentage difference tells readers how far the fee was above or below the valuation. This is a comparison with a recorded estimate. Wages, contract terms and how a player performs after the move are outside that calculation.",
-      ],
-      [
-        "Model two football calendars",
-        "Transfer activity can start for an incoming season while the playing statistics still describe the previous one. Separate selectors let summer transfers use the incoming season while squad and performance views use the current playing season. The implementation explicitly models that transition, avoiding an early switch to an empty set of playing statistics.",
-      ],
-      [
-        "Keep context on small screens",
-        "Desktop users can compare columns across many transfers. On small screens, CSS presents the same table rows as stacked cards, with a visible label beside each field. The markup retains the table roles and scoped headers, while mobile-only duplicate labels are hidden from assistive technology. Player and club links are available in both layouts.",
-      ],
-      [
-        "Quality and limitations",
-        "The repository includes business-rule tests, responsive markup tests and automated accessibility checks for selected components. The homepage, league index and alphabetical player browse routes declare 60-second revalidation. That controls when a page can be regenerated. The underlying records still depend on source coverage and on when the import stages were last run.",
-      ],
     ],
   },
   {
@@ -130,7 +99,7 @@ export const caseStudies = [
   },
   {
     slug: "master-site",
-    title: "Master Site framework · JD Outdoor",
+    title: "Master Site framework / JD Outdoor",
     summary:
       "A shared ecommerce frontend I created at JD Outdoor and rolled out across seven retail brands.",
     scope: "Senior Front-End Developer · JD Outdoor",

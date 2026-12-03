@@ -1,32 +1,11 @@
+import TechnologyTags from "./UI/TechnologyTags";
+import { ExternalLinkIcon } from "./UI/ExternalLink";
 import { H2 } from "./UI/Header";
 import Section from "./UI/Section";
 import ProjectGallery from "./ProjectGallery";
 import { useEffect, useRef } from "react";
 import { trackEvent } from "../utils/analytics";
 import { caseStudyAction } from "../data/caseStudies";
-
-function ExternalLinkIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 20 20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      className="h-4 w-4"
-    >
-      <path
-        d="M11 4h5v5M16 4l-7 7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M14 11v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
 
 function GitHubIcon() {
   return (
@@ -246,18 +225,7 @@ export default function Projects() {
                     ))}
                   </ul>
                   {project.technologies && (
-                    <div className="mt-5 sm:mt-6">
-                      <div className="flex flex-wrap gap-2">
-                        {project.technologies.map((tech, index) => (
-                          <span
-                            key={index}
-                            className="rounded-full border px-3 py-1.5 text-sm sm:px-4 sm:py-2"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
+                    <TechnologyTags stack={project.technologies} />
                   )}
                 </div>
               </div>

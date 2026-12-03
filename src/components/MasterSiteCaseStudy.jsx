@@ -1,3 +1,11 @@
+import TechnologyTags from "./UI/TechnologyTags";
+import {
+  CaseStudyBackLink,
+  CaseStudyContents,
+  CaseStudyEyebrow,
+  CaseStudyFacts,
+  CaseStudySectionLabel,
+} from "./CaseStudyUI";
 import { H1, H2 } from "./UI/Header";
 import Section from "./UI/Section";
 import GalleryViewer, { GalleryZoomIcon } from "./GalleryViewer";
@@ -5,8 +13,6 @@ import GalleryViewer, { GalleryZoomIcon } from "./GalleryViewer";
 const panel = "min-w-0 rounded-xl border border-slate-200 bg-white p-5 sm:p-6";
 const split = "grid gap-6 md:grid-cols-2 lg:gap-10";
 const sectionClass = "border-t border-slate-200";
-const link =
-  "font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-theme-dark";
 const themePanel = "rounded-xl bg-theme-deep text-theme-soft";
 const diagramNode =
   "rounded-lg border border-theme-soft/25 bg-theme-soft/8 p-4";
@@ -18,19 +24,6 @@ const sections = [
   ["core", "Core framework"],
   ["storefronts", "Storefronts"],
 ];
-
-const sectionNumber = (index) => String(index + 1).padStart(2, "0");
-
-function SectionLabel({ id }) {
-  const index = sections.findIndex(([sectionId]) => sectionId === id);
-  const [, label] = sections[index];
-
-  return (
-    <p className="mb-3 font-serif text-sm font-medium uppercase tracking-widest text-theme">
-      {sectionNumber(index)} / {label}
-    </p>
-  );
-}
 
 const scope = [
   [
@@ -141,7 +134,7 @@ function StorefrontImage({ image, featured = false, onEnlarge }) {
           <span className="size-1.5 rounded-full bg-theme" />
           <span className="size-1.5 rounded-full bg-theme" />
         </span>
-        <span className="text-sm font-semibold text-theme">{image.brand}</span>
+        <span className="text-sm font-semibold">{image.brand}</span>
       </figcaption>
       <button
         type="button"
@@ -205,14 +198,10 @@ export default function MasterSiteCaseStudy({ study, children }) {
   return (
     <article className="text-slate-600">
       <header className="px-6 pt-8 sm:pt-12">
-        <a className={link} href="/#experience">
-          ← Back to experience
-        </a>
+        <CaseStudyBackLink experience />
         <div className={`mt-10 ${split} items-center pb-10 sm:mt-14 sm:pb-14`}>
           <div className="min-w-0">
-            <p className="mb-4 font-serif text-sm font-medium uppercase text-theme">
-              {study.title}
-            </p>
+            <CaseStudyEyebrow>{study.title}</CaseStudyEyebrow>
             <H1 className="text-slate-900">
               One framework.
               <br />
@@ -227,56 +216,24 @@ export default function MasterSiteCaseStudy({ study, children }) {
             <p className="mt-4 text-sm font-semibold text-slate-700">
               {study.scope}
             </p>
-            <ul aria-label="Technologies" className="mt-5 flex flex-wrap gap-2">
-              {study.stack.map((technology) => (
-                <li
-                  key={technology}
-                  className="rounded-md border border-slate-300 px-2.5 py-1 font-serif text-xs"
-                >
-                  {technology}
-                </li>
-              ))}
-            </ul>
+            <TechnologyTags stack={study.stack} />
           </div>
           <ArchitectureDiagram images={study.images} />
         </div>
-        <dl className="grid divide-y divide-slate-200 border-y border-slate-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          {[
+        <CaseStudyFacts
+          facts={[
             ["Rollout", "7 retail brands"],
             ["Shared core", "Reusable commerce templates"],
             ["Per theme", "Configuration and asset builds"],
-          ].map(([label, value]) => (
-            <div key={label} className="px-3 py-4 sm:p-5">
-              <dt className="text-sm text-slate-700">{label}</dt>
-              <dd className="mt-1 text-lg font-bold text-slate-950 sm:text-xl">
-                {value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <nav
-          aria-label="On this page"
-          className="flex flex-wrap gap-x-5 gap-y-1 py-2 mt-10"
-        >
-          {sections.map(([id, label], index) => (
-            <a
-              key={id}
-              href={`#${id}`}
-              className={`inline-flex min-h-11 items-center gap-1.5 text-sm ${link}`}
-            >
-              <span aria-hidden="true" className="font-serif">
-                {sectionNumber(index)}
-              </span>
-              {label}
-            </a>
-          ))}
-        </nav>
+          ]}
+        />
+        <CaseStudyContents sections={sections} />
       </header>
 
       <Section id="architecture" className={sectionClass}>
         <div className={split}>
           <div>
-            <SectionLabel id="architecture" />
+            <CaseStudySectionLabel sections={sections} id="architecture" />
             <H2 className="mb-4 text-black! text-left!">
               Centralised templates. Independent brand themes.
             </H2>
@@ -336,7 +293,7 @@ export default function MasterSiteCaseStudy({ study, children }) {
       </Section>
 
       <Section id="configuration" className={sectionClass}>
-        <SectionLabel id="configuration" />
+        <CaseStudySectionLabel sections={sections} id="configuration" />
         <H2 className="mb-4 text-black! text-left!">
           Shared defaults, selective overrides
         </H2>
@@ -392,7 +349,7 @@ export default function MasterSiteCaseStudy({ study, children }) {
       </Section>
 
       <Section id="build" className={sectionClass}>
-        <SectionLabel id="build" />
+        <CaseStudySectionLabel sections={sections} id="build" />
         <H2 className="mb-4 text-black! text-left!">
           One build workflow for every site
         </H2>
@@ -431,7 +388,7 @@ export default function MasterSiteCaseStudy({ study, children }) {
       </Section>
 
       <Section id="core" className={sectionClass}>
-        <SectionLabel id="core" />
+        <CaseStudySectionLabel sections={sections} id="core" />
         <H2 className="mb-4 text-black! text-left!">
           What the shared frontend covered
         </H2>
@@ -450,7 +407,7 @@ export default function MasterSiteCaseStudy({ study, children }) {
       </Section>
 
       <Section id="storefronts" className={sectionClass}>
-        <SectionLabel id="storefronts" />
+        <CaseStudySectionLabel sections={sections} id="storefronts" />
         <H2 className="mb-4 text-black! text-left!">
           Master Site in production
         </H2>

@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --color-theme: #55a178;
-  --color-theme-hover: #478b67;
+  --color-theme: #45825f;
+  --color-theme-hover: #337753;
   --color-theme-dark: #326a4c;
   --color-theme-soft: #e8f3ed;
   --color-theme-deep: #192a22;
@@ -25,7 +25,8 @@
 }
 
 .font-serif {
-  font-family: "Cascadia Code", "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-family:
+    "Cascadia Code", "Cascadia Mono", Consolas, "Courier New", monospace;
 }
 
 .font-sans-serif {
@@ -57,6 +58,60 @@ html {
   }
   to {
     opacity: 1;
+  }
+}
+
+@keyframes score-bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes score-bar-amber {
+  from {
+    background-color: var(--color-red-400);
+  }
+
+  to {
+    background-color: var(--color-amber-400);
+  }
+}
+
+@keyframes score-bar-green {
+  from {
+    background-color: var(--color-amber-400);
+  }
+
+  to {
+    background-color: var(--color-theme);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .score-bar-animate {
+    --score-duration: 1.4s;
+    background-color: var(--color-red-400);
+    animation:
+      score-bar-grow var(--score-duration) linear,
+      var(--score-bar-amber, none),
+      var(--score-bar-green, none);
+  }
+
+  .score-bar-animate[data-score-band="50"],
+  .score-bar-animate[data-score-band="90"] {
+    --score-bar-amber: score-bar-amber
+      calc(var(--score-duration) * 25 / var(--score)) linear
+      calc(var(--score-duration) * 25 / var(--score)) forwards;
+  }
+
+  .score-bar-animate[data-score-band="90"] {
+    --score-bar-green: score-bar-green
+      calc(var(--score-duration) * 20 / var(--score)) linear
+      calc(var(--score-duration) * 70 / var(--score)) forwards;
   }
 }
 

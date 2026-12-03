@@ -1,6 +1,12 @@
-﻿import { caseStudies, caseStudyAction } from "../data/caseStudies";
-
+import TechnologyTags from "./UI/TechnologyTags";
+import ExternalLink from "./UI/ExternalLink";
+import { caseStudies } from "../data/caseStudies";
+import {
+  CaseStudyBackLink,
+  CaseStudyProjectLinks,
+} from "./CaseStudyUI";
 import MasterSiteCaseStudy from "./MasterSiteCaseStudy";
+import TransferDashboardCaseStudy from "./TransferDashboardCaseStudy";
 import { H1, H2 } from "./UI/Header";
 
 const textLink =
@@ -20,9 +26,9 @@ function ProjectImage({ image, eager }) {
       />
       <figcaption className="px-4 py-3 text-sm text-slate-700">
         {image.href ? (
-          <a href={image.href} className={textLink}>
+          <ExternalLink href={image.href} className={textLink}>
             {image.caption}
-          </a>
+          </ExternalLink>
         ) : (
           image.caption
         )}
@@ -63,12 +69,18 @@ export default function CaseStudy({ study }) {
     );
   }
 
+  if (study.slug === "transfer-dashboard") {
+    return (
+      <TransferDashboardCaseStudy study={study}>
+        <CaseStudyNavigation study={study} />
+      </TransferDashboardCaseStudy>
+    );
+  }
+
   return (
     <article className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-16">
       <header className="mb-8 max-w-3xl">
-        <a className={textLink} href="/#projects">
-          ← Back to projects
-        </a>
+        <CaseStudyBackLink />
         <H1 className="mt-6 text-slate-900">{study.title}</H1>
         <p className="mt-4 text-xl leading-relaxed text-slate-700">
           {study.summary}
@@ -76,25 +88,9 @@ export default function CaseStudy({ study }) {
         <p className="mt-4 text-sm font-semibold text-slate-700">
           {study.scope}
         </p>
-        <ul aria-label="Technologies" className="mt-3 flex flex-wrap gap-2">
-          {study.stack.map((technology) => (
-            <li
-              key={technology}
-              className="rounded-full border border-slate-300 px-3 py-1 text-sm"
-            >
-              {technology}
-            </li>
-          ))}
-        </ul>
+        <TechnologyTags stack={study.stack} />
         {study.live && (
-          <div className="mt-5 flex flex-wrap items-center gap-4">
-            <a href={study.live} className={caseStudyAction}>
-              View live project
-            </a>
-            <a href={study.source} className={textLink}>
-              View source
-            </a>
-          </div>
+          <CaseStudyProjectLinks live={study.live} source={study.source} />
         )}
       </header>
 
@@ -119,12 +115,10 @@ export default function CaseStudy({ study }) {
                 {paragraph}
               </p>
             ))}
-            {index === (study.slug === "ministore" ? 2 : 1) && (
+            {index === 2 && (
               <figure className="rounded-xl bg-theme-deep p-4 text-theme-soft">
                 <figcaption className="mb-3 text-sm font-semibold text-white">
-                  {study.slug === "ministore"
-                    ? "Checkout flow"
-                    : "How the pieces fit together"}
+                  Checkout flow
                 </figcaption>
                 <ol className="grid list-decimal gap-2 pl-6 text-sm sm:flex sm:flex-wrap sm:gap-x-8">
                   {study.flow.map((step) => (

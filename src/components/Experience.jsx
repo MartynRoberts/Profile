@@ -1,3 +1,4 @@
+import TechnologyTags from "./UI/TechnologyTags";
 import logoMap from "../data/brandLogos";
 import { H2 } from "./UI/Header";
 import Section from "./UI/Section";
@@ -153,18 +154,7 @@ export default function Experience() {
                     </a>
                   )}
                   {role.technologies && (
-                    <div className="mt-6">
-                      <div className="flex flex-wrap gap-2">
-                        {role.technologies.map((tech, index) => (
-                          <span
-                            key={index}
-                            className="text-sm rounded-full px-4 py-2 text-md border"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
+                    <TechnologyTags stack={role.technologies} />
                   )}
                 </div>
               </div>
