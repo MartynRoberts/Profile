@@ -1,5 +1,11 @@
 {
+  "cleanUrls": true,
   "redirects": [
+    {
+      "source": "/projects/aurora",
+      "destination": "/projects/master-site",
+      "permanent": true
+    },
     {
       "source": "/cv",
       "destination": "/",

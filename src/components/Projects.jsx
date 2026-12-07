@@ -1,31 +1,11 @@
+import TechnologyTags from "./UI/TechnologyTags";
+import { ExternalLinkIcon } from "./UI/ExternalLink";
 import { H2 } from "./UI/Header";
 import Section from "./UI/Section";
 import ProjectGallery from "./ProjectGallery";
 import { useEffect, useRef } from "react";
 import { trackEvent } from "../utils/analytics";
-
-function ExternalLinkIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 20 20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      className="h-4 w-4"
-    >
-      <path
-        d="M11 4h5v5M16 4l-7 7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M14 11v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
+import { caseStudyAction } from "../data/caseStudies";
 
 function GitHubIcon() {
   return (
@@ -78,6 +58,7 @@ const projects = [
       },
     ],
     title: "Transfer Dashboard",
+    caseStudyPath: "/projects/transfer-dashboard",
     link: "https://football-transfer-dashboard.vercel.app/",
     repo: "https://github.com/MartynRoberts/football-transfer-dashboard",
     caseStudy:
@@ -134,6 +115,7 @@ const projects = [
       },
     ],
     title: "MiniStore",
+    caseStudyPath: "/projects/ministore",
     link: "https://ministore-eight.vercel.app/",
     repo: "https://github.com/MartynRoberts/ministore",
     caseStudy: "https://github.com/MartynRoberts/ministore#readme",
@@ -205,6 +187,9 @@ export default function Projects() {
 
                 <div className="min-w-0 flex-1">
                   <div className="mt-4 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 sm:flex sm:flex-wrap lg:mt-0">
+                    <a href={project.caseStudyPath} className={caseStudyAction}>
+                      View case study
+                    </a>
                     <a
                       href={project.link}
                       target="_blank"
@@ -214,7 +199,7 @@ export default function Projects() {
                           project: project.title,
                         })
                       }
-                      className="inline-flex min-w-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-theme px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-theme-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-dark active:scale-[0.98] active:bg-theme-dark active:text-white"
+                      className="inline-flex min-w-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 transition hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-dark"
                     >
                       View live project
                       <ExternalLinkIcon />
@@ -240,18 +225,7 @@ export default function Projects() {
                     ))}
                   </ul>
                   {project.technologies && (
-                    <div className="mt-5 sm:mt-6">
-                      <div className="flex flex-wrap gap-2">
-                        {project.technologies.map((tech, index) => (
-                          <span
-                            key={index}
-                            className="rounded-full border px-3 py-1.5 text-sm sm:px-4 sm:py-2"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
+                    <TechnologyTags stack={project.technologies} />
                   )}
                 </div>
               </div>
