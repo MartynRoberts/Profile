@@ -146,6 +146,10 @@ export default function Skills() {
                     ) : (
                       <img
                         src={imageLogos[skill]}
+                        width="40"
+                        height="40"
+                        loading="lazy"
+                        decoding="async"
                         alt={`${skill} logo`}
                         className="skill-logo h-full w-full object-contain transition duration-200 group-hover:filter-none"
                       />

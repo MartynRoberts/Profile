@@ -11,7 +11,7 @@ const focus =
 
 function ProjectPreview({ project, reverse }) {
   const { title, path, live, preview } = project;
-  const { cover, thumbnail, alt, classification, description, technologies } =
+  const { cover, mediumCover, thumbnail, alt, classification, description, technologies } =
     preview;
 
   return (
@@ -26,7 +26,7 @@ function ProjectPreview({ project, reverse }) {
       >
         <img
           src={cover}
-          srcSet={`${thumbnail} 320w, ${cover} 960w`}
+          srcSet={`${thumbnail} 320w, ${mediumCover} 640w, ${cover} 960w`}
           sizes="(min-width: 1152px) 581px, (min-width: 1024px) 52vw, calc(100vw - 48px)"
           alt={alt}
           width="960"

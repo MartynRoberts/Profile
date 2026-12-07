@@ -121,6 +121,10 @@ export default function Experience() {
               <div className="flex flex-col gap-4 sm:flex-row sm:gap-5">
                 <img
                   src={logoMap[role.logo]}
+                  width="48"
+                  height="48"
+                  loading="lazy"
+                  decoding="async"
                   alt={`${role.company} logo`}
                   className="h-12 w-12 rounded-full sm:self-start"
                 />

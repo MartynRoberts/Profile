@@ -1,4 +1,5 @@
-import profileImage from "../assets/me.jpg";
+import profileImage from "../assets/me-480.webp";
+import profileImageLarge from "../assets/me-768.webp";
 import { H2 } from "./UI/Header";
 import Section from "./UI/Section";
 
@@ -49,6 +50,12 @@ export default function About() {
       <div className="order-1 m-auto flex w-full max-w-60 flex-col gap-4 sm:order-none sm:col-start-2 sm:row-start-2 sm:m-0 md:max-w-90">
         <img
           src={profileImage}
+          srcSet={`${profileImage} 480w, ${profileImageLarge} 768w`}
+          sizes="(min-width: 1152px) 317px, (min-width: 768px) 28vw, 240px"
+          width="480"
+          height="480"
+          loading="lazy"
+          decoding="async"
           alt="A photo of Martyn Roberts"
           className="h-auto w-full"
         />
