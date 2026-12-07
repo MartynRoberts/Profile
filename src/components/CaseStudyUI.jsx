@@ -6,10 +6,10 @@ const link =
 const labelStyle = "font-serif text-sm font-medium uppercase text-theme";
 const sectionNumber = (index) => String(index + 1).padStart(2, "0");
 
-export function CaseStudyBackLink({ experience = false }) {
+export function CaseStudyBackLink() {
   return (
-    <a className={link} href={experience ? "/#experience" : "/#projects"}>
-      {experience ? "← Back to experience" : "← Back to projects"}
+    <a className={`inline-flex min-h-11 items-center text-theme-dark ${link}`} href="/#projects">
+      <span aria-hidden="true" className="mr-2">←</span>Back to selected work
     </a>
   );
 }

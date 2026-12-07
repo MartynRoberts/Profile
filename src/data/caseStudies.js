@@ -21,6 +21,30 @@ const masterSiteImages = [
 
 export const caseStudies = [
   {
+    slug: "master-site",
+    title: "Master Site Framework",
+    summary:
+      "A shared ecommerce frontend I created at JD Outdoor and rolled out across seven retail brands.",
+    scope: "Senior Front-End Developer · JD Outdoor",
+    stack: [
+      "Smarty",
+      "Sass",
+      "CSS custom properties",
+      "JavaScript / jQuery",
+      "Grunt",
+    ],
+    preview: {
+      classification: "Professional work / JD Outdoor",
+      description:
+        "A shared front-end architecture supporting seven outdoor retail brands, improving consistency and maintainability through reusable templates, shared assets and a common development framework.",
+      technologies: ["JavaScript", "CSS", "HTML", "Smarty"],
+      cover: "/projects/aurora/selected-work-cover.webp",
+      thumbnail: "/projects/aurora/selected-work-thumbnail.webp",
+      alt: "Archived storefronts for GO Outdoors, Blacks, Millets and Ultimate Outdoors arranged in a two-by-two grid",
+    },
+    images: masterSiteImages,
+  },
+  {
     slug: "transfer-dashboard",
     title: "Transfer Dashboard",
     summary:
@@ -29,6 +53,15 @@ export const caseStudies = [
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Recharts"],
     live: "https://football-transfer-dashboard.vercel.app/",
     source: "https://github.com/MartynRoberts/football-transfer-dashboard",
+    preview: {
+      classification: "Personal project / Data visualisation",
+      description:
+        "A football analytics platform that transforms complex transfer, club and player data into responsive, accessible interfaces, combining interactive visualisations with detailed statistical analysis.",
+      technologies: ["React", "Next.js", "TypeScript", "Recharts", "PostgreSQL"],
+      cover: "/projects/transfer-dashboard/selected-work-cover.webp",
+      thumbnail: "/projects/transfer-dashboard/selected-work-thumbnail.webp",
+      alt: "Transfer Dashboard club spending view with charts ranking the biggest spenders and most efficient club spending",
+    },
     images: [
       {
         type: "image",
@@ -57,6 +90,15 @@ export const caseStudies = [
     stack: ["Next.js", "TypeScript", "PostgreSQL", "SQLite", "Tailwind CSS"],
     live: "https://ministore-eight.vercel.app/",
     source: "https://github.com/MartynRoberts/ministore",
+    preview: {
+      classification: "Personal project / Ecommerce",
+      description:
+        "A responsive ecommerce application exploring the complete shopping journey, from product discovery and interactive shopping controls to reliable checkout behaviour and maintainable front-end architecture.",
+      technologies: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+      cover: "/projects/ministore/selected-work-cover.webp",
+      thumbnail: "/projects/ministore/selected-work-thumbnail.webp",
+      alt: "MiniStore homepage showing the storefront hero, catalogue navigation and popular product categories",
+    },
     images: [
       {
         src: "/projects/ministore/case-study-catalogue.jpg",
@@ -67,21 +109,6 @@ export const caseStudies = [
         height: 900,
       },
     ],
-  },
-  {
-    slug: "master-site",
-    title: "Master Site framework / JD Outdoor",
-    summary:
-      "A shared ecommerce frontend I created at JD Outdoor and rolled out across seven retail brands.",
-    scope: "Senior Front-End Developer · JD Outdoor",
-    stack: [
-      "Smarty",
-      "Sass",
-      "CSS custom properties",
-      "JavaScript / jQuery",
-      "Grunt",
-    ],
-    images: masterSiteImages,
   },
 ].map((study) => ({ ...study, path: `/projects/${study.slug}` }));
 

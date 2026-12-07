@@ -6,7 +6,7 @@ import Footer from "./components/Footer";
 import About from "./components/About";
 import Experience from "./components/Experience";
 import Skills from "./components/Skills";
-import Projects from "./components/Projects";
+import SelectedWork from "./components/SelectedWork";
 import Contact from "./components/Contact";
 import BackToTop from "./components/BackToTop";
 import CaseStudy from "./components/CaseStudy";
@@ -27,10 +27,10 @@ function App({ pathname = "/" }) {
         {study ? <CaseStudy study={study} /> : (
           <>
             <Hero />
-            <About />
-            <Projects />
+            <SelectedWork />
             <Experience />
             <Skills />
+            <About />
             <Contact />
           </>
         )}

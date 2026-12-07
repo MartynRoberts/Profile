@@ -42,8 +42,10 @@ body {
     hue-rotate(95deg) brightness(91%) contrast(84%);
 }
 
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 @keyframes draw {
