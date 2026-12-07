@@ -14,7 +14,7 @@ const roles = [
     duration: "3 yrs",
     location: "Bury (hybrid)",
     details: [
-      "Created a new front-end architecture for the department's e-commerce websites, including a shared template library and asset collection.",
+      "Created a new front-end architecture for the department's e-commerce websites, including a shared template library and asset collection (called Master Site).",
       "Expanded the number of brands using the shared template library to 7 outdoor websites (GO Outdoors, Blacks, Millets, Ultimate Outdoors, Brasher, Eurohike and Peter Storm).",
       "Worked on the development of an in-store kiosk application to enable the stores to sell a wider range of products.",
     ],
@@ -149,7 +149,10 @@ export default function Experience() {
                     ))}
                   </ul>
                   {role.caseStudyPath && (
-                    <a href={role.caseStudyPath} className={`mt-6 ${caseStudyAction}`}>
+                    <a
+                      href={role.caseStudyPath}
+                      className={`mt-6 ${caseStudyAction}`}
+                    >
                       View Master Site case study
                     </a>
                   )}
