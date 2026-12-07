@@ -122,8 +122,17 @@ function ArchitectureDiagram({ images }) {
   );
 }
 
-function StorefrontImage({ image, featured = false, onEnlarge }) {
-  const preview = image.src.replace(".jpg", "-preview.jpg");
+const storefrontSizes = {
+  featured: "(min-width: 1152px) 752px, (min-width: 768px) calc(66.67vw - 16px), calc(100vw - 50px)",
+  sidebar: "(min-width: 1152px) 332px, (min-width: 768px) calc(33.33vw - 52px), calc(100vw - 50px)",
+  grid: "(min-width: 1152px) 262px, (min-width: 1024px) calc(25vw - 26px), (min-width: 640px) calc(50vw - 34px), calc(100vw - 50px)",
+};
+
+function StorefrontImage({ image, position, onEnlarge }) {
+  const featured = position === "featured";
+  const base = image.src.replace(".jpg", "-gallery");
+  const widths = featured ? [400, 768, 1200] : [400, 768];
+  const srcSet = widths.map((width) => `${base}-${width}.webp ${width}w`).join(", ");
   return (
     <figure
       className={`min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm ${featured ? "md:row-span-2" : ""}`}
@@ -144,13 +153,9 @@ function StorefrontImage({ image, featured = false, onEnlarge }) {
         className="group relative block w-full cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-theme-dark"
       >
         <img
-          src={preview}
-          srcSet={`${preview} 768w, ${image.src} 1440w`}
-          sizes={
-            featured
-              ? "(min-width: 1152px) 730px, (min-width: 768px) 64vw, 100vw"
-              : "(min-width: 1152px) 350px, (min-width: 768px) 32vw, (min-width: 640px) 48vw, 100vw"
-          }
+          src={`${base}-768.webp`}
+          srcSet={srcSet}
+          sizes={storefrontSizes[position]}
           alt=""
           width={image.width}
           height={image.height}
@@ -174,7 +179,7 @@ function StorefrontGallery({ media, openLightbox }) {
           <StorefrontImage
             key={image.src}
             image={image}
-            featured={index === 0}
+            position={index === 0 ? "featured" : "sidebar"}
             onEnlarge={(event) => openLightbox(event, index)}
           />
         ))}
@@ -184,6 +189,7 @@ function StorefrontGallery({ media, openLightbox }) {
           <StorefrontImage
             key={image.src}
             image={image}
+            position="grid"
             onEnlarge={(event) =>
               openLightbox(event, index + featuredImages.length)
             }
@@ -276,7 +282,7 @@ export default function MasterSiteCaseStudy({ study, children }) {
                   <ul role="list">
                     {paths.map((path, index) => (
                       <li key={path} className="flex gap-2">
-                        <span aria-hidden="true">
+                        <span aria-hidden="true" className="font-mono">
                           {index === paths.length - 1 ? "└─" : "├─"}
                         </span>
                         <code className="min-w-0 font-serif [overflow-wrap:anywhere]">

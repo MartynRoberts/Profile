@@ -68,6 +68,7 @@ export const caseStudies = [
       {
         type: "image",
         src: "/projects/transfer-dashboard/case-study-desktop.jpg",
+        previewWidths: [400, 768, 1200],
         alt: "Latest transfers shown as a table with clubs, fee, valuation and rating columns",
         caption: "Desktop",
         width: 1440,
@@ -76,6 +77,7 @@ export const caseStudies = [
       {
         type: "image",
         src: "/projects/transfer-dashboard/case-study-mobile.jpg",
+        previewWidths: [192, 390],
         alt: "Latest transfers shown as individually labelled cards on a phone-sized screen",
         caption: "Mobile",
         width: 390,
@@ -105,6 +107,7 @@ export const caseStudies = [
     images: [
       {
         src: "/projects/ministore/case-study-catalogue.jpg",
+        previewWidths: [400, 768, 1152],
         alt: "MiniStore catalogue showing its product grid and product discovery controls",
         caption:
           "The live catalogue brings search, filters and product results together",

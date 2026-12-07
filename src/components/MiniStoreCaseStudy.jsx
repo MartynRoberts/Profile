@@ -3,6 +3,7 @@ import {
   CaseStudyContents,
   CaseStudyEyebrow,
   CaseStudyProjectLinks,
+  CaseStudyScreenshot,
   CaseStudySectionLabel,
 } from "./CaseStudyUI";
 import { H1, H2 } from "./UI/Header";
@@ -279,11 +280,10 @@ export default function MiniStoreCaseStudy({ study, children }) {
           </div>
           <figure className="min-w-0 overflow-hidden rounded-xl border border-slate-200 shadow-lg">
             <BrowserBar />
-            <img
-              src={catalogue.src}
-              alt={catalogue.alt}
-              width={catalogue.width}
-              height={catalogue.height}
+            <CaseStudyScreenshot
+              image={catalogue}
+              sizes="(min-width: 1152px) 526px, (min-width: 1024px) calc(50vw - 50px), (min-width: 768px) calc(50vw - 42px), calc(100vw - 50px)"
+              fetchPriority="high"
               className="h-auto w-full"
             />
           </figure>
@@ -359,7 +359,7 @@ export default function MiniStoreCaseStudy({ study, children }) {
               {screenshot && (
                 <div className="@container mt-auto pt-4">
                   <img
-                    src={`/projects/ministore/section-2-${screenshot.name}.png`}
+                    src={`/projects/ministore/section-2-${screenshot.name}.webp`}
                     alt={screenshot.alt}
                     width={screenshot.width}
                     height={screenshot.height}
@@ -453,7 +453,7 @@ export default function MiniStoreCaseStudy({ study, children }) {
                   key={skill}
                   className="rounded-full bg-theme-soft/15 px-3 py-1 text-sm"
                 >
-                  <span aria-hidden="true">✓ </span>
+                  <span aria-hidden="true" className="font-sans">✓ </span>
                   {skill}
                 </li>
               ))}
