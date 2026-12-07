@@ -18,11 +18,11 @@ export function CaseStudyEyebrow({ children }) {
   return <p className={`mb-4 ${labelStyle}`}>{children}</p>;
 }
 
-export function CaseStudySectionLabel({ sections, id }) {
+export function CaseStudySectionLabel({ sections, id, inverse = false }) {
   const index = sections.findIndex(([sectionId]) => sectionId === id);
 
   return (
-    <p className={`mb-3 tracking-widest ${labelStyle}`}>
+    <p className={`mb-3 tracking-widest ${labelStyle} ${inverse ? "text-theme-soft!" : ""}`}>
       {sectionNumber(index)} / {sections[index][1]}
     </p>
   );

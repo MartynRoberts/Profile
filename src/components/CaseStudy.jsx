@@ -1,44 +1,16 @@
-import TechnologyTags from "./UI/TechnologyTags";
-import ExternalLink from "./UI/ExternalLink";
 import { caseStudies } from "../data/caseStudies";
-import {
-  CaseStudyBackLink,
-  CaseStudyProjectLinks,
-} from "./CaseStudyUI";
 import MasterSiteCaseStudy from "./MasterSiteCaseStudy";
+import MiniStoreCaseStudy from "./MiniStoreCaseStudy";
 import TransferDashboardCaseStudy from "./TransferDashboardCaseStudy";
-import { H1, H2 } from "./UI/Header";
 
 const textLink =
   "rounded-sm font-semibold text-theme-dark underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-theme-dark";
 
-function ProjectImage({ image, eager }) {
-  return (
-    <figure className="min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
-      <img
-        src={image.src}
-        alt={image.alt}
-        width={image.width}
-        height={image.height}
-        loading={eager ? "eager" : "lazy"}
-        decoding="async"
-        className="h-auto w-full"
-      />
-      <figcaption className="px-4 py-3 text-sm text-slate-700">
-        {image.href ? (
-          <ExternalLink href={image.href} className={textLink}>
-            {image.caption}
-          </ExternalLink>
-        ) : (
-          image.caption
-        )}
-        <a href={image.src} className={`mt-2 block w-fit ${textLink}`}>
-          Full-size image<span className="sr-only"> — {image.caption}</span>
-        </a>
-      </figcaption>
-    </figure>
-  );
-}
+const layouts = {
+  "master-site": MasterSiteCaseStudy,
+  ministore: MiniStoreCaseStudy,
+  "transfer-dashboard": TransferDashboardCaseStudy,
+};
 
 function CaseStudyNavigation({ study }) {
   return (
@@ -61,77 +33,11 @@ function CaseStudyNavigation({ study }) {
 }
 
 export default function CaseStudy({ study }) {
-  if (study.slug === "master-site") {
-    return (
-      <MasterSiteCaseStudy study={study}>
-        <CaseStudyNavigation study={study} />
-      </MasterSiteCaseStudy>
-    );
-  }
-
-  if (study.slug === "transfer-dashboard") {
-    return (
-      <TransferDashboardCaseStudy study={study}>
-        <CaseStudyNavigation study={study} />
-      </TransferDashboardCaseStudy>
-    );
-  }
+  const Layout = layouts[study.slug];
 
   return (
-    <article className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-16">
-      <header className="mb-8 max-w-3xl">
-        <CaseStudyBackLink />
-        <H1 className="mt-6 text-slate-900">{study.title}</H1>
-        <p className="mt-4 text-xl leading-relaxed text-slate-700">
-          {study.summary}
-        </p>
-        <p className="mt-4 text-sm font-semibold text-slate-700">
-          {study.scope}
-        </p>
-        <TechnologyTags stack={study.stack} />
-        {study.live && (
-          <CaseStudyProjectLinks live={study.live} source={study.source} />
-        )}
-      </header>
-
-      <div
-        className={
-          study.images.length === 2
-            ? "grid items-start gap-4 sm:grid-cols-[3fr_1fr]"
-            : ""
-        }
-      >
-        {study.images.map((image, index) => (
-          <ProjectImage key={image.src} image={image} eager={index === 0} />
-        ))}
-      </div>
-
-      <div className="mx-auto mt-12 max-w-3xl space-y-10">
-        {study.sections.map(([title, ...paragraphs], index) => (
-          <section key={title}>
-            <H2 className="mb-4">{title}</H2>
-            {paragraphs.map((paragraph) => (
-              <p key={paragraph} className="mb-4 leading-7 text-slate-700">
-                {paragraph}
-              </p>
-            ))}
-            {index === 2 && (
-              <figure className="rounded-xl bg-theme-deep p-4 text-theme-soft">
-                <figcaption className="mb-3 text-sm font-semibold text-white">
-                  Checkout flow
-                </figcaption>
-                <ol className="grid list-decimal gap-2 pl-6 text-sm sm:flex sm:flex-wrap sm:gap-x-8">
-                  {study.flow.map((step) => (
-                    <li key={step}>{step}</li>
-                  ))}
-                </ol>
-              </figure>
-            )}
-          </section>
-        ))}
-      </div>
-
+    <Layout study={study}>
       <CaseStudyNavigation study={study} />
-    </article>
+    </Layout>
   );
 }
