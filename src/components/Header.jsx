@@ -25,9 +25,13 @@ export default function Header({ homePrefix = "" }) {
       className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur"
     >
       <div className="flex min-w-0 items-center justify-between gap-4 px-6 py-3 lg:py-5">
-        <span className="min-w-0 truncate font-serif text-xl font-light leading-tight lg:text-2xl">
+        <a
+          href="/"
+          aria-label="MartynRoberts.dev home"
+          className="min-w-0 truncate rounded-sm font-serif text-xl font-light leading-tight underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-theme-dark lg:text-2xl"
+        >
           MartynRoberts.dev
-        </span>
+        </a>
 
         <button
           type="button"
