@@ -9,11 +9,8 @@ import Skills from "./components/Skills";
 import SelectedWork from "./components/SelectedWork";
 import Contact from "./components/Contact";
 import BackToTop from "./components/BackToTop";
-import CaseStudy from "./components/CaseStudy";
-import { findCaseStudy } from "./data/caseStudies";
 
-function App({ pathname = "/" }) {
-  const study = findCaseStudy(pathname);
+function App({ caseStudy }) {
   return (
     <div className="mx-auto max-w-6xl">
       <a
@@ -22,9 +19,9 @@ function App({ pathname = "/" }) {
       >
         Skip to main content
       </a>
-      <Header homePrefix={study ? "/" : ""} />
+      <Header homePrefix={caseStudy ? "/" : ""} />
       <main id="main-content" tabIndex={-1} className="scroll-mt-20">
-        {study ? <CaseStudy study={study} /> : (
+        {caseStudy ?? (
           <>
             <Hero />
             <SelectedWork />
