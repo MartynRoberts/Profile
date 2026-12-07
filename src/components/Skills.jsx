@@ -4,6 +4,7 @@ import {
   siExpress,
   siGit,
   siGithub,
+  siGithubactions,
   siHtml5,
   siJavascript,
   siJest,
@@ -15,12 +16,14 @@ import {
   siPrisma,
   siReact,
   siSass,
+  siStorybook,
   siTailwindcss,
   siTestinglibrary,
   siTypescript,
 } from "simple-icons";
 import { H2, H3 } from "./UI/Header";
 import Section from "./UI/Section";
+import playwrightLogo from "../assets/technology_logos/playwright.svg";
 import vscodeLogo from "../assets/technology_logos/vscode.svg";
 
 const technologyIcons = {
@@ -38,6 +41,12 @@ const technologyIcons = {
   Prisma: siPrisma,
   Git: siGit,
   GitHub: siGithub,
+  "GitHub Actions": siGithubactions,
+  Storybook: siStorybook,
+  Recharts: {
+    hex: "22B5BF",
+    path: "M2 3h2v17h18v2H2ZM6 15l5-5 4 3 6-7 1.5 1.3L15.3 16l-4.2-3.2-3.7 3.7Z",
+  },
   Postman: siPostman,
   NPM: siNpm,
   Docker: siDocker,
@@ -45,46 +54,52 @@ const technologyIcons = {
   "React Testing Library": siTestinglibrary,
 };
 
+const imageLogos = { "VS Code": vscodeLogo, Playwright: playwrightLogo };
+
 const skillGroups = [
   {
     title: "Front-end",
-    skills: {
-      React: "react.svg",
-      "Next.js": "nextjs.svg",
-      TypeScript: "typescript.svg",
-      JavaScript: "javascript.svg",
-      "Tailwind CSS": "tailwind.svg",
-      SASS: "sass.svg",
-      CSS: "css.svg",
-      HTML: "html.svg",
-    },
+    skills: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "JavaScript",
+      "Tailwind CSS",
+      "Storybook",
+      "Recharts",
+      "SASS",
+      "CSS",
+      "HTML",
+    ],
   },
   {
     title: "Backend",
-    skills: {
-      "Node.js": "nodejs.svg",
-      Express: "express.svg",
-      PostgreSQL: "postgresql.svg",
-      Prisma: "prisma.svg",
-    },
+    skills: [
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Prisma",
+    ],
   },
   {
     title: "Tools",
-    skills: {
-      "VS Code": "vscode.svg",
-      Git: "git.svg",
-      GitHub: "github.svg",
-      Postman: "postman.svg",
-      NPM: "npm.svg",
-      Docker: "docker.svg",
-    },
+    skills: [
+      "VS Code",
+      "Git",
+      "GitHub",
+      "GitHub Actions",
+      "Postman",
+      "NPM",
+      "Docker",
+    ],
   },
   {
     title: "Testing",
-    skills: {
-      Jest: "jest.svg",
-      "React Testing Library": "react-testing-library.svg",
-    },
+    skills: [
+      "Jest",
+      "React Testing Library",
+      "Playwright",
+    ],
   },
 ];
 
@@ -110,7 +125,7 @@ export default function Skills() {
             <H3 className="mb-5 text">{group.title}</H3>
 
             <ul className="grid grid-cols-3 gap-x-4 gap-y-8 sm:grid-cols-4 md:grid-cols-3 lg:grid-cols-4">
-              {Object.keys(group.skills).map((skill) => (
+              {group.skills.map((skill) => (
                 <li
                   key={skill}
                   className="group flex min-w-0 flex-col items-center text-center text-sm"
@@ -130,7 +145,7 @@ export default function Skills() {
                       </svg>
                     ) : (
                       <img
-                        src={vscodeLogo}
+                        src={imageLogos[skill]}
                         alt={`${skill} logo`}
                         className="skill-logo h-full w-full object-contain transition duration-200 group-hover:filter-none"
                       />
