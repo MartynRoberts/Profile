@@ -69,6 +69,25 @@ export function CaseStudyProjectLinks({ live, source }) {
   );
 }
 
+export function CaseStudyScreenshot({ image, sizes, ...props }) {
+  const base = image.src.replace(/\.jpg$/, "");
+  const srcSet = image.previewWidths
+    .map((width) => `${base}-${width}.webp ${width}w`)
+    .join(", ");
+
+  return (
+    <img
+      src={image.src}
+      srcSet={srcSet}
+      sizes={sizes}
+      alt={image.alt}
+      width={image.width}
+      height={image.height}
+      {...props}
+    />
+  );
+}
+
 export function CaseStudyFacts({ facts }) {
   return (
     <dl className="grid divide-y divide-slate-200 border-y border-slate-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0">

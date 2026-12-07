@@ -6,6 +6,7 @@ import {
   CaseStudyEyebrow,
   CaseStudyFacts,
   CaseStudyProjectLinks,
+  CaseStudyScreenshot,
   CaseStudySectionLabel,
 } from "./CaseStudyUI";
 import GalleryViewer, { GalleryZoomIcon } from "./GalleryViewer";
@@ -126,11 +127,14 @@ function DashboardGallery({ media, openLightbox }) {
             onClick={(event) => openLightbox(event, index)}
             className="group relative block w-full cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-theme-dark"
           >
-            <img
-              src={image.src}
+            <CaseStudyScreenshot
+              image={image}
+              sizes={
+                index === 0
+                  ? "(min-width: 1152px) 844px, (min-width: 640px) calc(77.6vw - 50px), calc(100vw - 48px)"
+                  : "(min-width: 1152px) 244px, (min-width: 640px) calc(22.4vw - 14px), calc(100vw - 48px)"
+              }
               alt=""
-              width={image.width}
-              height={image.height}
               loading="lazy"
               decoding="async"
               className="h-auto w-full"
@@ -171,18 +175,18 @@ export default function TransferDashboardCaseStudy({ study, children }) {
             <CaseStudyProjectLinks live={study.live} source={study.source} />
           </div>
           <div aria-hidden="true" className="relative min-w-0 pb-[7%] pr-[15%]">
-            <img
-              src={desktop.src}
+            <CaseStudyScreenshot
+              image={desktop}
+              sizes="(min-width: 1152px) 452px, (min-width: 1024px) calc(42.5vw - 38px), (min-width: 768px) calc(42.5vw - 31px), calc(85vw - 41px)"
               alt=""
-              width={desktop.width}
-              height={desktop.height}
+              fetchPriority="high"
               className="h-auto w-full rounded-xl border border-slate-200 shadow-md"
             />
-            <img
-              src={mobile.src}
+            <CaseStudyScreenshot
+              image={mobile}
+              sizes="(min-width: 1152px) 138px, (min-width: 1024px) calc(13vw - 12px), (min-width: 768px) calc(13vw - 10px), calc(26vw - 13px)"
               alt=""
-              width={mobile.width}
-              height={mobile.height}
+              fetchPriority="low"
               className="absolute right-0 bottom-0 h-auto w-[26%] rounded-xl border border-slate-200 shadow-md"
             />
           </div>
