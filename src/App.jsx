@@ -28,9 +28,9 @@ function App({ pathname = "/" }) {
           <>
             <Hero />
             <About />
+            <Projects />
             <Experience />
             <Skills />
-            <Projects />
             <Contact />
           </>
         )}

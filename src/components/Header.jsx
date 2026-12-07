@@ -2,9 +2,9 @@ import { useRef, useState } from "react";
 
 const navigation = [
   ["About", "#about"],
+  ["Projects", "#projects"],
   ["Experience", "#experience"],
   ["Skills", "#skills"],
-  ["Projects", "#projects"],
   ["Contact", "#contact"],
 ];
 
