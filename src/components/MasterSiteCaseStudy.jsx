@@ -198,10 +198,10 @@ export default function MasterSiteCaseStudy({ study, children }) {
   return (
     <article className="text-slate-600">
       <header className="px-6 pt-8 sm:pt-12">
-        <CaseStudyBackLink experience />
+        <CaseStudyBackLink />
         <div className={`mt-10 ${split} items-center pb-10 sm:mt-14 sm:pb-14`}>
           <div className="min-w-0">
-            <CaseStudyEyebrow>{study.title}</CaseStudyEyebrow>
+            <CaseStudyEyebrow>{study.title} / JD Outdoor</CaseStudyEyebrow>
             <H1 className="text-slate-900">
               One framework.
               <br />
