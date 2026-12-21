@@ -11,7 +11,7 @@ if (!shell.includes(placeholder)) {
 }
 
 const markup = render()
-for (const content of ['id="experience"', 'Senior Front-End Developer', 'id="projects"', 'Transfer Dashboard', 'MiniStore', 'href="/martyn-roberts-cv.pdf"']) {
+for (const content of ['id="experience"', 'Senior Front End Developer', 'id="projects"', 'Transfer Dashboard', 'MiniStore', 'href="/martyn-roberts-cv.pdf"']) {
   if (!markup.includes(content)) {
     throw new Error(`Prerendered homepage is missing ${content}.`)
   }
