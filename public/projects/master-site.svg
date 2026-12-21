@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360">
+<rect x="0" y="0" width="480" height="360" rx="15" fill="#1e2740"/>
+<defs><g id="store">
+<g fill="#202a45" stroke="#a2abec" stroke-width="1.8"><rect width="238" height="184" rx="13"/><path d="M0 27H238"/></g>
+<circle cx="17" cy="13.5" r="4" fill="#e1e3ff"/>
+<circle cx="31" cy="13.5" r="4" fill="#e1e3ff"/>
+<circle cx="45" cy="13.5" r="4" fill="#e1e3ff"/>
+<svg x="12" y="38" width="214" height="65" viewBox="0 0 240 100" preserveAspectRatio="none">
+<rect width="240" height="100" fill="#929de0"/>
+<path fill="#7786ca" d="M0 62 47 32 76 48 103 40 143 60 173 39 202 22 240 41V100H0Z"/>
+<path fill="#5767a6" d="M0 76 34 66 72 74 110 57 127 54 161 29 185 44 219 55 240 72V100H0Z"/>
+<path fill="#364574" d="M0 74 20 77 54 58 79 65 119 80 144 73 160 76 206 55 240 66V100H0Z"/>
+</svg>
+<path d="M20 116h101M20 127h68" fill="none" stroke="#a9aff2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="20" y="139" width="37" height="32" rx="5" fill="#495581"/>
+<rect x="73" y="139" width="37" height="32" rx="5" fill="#495581"/>
+<rect x="126" y="139" width="37" height="32" rx="5" fill="#495581"/>
+<rect x="179" y="139" width="37" height="32" rx="5" fill="#495581"/>
+</g></defs>
+<use href="#store" x="36" y="38"/>
+<use href="#store" x="121" y="88"/>
+<use href="#store" x="206" y="138"/>
+</svg>

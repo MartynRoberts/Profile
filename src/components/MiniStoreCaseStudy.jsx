@@ -1,12 +1,11 @@
 import {
   CaseStudyBackLink,
   CaseStudyContents,
-  CaseStudyEyebrow,
-  CaseStudyProjectLinks,
+  StudyIntro,
   CaseStudyScreenshot,
   CaseStudySectionLabel,
 } from "./CaseStudyUI";
-import { H1, H2 } from "./UI/Header";
+import { H2 } from "./UI/Header";
 import Section from "./UI/Section";
 
 const sections = [
@@ -260,23 +259,13 @@ export default function MiniStoreCaseStudy({ study, children }) {
 
   return (
     <article className="text-slate-600">
-      <header className="px-6 pt-8 sm:pt-12">
+      <header className="pt-8 sm:pt-12">
         <CaseStudyBackLink />
         <div className="mt-8 grid items-center gap-8 pb-10 md:grid-cols-2 lg:gap-12">
           <div className="min-w-0">
-            <CaseStudyEyebrow>
-              Personal project / Ecommerce / Front-end case study
-            </CaseStudyEyebrow>
-            <H1 className="break-words text-slate-900 sm:text-4xl! lg:text-5xl!">
-              Custom built ecommerce.{" "}
-              <span className="text-theme-dark">Ministore</span>
-            </H1>
-            <p className="mt-4 max-w-prose leading-7 text-slate-700">
-              MiniStore is a responsive ecommerce demo built to explore product
-              discovery, basket behaviour, checkout and real-world front-end
-              architecture decisions.
-            </p>
-            <CaseStudyProjectLinks live={study.live} source={study.source} />
+            <StudyIntro study={study}>
+              I built a responsive shop to explore product discovery, basket behaviour and checkout rules. The demonstration checkout takes no real payments.
+            </StudyIntro>
           </div>
           <figure className="min-w-0 overflow-hidden rounded-xl border border-slate-200 shadow-lg">
             <BrowserBar />
@@ -461,7 +450,7 @@ export default function MiniStoreCaseStudy({ study, children }) {
           </div>
         </div>
       </Section>
-      <div className="px-6 pb-8">{children}</div>
+      {children}
     </article>
   );
 }

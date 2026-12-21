@@ -1,21 +1,30 @@
 import ExternalLink from "./UI/ExternalLink";
-import { caseStudyAction } from "../data/caseStudies";
+import { trackEvent } from "../utils/analytics";
 
 const link =
   "font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-theme-dark";
-const labelStyle = "font-serif text-sm font-medium uppercase text-theme";
+const labelStyle = "context";
 const sectionNumber = (index) => String(index + 1).padStart(2, "0");
 
 export function CaseStudyBackLink() {
   return (
-    <a className={`inline-flex min-h-11 items-center text-theme-dark ${link}`} href="/#projects">
+    <a className={`inline-flex min-h-11 items-center text-theme-dark ${link}`} href="/#work">
       <span aria-hidden="true" className="mr-2">←</span>Back to selected work
     </a>
   );
 }
 
-export function CaseStudyEyebrow({ children }) {
-  return <p className={`mb-4 ${labelStyle}`}>{children}</p>;
+export function StudyIntro({ study, children }) {
+  return (
+    <div className="study-intro">
+      <p className="context">{study.context}</p>
+      <h1>{study.title}</h1>
+      <p>{children || study.summary}</p>
+      <p>{study.scope}</p>
+      <ul>{study.stack.map(item => <li key={item}>{item}</li>)}</ul>
+      {study.live && <CaseStudyProjectLinks {...study} />}
+    </div>
+  );
 }
 
 export function CaseStudySectionLabel({ sections, id, inverse = false }) {
@@ -50,12 +59,12 @@ export function CaseStudyContents({ sections }) {
   );
 }
 
-export function CaseStudyProjectLinks({ live, source }) {
+function CaseStudyProjectLinks({ live, source, title }) {
   return (
     <div className="mt-5 flex flex-wrap items-center gap-4">
       <ExternalLink
         href={live}
-        className={`${caseStudyAction} gap-2`}
+        onClick={() => trackEvent("Live Project Visited", { project: title })}
       >
         View live project
       </ExternalLink>
@@ -70,7 +79,7 @@ export function CaseStudyProjectLinks({ live, source }) {
 }
 
 export function CaseStudyScreenshot({ image, sizes, ...props }) {
-  const base = image.src.replace(/\.jpg$/, "");
+  const base = image.src.replace(/(?:-\d+)?\.(?:jpg|webp)$/, "");
   const srcSet = image.previewWidths
     .map((width) => `${base}-${width}.webp ${width}w`)
     .join(", ");

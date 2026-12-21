@@ -1,12 +1,11 @@
-import TechnologyTags from "./UI/TechnologyTags";
 import {
   CaseStudyBackLink,
   CaseStudyContents,
-  CaseStudyEyebrow,
+  StudyIntro,
   CaseStudyFacts,
   CaseStudySectionLabel,
 } from "./CaseStudyUI";
-import { H1, H2 } from "./UI/Header";
+import { H2 } from "./UI/Header";
 import Section from "./UI/Section";
 import GalleryViewer, { GalleryZoomIcon } from "./GalleryViewer";
 
@@ -203,26 +202,13 @@ function StorefrontGallery({ media, openLightbox }) {
 export default function MasterSiteCaseStudy({ study, children }) {
   return (
     <article className="text-slate-600">
-      <header className="px-6 pt-8 sm:pt-12">
+      <header className="pt-8 sm:pt-12">
         <CaseStudyBackLink />
         <div className={`mt-10 ${split} items-center pb-10 sm:mt-14 sm:pb-14`}>
           <div className="min-w-0">
-            <CaseStudyEyebrow>{study.title} / JD Outdoor</CaseStudyEyebrow>
-            <H1 className="text-slate-900">
-              One framework.
-              <br />
-              <span className="text-theme">Seven storefronts.</span>
-            </H1>
-            <p className="mt-6 max-w-prose text-lg leading-relaxed text-slate-700">
-              I created a framework (dubbed Master Site) at JD Outdoor, bringing
-              shared ecommerce templates and frontend assets together on the
-              Aurora Commerce platform. Each retail brand could use the same
-              shopping features with its own theme, content and configuration.
-            </p>
-            <p className="mt-4 text-sm font-semibold text-slate-700">
-              {study.scope}
-            </p>
-            <TechnologyTags stack={study.stack} />
+            <StudyIntro study={study}>
+              I brought seven separate codebases together on the Aurora Commerce platform. I shared the shopping features while each brand kept its own theme, content and configuration.
+            </StudyIntro>
           </div>
           <ArchitectureDiagram images={study.images} />
         </div>
@@ -248,7 +234,8 @@ export default function MasterSiteCaseStudy({ study, children }) {
               in a central Smarty library. Smaller template includes handled
               reusable features. Each site’s theme supplied its typography,
               imagery and selected variants, including navigation quick links
-              and social footer content.
+              and social footer content. For example, I could change the checkout
+              template for delivery choices once and keep each shop’s own styling.
             </p>
           </div>
           <figure className={`${themePanel} p-5 sm:p-6`}>
@@ -428,7 +415,7 @@ export default function MasterSiteCaseStudy({ study, children }) {
           preview={StorefrontGallery}
         />
       </Section>
-      <div className="px-6 pb-8">{children}</div>
+      {children}
     </article>
   );
 }

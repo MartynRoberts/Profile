@@ -1,16 +1,14 @@
-import TechnologyTags from "./UI/TechnologyTags";
 import TransferPerformanceChart from "./TransferPerformanceChart";
 import {
   CaseStudyBackLink,
   CaseStudyContents,
-  CaseStudyEyebrow,
+  StudyIntro,
   CaseStudyFacts,
-  CaseStudyProjectLinks,
   CaseStudyScreenshot,
   CaseStudySectionLabel,
 } from "./CaseStudyUI";
 import GalleryViewer, { GalleryZoomIcon } from "./GalleryViewer";
-import { H1, H2 } from "./UI/Header";
+import { H2 } from "./UI/Header";
 import Section from "./UI/Section";
 
 const split = "grid items-center gap-6 md:grid-cols-2 lg:gap-10";
@@ -155,24 +153,13 @@ export default function TransferDashboardCaseStudy({ study, children }) {
 
   return (
     <article className="text-slate-600">
-      <header className="px-6 pt-8 sm:pt-12">
+      <header className="pt-8 sm:pt-12">
         <CaseStudyBackLink />
         <div className={`mt-10 pb-10 sm:mt-14 sm:pb-14 ${split}`}>
           <div className="min-w-0">
-            <CaseStudyEyebrow>{study.scope}</CaseStudyEyebrow>
-            <H1 className="text-slate-900">
-              Football data.
-              <br />
-              <span className="text-theme">Meaningful insights.</span>
-            </H1>
-            <p className="mt-4 font-serif text-xl font-semibold text-slate-900">
-              {study.title}
-            </p>
-            <p className="mt-3 max-w-prose text-lg leading-relaxed text-slate-700">
-              {study.summary}
-            </p>
-            <TechnologyTags stack={study.stack} />
-            <CaseStudyProjectLinks live={study.live} source={study.source} />
+            <StudyIntro study={study}>
+              I built a full-stack analytics app for Europe’s top five leagues. You can compare clubs in the spending charts, then explore individual transfers and squad valuations.
+            </StudyIntro>
           </div>
           <div aria-hidden="true" className="relative min-w-0 pb-[7%] pr-[15%]">
             <CaseStudyScreenshot
@@ -373,7 +360,7 @@ export default function TransferDashboardCaseStudy({ study, children }) {
           </div>
         </div>
       </Section>
-      <div className="px-6 pb-8">{children}</div>
+      {children}
     </article>
   );
 }
