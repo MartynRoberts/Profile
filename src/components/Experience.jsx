@@ -7,45 +7,86 @@ import { caseStudyAction } from "../data/caseStudies";
 const roles = [
   {
     logo: "logo_jd.jpg",
-    title: "Senior Front-End Developer",
-    company: "JD Outdoor",
+    logoCompany: "JD Outdoor",
+    title: "Senior Front End Developer",
+    company: "GO Outdoors",
     caseStudyPath: "/projects/master-site",
-    dates: "Jul 2023 - 2026",
-    duration: "3 yrs",
+    dates: "July 2023 – April 2026",
+    duration: "2 yrs 10 mos",
     location: "Bury (hybrid)",
-    details: [
-      "Created a new front-end architecture for the department's e-commerce websites, including a shared template library and asset collection (called Master Site).",
-      "Expanded the number of brands using the shared template library to 7 outdoor websites (GO Outdoors, Blacks, Millets, Ultimate Outdoors, Brasher, Eurohike and Peter Storm).",
-      "Worked on the development of an in-store kiosk application to enable the stores to sell a wider range of products.",
+    summary: [
+      "Worked within the JD Outdoor development team, delivering scalable e-commerce solutions across seven retail brands, with a focus on frontend architecture, maintainability and reusable functionality.",
+      "My most significant achievement was designing and developing the Master Site framework, which consolidated seven independently maintained e-commerce codebases into a shared frontend architecture. This enabled common functionality to be developed centrally while retaining individual brand identities through configurable components, theming and template overrides.",
+      "I also contributed to the development of an in-store kiosk application, helping to bridge the gap between online and physical retail experiences.",
     ],
-    technologies: ["HTML", "CSS", "JavaScript", "jQuery", "Smarty"],
+    details: [
+      "Designed and developed a shared frontend architecture supporting seven retail brands.",
+      "Centralised reusable templates, components and core e-commerce functionality.",
+      "Standardised frontend development and build processes across multiple storefronts.",
+      "Contributed to the development of omnichannel retail applications.",
+    ],
+    technologies: ["JavaScript", "jQuery", "Sass", "Smarty", "HTML", "Git"],
   },
   {
     logo: "logo_blacks.jpg",
-    title: "Front-End Web Developer",
-    company: "Blacks Outdoor Retail Limited",
-    dates: "Aug 2015 - Sep 2024",
-    duration: "9 yrs 2 mos",
+    title: "Front End Web Developer",
+    company: "Blacks Outdoor Retail",
+    dates: "August 2016 – July 2023",
+    duration: "7 yrs",
     location: "Bury (hybrid)",
-    details: [
-      "Took over as the front-end developer for the Blacks e-commerce team in addition to my role with Ultimate Outdoors (both within the JD Outdoor department).",
-      "Began working with an internal marketing team to create engaging content for the company's digital properties.",
-      "Worked alongside the Conversion Manager to optimize user journeys and improve conversion rates (Monetate).",
+    summary: [
+      "Developed and maintained the Blacks e-commerce platform alongside my responsibilities for Ultimate Outdoors, with an increasing focus on reusable software solutions, third-party integrations and production reliability.",
+      "Implemented customer-facing functionality throughout the shopping journey, including a location-aware stock checker that connected online product information with physical store inventory. The implementation combined geolocation, product variations, inventory availability, customer preferences and fulfilment logic within a single interface.",
+      "As the number of analytics, marketing and personalisation integrations grew, I designed and implemented an event-driven architecture that separated core website functionality from vendor-specific tracking logic. This provided a standardised, extensible approach to integrating third-party services.",
+      "I also extended our New Relic monitoring implementation to identify application-specific failures that conventional JavaScript error reporting would not necessarily detect, including missing inventory information and product configuration issues.",
     ],
-    technologies: ["HTML", "CSS", "JavaScript", "jQuery", "Smarty"],
+    details: [
+      "Developed a location-aware store stock checker integrating online and physical retail experiences.",
+      "Implemented complex inventory, product variation and fulfilment logic.",
+      "Designed and implemented a reusable event-driven architecture using the publish–subscribe pattern.",
+      "Developed integrations with analytics, marketing and personalisation platforms.",
+      "Implemented safeguards to prevent duplicate purchase tracking.",
+      "Extended frontend monitoring to identify commercially significant application failures.",
+      "Collaborated with the Conversion Manager to develop website enhancements and experiments using Monetate.",
+    ],
+    technologies: [
+      "JavaScript",
+      "jQuery",
+      "Sass",
+      "Smarty",
+      "New Relic",
+      "Google Analytics",
+      "Monetate",
+      "RedEye",
+      "Git",
+    ],
   },
   {
     logo: "logo_ultimate_outdoors.jpg",
-    title: "Front-End Web Developer",
+    title: "Front End Web Developer",
     company: "Ultimate Outdoors",
-    dates: "Oct 2014 - Sep 2024",
-    duration: "10 yrs",
+    dates: "October 2014 – August 2016",
+    duration: "1 yrs 11 mos",
     location: "Bury (hybrid)",
-    details: [
-      "Developed and maintained the company's e-commerce website on the Aurora platform.",
-      "Designed and built landing pages and marketing emails.",
+    summary: [
+      "Responsible for the ongoing development and maintenance of the Ultimate Outdoors e-commerce website, combining application development, creative design and digital marketing to support the retailer's online operations.",
+      "Alongside application development, I designed and built responsive HTML marketing emails, landing pages and promotional content, combining creative and technical skills to support the brand's digital marketing activity.",
     ],
-    technologies: ["HTML", "CSS", "JavaScript", "jQuery", "Smarty"],
+    details: [
+      "Designed and built responsive HTML marketing emails.",
+      "Developed responsive landing pages and promotional content.",
+      "Expanded my responsibilities to support additional brands within the JD Outdoor division.",
+    ],
+    technologies: [
+      "JavaScript",
+      "jQuery",
+      "HTML",
+      "CSS",
+      "Sass",
+      "Smarty",
+      "HTML Email",
+      "Git",
+    ],
   },
   {
     logo: "logo_bank.png",
@@ -125,8 +166,8 @@ export default function Experience() {
                   height="48"
                   loading="lazy"
                   decoding="async"
-                  alt={`${role.company} logo`}
-                  className="h-12 w-12 rounded-full sm:self-start"
+                  alt={`${role.logoCompany ?? role.company} logo`}
+                  className="h-12 w-12 shrink-0 rounded-full sm:self-start"
                 />
 
                 <div>
@@ -139,10 +180,20 @@ export default function Experience() {
                       <span className="text-slate-500"> · {role.location}</span>
                     )}
                   </p>
-                  <p className="mt-6 text-md font-medium">
+                  <p className="my-6 text-md font-medium">
                     {role.dates} · {role.duration}
                   </p>
-                  <ul className="mt-6 space-y-2 pl-5">
+                  {role.summary && (
+                    <>
+                      <div className="mt-6 max-w-prose space-y-4 text-slate-600">
+                        {role.summary.map((paragraph) => (
+                          <p key={paragraph}>{paragraph}</p>
+                        ))}
+                      </div>
+                      <h4 className="mt-6 mb-2 font-bold">Key achievements</h4>
+                    </>
+                  )}
+                  <ul className="space-y-2 pl-5">
                     {role.details.map((detail) => (
                       <li
                         key={detail}
@@ -159,6 +210,9 @@ export default function Experience() {
                     >
                       View Master Site case study
                     </a>
+                  )}
+                  {role.summary && role.technologies && (
+                    <h4 className="mt-6 font-bold">Core technologies</h4>
                   )}
                   {role.technologies && (
                     <TechnologyTags stack={role.technologies} />
