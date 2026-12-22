@@ -1,8 +1,5 @@
 import { CaseStudyHeader } from "./CaseStudyHero";
-import {
-  CaseStudyScreenshot,
-  CaseStudySectionLabel,
-} from "./CaseStudyUI";
+import { CaseStudyScreenshot, CaseStudySectionLabel } from "./CaseStudyUI";
 import { H2 } from "./UI/Header";
 import Section from "./UI/Section";
 import GalleryViewer, { GalleryZoomIcon } from "./GalleryViewer";
@@ -296,9 +293,7 @@ export default function MasterSiteCaseStudy({ study, children }) {
             />
           </div>
           <div className={panel}>
-            <h3>
-              Theme-level design tokens
-            </h3>
+            <h3>Theme-level design tokens</h3>
             <p className="mb-4 leading-7">
               CSS custom properties give shared components access to each
               brand’s typography, header colours and button styling.
@@ -386,8 +381,8 @@ export default function MasterSiteCaseStudy({ study, children }) {
         </H2>
         <p className="mb-6 leading-7">
           Compare the navigation and search across the seven outdoor brands.
-          Note, these screens show the sites before the business moved the sites
-          onto the Shopify platform.
+          These archived screenshots show the storefronts before JD Outdoor’s
+          migration to Shopify.
         </p>
         <GalleryViewer
           media={study.images}

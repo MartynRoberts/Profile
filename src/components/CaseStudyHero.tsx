@@ -88,17 +88,18 @@ export function CaseStudyHero({ study }: { study: HeroProject }) {
 }
 
 interface HeaderProps {
+  activeSection?: string;
   study: HeroProject & { summaryItems: ProjectSummaryProps["items"] };
   sections: readonly (readonly [string, string])[];
 }
 
-export function CaseStudyHeader({ study, sections }: HeaderProps) {
+export function CaseStudyHeader({ study, sections, activeSection }: HeaderProps) {
   return (
     <header className="case-study-header">
       <CaseStudyBackLink />
       <CaseStudyHero study={study} />
       <ProjectSummary items={study.summaryItems} />
-      <CaseStudyContents sections={sections} />
+      <CaseStudyContents sections={sections} activeSection={activeSection} />
     </header>
   );
 }

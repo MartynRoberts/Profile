@@ -29,7 +29,7 @@ export function CaseStudySectionLabel({ sections, id, inverse = false }) {
   );
 }
 
-export function CaseStudyContents({ sections }) {
+export function CaseStudyContents({ sections, activeSection }) {
   return (
     <nav
       aria-label="On this page"
@@ -39,7 +39,8 @@ export function CaseStudyContents({ sections }) {
         <a
           key={id}
           href={`#${id}`}
-          className={`inline-flex min-h-11 items-center gap-1.5 text-sm ${link}`}
+          aria-current={activeSection === id ? "location" : undefined}
+          className={`inline-flex min-h-11 items-center gap-1.5 text-sm aria-[current=location]:decoration-2 ${link}`}
         >
           <span aria-hidden="true" className="font-serif">
             {sectionNumber(index)}

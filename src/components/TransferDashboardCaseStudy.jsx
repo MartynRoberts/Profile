@@ -1,9 +1,6 @@
 import { CaseStudyHeader } from "./CaseStudyHero";
 import TransferPerformanceChart from "./TransferPerformanceChart";
-import {
-  CaseStudyScreenshot,
-  CaseStudySectionLabel,
-} from "./CaseStudyUI";
+import { CaseStudyScreenshot, CaseStudySectionLabel } from "./CaseStudyUI";
 import GalleryViewer, { GalleryZoomIcon } from "./GalleryViewer";
 import { H2 } from "./UI/Header";
 import Section from "./UI/Section";
@@ -37,7 +34,7 @@ const qualityChecks = [
   ],
   [
     "Pages and data access",
-    "Page-level tests use sample data in place of a live database to verify that routes return the expected information and correctly handle future transfers, including scheduled loan expiries.",
+    "Page-level tests use sample data in place of a live database to verify search results and league information. Separate tests check that future transfers are excluded from the latest transfers and that scheduled moves are reflected correctly in current squads.",
   ],
 ];
 
@@ -204,7 +201,7 @@ export default function TransferDashboardCaseStudy({ study, children }) {
                   2025/26
                 </dd>
                 <dd className="mt-1 text-sm">
-                  Use last seasons stats until the new season fixtures begin
+                  Use last season's stats until the new season fixtures begin
                 </dd>
               </div>
             </dl>
@@ -296,8 +293,8 @@ export default function TransferDashboardCaseStudy({ study, children }) {
         <CaseStudySectionLabel sections={sections} id="quality" />
         <H2 className={heading}>Automated testing and quality assurance</H2>
         <p className="mb-5 leading-7">
-          The application includes 100 automated tests across 27 test files,
-          covering business logic, component behaviour, data access and
+          The application includes over 100 automated tests across 27 test
+          files, covering business logic, component behaviour, data access and
           accessibility.
         </p>
         <ul className="grid gap-4 md:grid-cols-3">

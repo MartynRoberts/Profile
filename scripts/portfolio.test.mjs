@@ -135,3 +135,17 @@ test('employment dates, summaries and independent disclosures are prerendered', 
     for (const text of role.achievements) assert.ok(article.includes(text))
   }
 })
+
+test('MiniStore keeps its summary, section links and shopping sequence in the prerendered page', async () => {
+  const html = await read('projects/ministore.html')
+  const ids = ['overview', 'features', 'architecture', 'decisions', 'performance', 'testing', 'front-end-value']
+  const contents = html.split('aria-label="On this page"')[1].split('</nav>')[0]
+  assert.deepEqual([...contents.matchAll(/href="#([^"]+)"/g)].map(match => match[1]), ids)
+  const sections = [...html.matchAll(/<section id="([^"]+)"[^>]*>(.*?)<\/section>/gs)]
+  assert.deepEqual(sections.map(match => match[1]), ids)
+  assert.equal(html.match(/class="project-summary/g)?.length, 1)
+  assert.equal(sections[1][2].match(/<figure\b/g)?.length, 3)
+  assert.equal(sections[2][2].match(/<h3\b/g)?.length, 4)
+  assert.equal(sections[3][2].match(/<h3\b/g)?.length, 3)
+  assert.doesNotMatch(html, /Project goals|Lighthouse performance across four live pages/)
+})

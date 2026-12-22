@@ -81,7 +81,7 @@ const projects = [
   {
     slug: "master-site",
     description:
-      "I brought seven separate codebases together on the Aurora Commerce platform. I shared the shopping features while each brand kept its own theme, content and configuration.",
+      "I brought seven separate front-end codebases together into a central framework on the Aurora Commerce platform. All shared the core shopping features while each brand kept its own theme, content and configuration.",
     media: {
       variant: "illustration",
       image: {
@@ -94,7 +94,7 @@ const projects = [
     title: "Master Site",
     summaryItems: [
       { label: "Scope", value: "Seven retail brands" },
-      { label: "Consolidation", value: "Seven codebases into one" },
+      { label: "Consolidation", value: "One shared frontend" },
       { label: "Configuration", value: "Brand-level overrides" },
     ],
     summary:
@@ -126,7 +126,11 @@ const projects = [
     slug: "transfer-dashboard",
     description:
       "Bringing together my interests in football and software development, I created a full-stack analytics application for exploring transfer activity, comparing club expenditure and analysing player valuations.",
-    media: { variant: "responsive", desktop: transferDesktop, mobile: transferMobile },
+    media: {
+      variant: "responsive",
+      desktop: transferDesktop,
+      mobile: transferMobile,
+    },
     title: "Transfer Dashboard",
     summaryItems: [
       { label: "Scope", value: "Five European leagues" },
@@ -146,7 +150,11 @@ const projects = [
     slug: "ministore",
     description:
       "A full-stack e-commerce application built with Next.js, React and TypeScript, covering the complete shopping journey from product discovery and variant selection through to basket management and checkout.",
-    media: { variant: "responsive", desktop: catalogue, mobile: mobileCatalogue },
+    media: {
+      variant: "responsive",
+      desktop: catalogue,
+      mobile: mobileCatalogue,
+    },
     title: "MiniStore",
     summaryItems: [
       { label: "Product discovery", value: "Shareable search filters" },

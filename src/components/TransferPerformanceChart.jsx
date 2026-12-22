@@ -1,6 +1,6 @@
 import ExternalLink from "./UI/ExternalLink";
 import { useEffect, useRef, useState } from "react";
-import { performanceAudits } from "../data/transferPerformance";
+import { performanceAudits as transferAudits } from "../data/transferPerformance";
 
 const devices = ["Mobile", "Desktop"];
 
@@ -16,7 +16,12 @@ const metrics = [
   ["Cumulative Layout Shift", "cls"],
 ];
 
-export default function TransferPerformanceChart({ live }) {
+export default function TransferPerformanceChart({
+  live,
+  performanceAudits = transferAudits,
+  caption = "Lighthouse performance across four live pages",
+  methodology = "Measured on 3 December 2026 using Lighthouse 13.4.1 in Chrome, with one run per route and device preset. These are lab results. Real-user performance can vary.",
+}) {
   const barsRef = useRef(null);
   const [animateBars, setAnimateBars] = useState(false);
 
@@ -37,7 +42,7 @@ export default function TransferPerformanceChart({ live }) {
   return (
     <figure className="rounded-xl bg-theme-deep p-5 text-theme-soft sm:p-6">
       <figcaption className="font-serif text-sm font-semibold text-white">
-        Lighthouse performance across four live pages
+        {caption}
       </figcaption>
       <p className="mt-2 text-sm">Performance score out of 100</p>
       <ul role="list" aria-label="Performance score bands" className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-xs">
@@ -50,7 +55,7 @@ export default function TransferPerformanceChart({ live }) {
       </ul>
       <ul ref={barsRef} role="list" className="mt-4 grid gap-3 md:grid-cols-2">
         {performanceAudits.map(({ name, path, scores }) => (
-          <li key={path} className="rounded-lg border border-theme-soft/25 bg-theme-soft/8 p-3 sm:p-4">
+          <li key={path} className="only:col-span-full rounded-lg border border-theme-soft/25 bg-theme-soft/8 p-3 sm:p-4">
             <h3>
               <ExternalLink
                 href={new URL(path, live).href}
@@ -92,7 +97,7 @@ export default function TransferPerformanceChart({ live }) {
         </summary>
         <div className="mt-3 grid gap-4 lg:grid-cols-2">
           {performanceAudits.map(({ name, path, scores }) => (
-            <table key={path} className="w-full table-fixed text-sm">
+            <table key={path} className="only:col-span-full w-full table-fixed text-sm">
               <caption className="mb-1 text-left font-semibold text-white">{name}</caption>
               <thead>
                 <tr>
@@ -116,7 +121,7 @@ export default function TransferPerformanceChart({ live }) {
         </div>
       </details>
       <p className="mt-4 text-sm leading-6">
-        Measured on 3 December 2026 using Lighthouse 13.4.1 in Chrome, with one run per route and device preset. These are lab results. Real-user performance can vary.
+        {methodology}
       </p>
     </figure>
   );
