@@ -1,26 +1,25 @@
+import { CaseStudyHeader } from "./CaseStudyHero";
 import { caseStudies } from "../data/caseStudies";
 import {
   CaseStudyBackLink,
   CaseStudyScreenshot,
-  StudyIntro,
 } from "./CaseStudyUI";
 import MasterSiteCaseStudy from "./MasterSiteCaseStudy";
 import MiniStoreCaseStudy from "./MiniStoreCaseStudy";
 import TransferDashboardCaseStudy from "./TransferDashboardCaseStudy";
 
+const wordpressSections = [
+  ["problem", "The problem"],
+  ["starting-point", "A reusable starting point"],
+  ["editing-content", "Editing content"],
+];
+
 function WordPressCaseStudy({ study, children }) {
   const [image] = study.images;
   return (
     <article className="wordpress">
-      <header className="pt-8 sm:pt-12">
-        <CaseStudyBackLink />
-        <StudyIntro study={study}>
-          I developed a reusable theme and plugin framework for bespoke
-          small-business websites. I wanted a quicker starting point for
-          development and a simpler way for clients to edit their sites.
-        </StudyIntro>
-      </header>
-      <section>
+      <CaseStudyHeader study={study} sections={wordpressSections} />
+      <section id="problem">
         <h2>The problem</h2>
         <p>
           Each small business needs a website that reflects its own identity. As
@@ -29,7 +28,7 @@ function WordPressCaseStudy({ study, children }) {
           content.
         </p>
       </section>
-      <section>
+      <section id="starting-point">
         <h2>A reusable starting point</h2>
         <p>
           I built the framework around a WordPress theme and plugin. This gives
@@ -41,7 +40,7 @@ function WordPressCaseStudy({ study, children }) {
           information shown on the contact page and in the footer.
         </p>
       </section>
-      <section>
+      <section id="editing-content">
         <h2>Editing content</h2>
         <p>
           I simplified the editing experience so clients can focus on the

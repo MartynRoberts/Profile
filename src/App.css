@@ -69,7 +69,7 @@ a:hover, #experience summary:hover, #contact button:hover {
 }
 .skip:not(:focus) { transform: translateY(-160%); }
 
-#header, #header nav, #footer, .actions, .study-nav, #work ul, .study-intro ul {
+#header, #header nav, #footer, .actions, .study-nav, #work ul {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -155,7 +155,7 @@ section, #projects { scroll-margin-top: 2rem; }
 #work h3 { margin: .65rem 0 1rem; }
 #work h3 a { text-decoration-color: #bdb6ff80; }
 #work h3 a:hover { text-decoration-color: currentColor; }
-#work ul, .study-intro ul { gap: .25rem 1.25rem; margin: 1rem 0 .75rem; }
+#work ul { gap: .25rem 1.25rem; margin: 1rem 0 .75rem; }
 
 #experience article, #experience > details {
   border-top: 1px solid var(--rule);
@@ -254,9 +254,157 @@ input:focus, textarea:focus { border-color: #e1dcff; }
 .study :is(.font-semibold, .font-bold, .font-medium) { font-weight: 400; }
 .study :is(.uppercase, .tracking-widest) { text-transform: none; letter-spacing: normal; }
 .study .font-serif:not(h2) { font-family: inherit; }
-.study .study-intro > * + *, .wordpress section p { margin-top: 1rem; }
-.study-intro { min-width: 0; }
-.study article:not(.wordpress) h1 { font-size: clamp(2.5rem, 4.9vw, 4.25rem); }
+.wordpress section p { margin-top: 1rem; }
+
+.case-study-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-top: 3.5rem;
+  gap: 2.5rem;
+}
+.case-study-header > a { justify-self: start; }
+.case-study-header > .case-study-hero { margin-block: .5rem; }
+.case-study-header + section {
+  margin-top: 0;
+  padding-top: 5rem;
+  border-top: 0;
+}
+
+.case-study-hero {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 3rem;
+  font-size: 1rem;
+}
+.case-study-hero__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  min-width: 0;
+}
+.case-study-hero h1 {
+  margin-top: 1rem;
+  font-size: clamp(2.5rem, 5.25vw, 4rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.case-study-hero__description {
+  font-size: 1.125rem;
+  max-width: 55ch;
+}
+.case-study-hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1rem;
+  line-height: 1.5;
+}
+.case-study-hero ul {
+  text-wrap: balance;
+  line-height: 1.5;
+  margin-bottom: -.5rem;
+}
+.case-study-hero li {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+  margin-bottom: .5rem;
+}
+.case-study-hero li:not(:last-child) { margin-inline-end: 1rem; }
+
+.case-study-media {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  margin: 0;
+}
+.case-study-media img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+/* Trim the transparent padding around the three storefronts. */
+.case-study-media--illustration { overflow: hidden; }
+.case-study-media--illustration img {
+  object-position: center;
+  scale: 1.1;
+}
+.case-study-media__desktop, .case-study-media__mobile {
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+.case-study-media--responsive .case-study-media__desktop {
+  inset: 0 auto auto 0;
+  width: 85%;
+  height: auto;
+}
+.case-study-media .case-study-media__mobile {
+  inset: auto 0 0 auto;
+  width: 26%;
+  height: auto;
+  border-radius: 12px;
+}
+
+@media (width < 1200px) {
+  .case-study-hero { gap: 2.5rem; }
+}
+@media (width < 1024px) {
+  .case-study-hero { gap: 2rem; }
+}
+@media (width < 900px) {
+  .case-study-header { padding-top: 2rem; gap: 2rem; }
+  .case-study-header > .case-study-hero { margin-block: 0; }
+  .case-study-header + section { padding-top: 3.5rem; }
+  .case-study-hero { grid-template-columns: minmax(0, 1fr); }
+  .case-study-hero__content { gap: 1rem; }
+  .case-study-hero h1 { margin-top: .75rem; }
+  .case-study-hero__description { font-size: 1rem; }
+  .case-study-media { max-width: 40rem; justify-self: center; }
+}
+
+.project-summary {
+  display: grid;
+  border-block: 1px solid var(--rule);
+  font: 400 1rem/1.5 var(--font-sans);
+  color: var(--ink);
+}
+.project-summary > div {
+  display: grid;
+  align-content: start;
+  gap: .25rem;
+  min-width: 0;
+  padding-block: 1rem;
+}
+.project-summary dt { font-size: .875rem; color: var(--link); }
+.project-summary > div + div { border-top: 1px solid var(--rule); }
+
+@media (min-width: 23.75rem) and (width < 48rem) {
+  .project-summary > div {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: baseline;
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .project-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .project-summary > div { padding: 1rem; }
+  .project-summary > div + div {
+    border-top: none;
+    border-inline-start: 1px solid var(--rule);
+  }
+}
+
+@media (min-width: 64rem) {
+  .project-summary { font-size: 1.125rem; }
+  .project-summary > div { padding: 1.25rem; }
+}
+
 .study button[aria-haspopup="dialog"]:focus-visible { outline-offset: -4px; }
 .study dialog button { background: #353e59; }
 .study dialog button:hover, .study button:hover .bg-slate-950\/85 { background: #414878; }
@@ -276,9 +424,9 @@ input:focus, textarea:focus { border-color: #e1dcff; }
   color: #e2e4ed;
   margin: 0;
 }
-.wordpress .study-intro, .wordpress section { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
-.wordpress figure { margin-top: 2rem; }
-.wordpress img { border-radius: .75rem; }
+.wordpress section + section { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+.wordpress section figure { margin-top: 2rem; }
+.wordpress section img { border-radius: .75rem; }
 .wordpress figcaption { margin-top: .75rem; }
 
 @media (min-width: 48rem) and (max-width: 63.99rem) {

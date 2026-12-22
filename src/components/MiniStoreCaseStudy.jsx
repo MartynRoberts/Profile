@@ -1,7 +1,6 @@
+import { mobileCatalogue } from "../data/caseStudies";
+import { CaseStudyHeader } from "./CaseStudyHero";
 import {
-  CaseStudyBackLink,
-  CaseStudyContents,
-  StudyIntro,
   CaseStudyScreenshot,
   CaseStudySectionLabel,
 } from "./CaseStudyUI";
@@ -26,9 +25,6 @@ const icons = {
   screen: "M3 4h18v12H3zM12 16v4m-5 0h10",
   code: "m8 6-6 6 6 6m8-12 6 6-6 6m-2-14-4 16",
   image: "M3 4h18v16H3zM4 17l5-5 3 3 3-4 5 6M8 8h.01",
-  heart:
-    "M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8Z",
-  layers: "m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5",
   data: "M20 5c0 1.7-3.6 3-8 3S4 6.7 4 5s3.6-3 8-3 8 1.3 8 3ZM4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",
   test: "M9 3h6m-5 0v7l-5 8a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-8V3M8 15h8",
   access: "M12 4h.01M4 8l8 2 8-2m-8 2v5m0 0-4 6m4-6 4 6",
@@ -63,13 +59,7 @@ const features = [
     "Responsive and accessible interface",
     "Responsive layouts adapt to different screen sizes, supported by semantic HTML, keyboard-accessible controls and visible focus states.",
     "lg:col-span-4",
-    {
-      src: "/projects/ministore/section-2-responsive.webp",
-      previewWidths: [136, 272],
-      alt: "MiniStore’s mobile shirts catalogue with search, category and sorting controls",
-      width: 371,
-      height: 664,
-    },
+    mobileCatalogue,
   ],
   [
     "Product details and variants",
@@ -219,15 +209,6 @@ const decisions = [
   ],
 ];
 
-const skills = [
-  "Component architecture",
-  "State management",
-  "Accessible UI",
-  "Responsive design",
-  "API integration",
-  "Testing and maintainability",
-];
-
 function Icon({ name }) {
   return (
     <svg
@@ -261,76 +242,10 @@ function Cards({ items, className }) {
   );
 }
 
-function BrowserBar() {
-  return (
-    <div
-      aria-hidden="true"
-      className="flex gap-1.5 border-b border-slate-200 bg-slate-50 px-3 py-2"
-    >
-      <span className="size-2 rounded-full bg-red-400" />
-      <span className="size-2 rounded-full bg-amber-400" />
-      <span className="size-2 rounded-full bg-emerald-400" />
-    </div>
-  );
-}
-
 export default function MiniStoreCaseStudy({ study, children }) {
-  const [catalogue] = study.images;
-
   return (
     <article className="text-slate-600">
-      <header className="pt-8 sm:pt-12">
-        <CaseStudyBackLink />
-        <div className="mt-8 grid items-center gap-8 pb-10 md:grid-cols-2 lg:gap-12">
-          <div className="min-w-0">
-            <StudyIntro study={study}>
-              A full-stack e-commerce application built with Next.js, React and
-              TypeScript, covering the complete shopping journey from product
-              discovery and variant selection through to basket management and
-              checkout.
-            </StudyIntro>
-          </div>
-          <figure className="min-w-0 overflow-hidden rounded-xl border border-slate-200 shadow-lg">
-            <BrowserBar />
-            <CaseStudyScreenshot
-              image={catalogue}
-              sizes="(min-width: 64rem) min(534px, calc(44.4vw - 26px)), (min-width: 48rem) calc(44.4vw - 18px), calc(100vw - 50px)"
-              fetchPriority="high"
-              className="h-auto w-full"
-            />
-          </figure>
-        </div>
-        <dl className="grid gap-x-5 gap-y-4 border-y border-slate-200 py-5 sm:grid-cols-1 lg:grid-cols-3">
-          {[
-            [
-              "Stack",
-              "React, Next.js, TypeScript, Tailwind CSS, PostgreSQL and SQLite",
-              "layers",
-            ],
-            [
-              "Focus",
-              "Product discovery, responsive design, application architecture and accessibility",
-              "search",
-            ],
-            [
-              "Highlights",
-              "Shareable search filters, optimistic UI updates, server-side checkout validation and reusable components",
-              "heart",
-            ],
-          ].map(([label, value, icon]) => (
-            <div key={label}>
-              <dt className="flex items-center gap-2 font-serif text-xs font-semibold uppercase tracking-wide text-theme-dark">
-                <Icon name={icon} />
-                {label}
-              </dt>
-              <dd className="mt-1 pl-8 text-sm leading-6 text-slate-800">
-                {value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <CaseStudyContents sections={sections} />
-      </header>
+      <CaseStudyHeader study={study} sections={sections} />
 
       <Section id="overview" className={rule}>
         <CaseStudySectionLabel sections={sections} id="overview" />

@@ -1,8 +1,5 @@
+import { CaseStudyHeader } from "./CaseStudyHero";
 import {
-  CaseStudyBackLink,
-  CaseStudyContents,
-  StudyIntro,
-  CaseStudyFacts,
   CaseStudyScreenshot,
   CaseStudySectionLabel,
 } from "./CaseStudyUI";
@@ -199,27 +196,7 @@ function StorefrontGallery({ media, openLightbox }) {
 export default function MasterSiteCaseStudy({ study, children }) {
   return (
     <article className="text-slate-600">
-      <header className="pt-8 sm:pt-12">
-        <CaseStudyBackLink />
-        <div className={`mt-10 ${split} items-center pb-10 sm:mt-14 sm:pb-14`}>
-          <div className="min-w-0">
-            <StudyIntro study={study}>
-              I brought seven separate codebases together on the Aurora Commerce
-              platform. I shared the shopping features while each brand kept its
-              own theme, content and configuration.
-            </StudyIntro>
-          </div>
-          <ArchitectureDiagram images={study.images} />
-        </div>
-        <CaseStudyFacts
-          facts={[
-            ["Rollout", "7 retail brands"],
-            ["Shared core", "Reusable commerce templates"],
-            ["Per theme", "Configuration and asset builds"],
-          ]}
-        />
-        <CaseStudyContents sections={sections} />
-      </header>
+      <CaseStudyHeader study={study} sections={sections} />
 
       <Section id="architecture" className={sectionClass}>
         <div className={split}>
@@ -237,6 +214,9 @@ export default function MasterSiteCaseStudy({ study, children }) {
               checkout template for delivery choices once and keep each shop’s
               own styling.
             </p>
+            <div className="mt-6">
+              <ArchitectureDiagram images={study.images} />
+            </div>
           </div>
           <figure className={`${themePanel} p-5 sm:p-6`}>
             <figcaption className="font-serif text-sm leading-6 text-theme-soft/75">

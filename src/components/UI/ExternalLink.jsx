@@ -21,7 +21,7 @@ export function ExternalLinkIcon() {
   );
 }
 
-export default function ExternalLink({ children, rel, ...props }) {
+export default function ExternalLink({ children, rel = "", ...props }) {
   return (
     <a {...props} target="_blank" rel={rel ? `noopener noreferrer ${rel}` : "noopener noreferrer"}>
       {children}{" "}<ExternalLinkIcon />

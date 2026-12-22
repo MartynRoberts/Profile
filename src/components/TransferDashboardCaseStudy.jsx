@@ -1,9 +1,6 @@
+import { CaseStudyHeader } from "./CaseStudyHero";
 import TransferPerformanceChart from "./TransferPerformanceChart";
 import {
-  CaseStudyBackLink,
-  CaseStudyContents,
-  StudyIntro,
-  CaseStudyFacts,
   CaseStudyScreenshot,
   CaseStudySectionLabel,
 } from "./CaseStudyUI";
@@ -149,47 +146,9 @@ function DashboardGallery({ media, openLightbox }) {
 }
 
 export default function TransferDashboardCaseStudy({ study, children }) {
-  const [desktop, mobile] = study.images;
-
   return (
     <article className="text-slate-600">
-      <header className="pt-8 sm:pt-12">
-        <CaseStudyBackLink />
-        <div className={`mt-10 pb-10 sm:mt-14 sm:pb-14 ${split}`}>
-          <div className="min-w-0">
-            <StudyIntro study={study}>
-              Combining my football and software development interests, I
-              created a full-stack football analytics application covering
-              Europe's five major leagues, combining interactive spending
-              charts, individual transfer records and squad valuations.
-            </StudyIntro>
-          </div>
-          <div aria-hidden="true" className="relative min-w-0 pb-[7%] pr-[15%]">
-            <CaseStudyScreenshot
-              image={desktop}
-              sizes="(min-width: 64rem) min(459px, calc(37.74vw - 17px)), (min-width: 48rem) calc(37.74vw - 10px), calc(85vw - 41px)"
-              alt=""
-              fetchPriority="high"
-              className="h-auto w-full rounded-xl border border-slate-200 shadow-md"
-            />
-            <CaseStudyScreenshot
-              image={mobile}
-              sizes="(min-width: 64rem) min(141px, calc(11.544vw - 5px)), (min-width: 48rem) calc(11.544vw - 3px), calc(26vw - 12px)"
-              alt=""
-              fetchPriority="low"
-              className="absolute right-0 bottom-0 h-auto w-[26%] rounded-xl border border-slate-200 shadow-md"
-            />
-          </div>
-        </div>
-        <CaseStudyFacts
-          facts={[
-            ["Scope", "Five European leagues"],
-            ["Data pipeline", "Staged data imports"],
-            ["Analysis", "Fee versus valuation"],
-          ]}
-        />
-        <CaseStudyContents sections={sections} />
-      </header>
+      <CaseStudyHeader study={study} sections={sections} />
 
       <Section id="data-architecture" className={rule}>
         <div className={split}>

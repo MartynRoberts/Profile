@@ -50,6 +50,39 @@ test('production pages have unique project routes, working links and metadata', 
   assert.equal(JSON.parse(entities[0][1])['@type'], 'Person')
 })
 
+test('case study heroes preserve copy, technology order, project links and media', async () => {
+  for (const study of caseStudies) {
+    const html = await read(study.path.slice(1) + '.html')
+    const header = html.split('<header class="case-study-header">')[1].split('</header>')[0]
+    const hero = header.split('<div class="case-study-hero">')[1].split('<dl')[0]
+    assert.ok(header.indexOf('href="/#work"') < header.indexOf('<h1>'))
+    assert.ok(hero.includes(study.context) && hero.includes(study.description))
+    assert.deepEqual([...hero.matchAll(/<li>(.*?)<\/li>/g)].map(m => m[1]), study.stack)
+    const links = [study.live, study.source].filter(Boolean)
+    assert.deepEqual([...hero.matchAll(/href="([^"]+)"/g)].map(m => m[1]), links)
+    assert.equal(hero.includes('case-study-hero__links'), links.length > 0)
+    const images = hero.match(/<img\b[^>]*>/g)
+    assert.equal(images.length, study.media.variant === 'responsive' ? 2 : 1)
+    assert.match(images[0], /fetchpriority="high"/i)
+    assert.doesNotMatch(images[0], /loading="lazy"/)
+    if (study.slug === 'master-site') {
+      assert.doesNotMatch(header, /Architecture at a glance/)
+      assert.match(html.split('id="architecture"')[1].split('</section>')[0], /Architecture at a glance/)
+    }
+  }
+})
+
+test('each case study prerenders three summary items before section navigation', async () => {
+  for (const study of caseStudies) {
+    const html = await read(study.path.slice(1) + '.html')
+    const summaries = [...html.matchAll(/<dl class="project-summary[^"]*">([\s\S]*?)<\/dl>\s*<nav aria-label="On this page"/g)]
+    assert.equal(summaries.length, 1, study.title)
+    const items = [...summaries[0][1].matchAll(/<dt>(.*?)<\/dt><dd>(.*?)<\/dd>/g)]
+    assert.equal(items.length, 3, study.title)
+    assert.deepEqual(items.map(([, label, value]) => ({ label, value })), study.summaryItems)
+  }
+})
+
 test('llms.txt links to the published profile, CV and all case studies', async () => {
   const guide = await read('llms.txt')
   assert.match(guide, /^# Martyn Roberts\n/)
