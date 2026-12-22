@@ -11,7 +11,7 @@ import Contact from "./components/Contact";
 
 function App({ caseStudy }) {
   return (
-    <div className="wrap">
+    <div id="top">
       <a
         href="#main-content"
         className="skip"

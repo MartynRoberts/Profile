@@ -31,7 +31,7 @@ function Role({ role, earlier = false }) {
       {achievements.length > 0 && (earlier ? list : (
         <details>
           <summary>View achievements<span className="sr-only"> at {company}</span></summary>
-          {list}
+          <div>{list}</div>
         </details>
       ))}
     </article>
@@ -45,7 +45,9 @@ export default function Experience() {
       {roles.slice(0, 4).map(role => <Role key={role.id} role={role} />)}
       <details>
         <summary>Earlier experience</summary>
-        {roles.slice(4).map(role => <Role key={role.id} role={role} earlier />)}
+        <div>
+          {roles.slice(4).map(role => <Role key={role.id} role={role} earlier />)}
+        </div>
       </details>
     </section>
   );

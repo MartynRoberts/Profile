@@ -13,7 +13,7 @@ const sections = [
   ["features", "Feature highlights"],
   ["architecture", "Architecture at a glance"],
   ["decisions", "Key front-end decisions"],
-  ["front-end-value", "Developer value"],
+  ["front-end-value", "Reflection"],
 ];
 
 const panel = "min-w-0 rounded-xl border border-slate-200 bg-white p-4";
@@ -39,43 +39,45 @@ const goals = [
   [
     "search",
     "Product discovery",
-    "Help shoppers find the right products quickly with search and filters.",
+    "Help shoppers find relevant products through search, filtering and sorting.",
   ],
   [
     "basket",
     "Basket and checkout",
-    "Make the path from product to order clear, with stock and price checks.",
+    "Provide a consistent purchasing journey with server-side stock and pricing validation.",
   ],
   [
     "screen",
     "Responsive experience",
-    "Keep the experience usable across desktop, tablet and mobile.",
+    "Maintain usability and accessibility across desktop, tablet and mobile devices.",
   ],
   [
     "code",
-    "Realistic constraints",
-    "Work with an external product feed, persistence and code that can be maintained.",
+    "Application architecture",
+    "Integrate external product data, persistent storage and reusable components within a maintainable architecture.",
   ],
 ];
 
 const features = [
   [
-    "Responsive and accessible UI",
-    "Responsive layouts that work across desktop, tablet and mobile, with keyboard-friendly controls and clear, semantic markup.",
+    "Responsive and accessible interface",
+    "Responsive layouts adapt to different screen sizes, supported by semantic HTML, keyboard-accessible controls and visible focus states.",
     "lg:col-span-4",
     {
-      name: "responsive",
+      src: "/projects/ministore/section-2-responsive.webp",
+      previewWidths: [136, 272],
       alt: "MiniStore’s mobile shirts catalogue with search, category and sorting controls",
       width: 371,
       height: 664,
     },
   ],
   [
-    "Product pages and variants",
-    "Detailed product pages with images, variants such as clothing sizes, and server-backed stock availability.",
+    "Product details and variants",
+    "Product pages combine imagery, variant selection and server-backed stock availability, allowing shoppers to review available options before adding items to their basket.",
     "lg:col-span-4",
     {
-      name: "product",
+      src: "/projects/ministore/section-2-product.webp",
+      previewWidths: [288, 448],
       alt: "MiniStore product gallery showing a red check shirt and four photo thumbnails",
       width: 611,
       height: 523,
@@ -83,10 +85,11 @@ const features = [
   ],
   [
     "Basket and checkout",
-    "A persistent basket with server-calculated totals, delivery and validation for stock and price changes.",
+    "A persistent shopping basket with server-calculated totals, delivery options and validation for changes in stock availability and pricing.",
     "lg:col-span-4",
     {
-      name: "basket",
+      src: "/projects/ministore/section-2-basket.webp",
+      previewWidths: [224, 352],
       alt: "MiniStore basket drawer with a watch, quantity controls, subtotal and Checkout button",
       width: 502,
       height: 534,
@@ -96,61 +99,82 @@ const features = [
 
 const architecture = [
   [
-    "UI layer",
+    "Presentation layer",
     [
       ["Next.js / React", "Catalogue, product, checkout and admin pages"],
-      ["Reusable components", "Product cards, controls and forms"],
-      ["Responsive layouts", "Desktop, tablet and mobile"],
-    ],
-  ],
-  [
-    "State strategy",
-    [
-      ["URL state", "Filters, search and sorting (shareable and persistent)"],
-      ["Local UI state", "Selections and temporary UI (e.g. variants, forms)"],
       [
-        "Server-driven totals",
-        "Stock, pricing and checkout totals from the server",
+        "Reusable components",
+        "Shared product cards, form controls and interface elements.",
+      ],
+      [
+        "Responsive layouts",
+        "Adaptive layouts for desktop, tablet and mobile devices.",
       ],
     ],
   ],
   [
-    "Application layer",
+    "State management",
     [
-      ["Catalogue service", "Search, filter and paginate products"],
-      ["Basket service", "Add, update and remove items"],
+      [
+        "URL state",
+        "Shareable search queries, filters and sorting preferences.",
+      ],
+      [
+        "Local component state",
+        "Temporary interface state, including variant selections and form inputs.",
+      ],
+      [
+        "Server-managed data",
+        "Authoritative stock availability, pricing and checkout calculations.",
+      ],
+    ],
+  ],
+  [
+    "Application services",
+    [
+      [
+        "Catalogue service",
+        "Product retrieval, filtering, searching and pagination.",
+      ],
+      ["Basket service", "Adding, updating and removing basket items."],
       [
         "Checkout service",
-        "Create and track simulated orders with validated data",
+        "Order validation, creation and tracking of simulated purchases.",
       ],
     ],
   ],
   [
-    "Data layer",
+    "Data access",
     [
       [
-        "Normalised product data",
-        "Consistent shape for catalogue and variants",
+        "Product normalisation",
+        "Consistent data structures for products and variants.",
       ],
-      ["API adapter", "Typed access to product data with error handling"],
       [
-        "Persistence",
-        "PostgreSQL / SQLite for shopping sessions, stock and orders",
+        "API integration",
+        "Typed access to external product data with error handling.",
+      ],
+      [
+        "Persistent storage",
+        "PostgreSQL and SQLite storage for shopping sessions, stock and order data.",
       ],
     ],
   ],
   [
-    "Delivery / quality",
+    "Testing and deployment",
     [
-      ["Vercel deployment", "Production build and hosting"],
-      ["GitHub Actions", "Automated checks and tests on pushes to main"],
+      ["Vercel", "Production builds and application hosting."],
+      [
+        "GitHub Actions",
+        "Automated checks and tests on changes to the main branch.",
+      ],
       [
         "Jest and React Testing Library",
-        "Unit and integration tests for key user flows",
+        "Unit and integration testing of key application behaviour.",
       ],
       [
         "Storybook and Playwright",
-        "Component examples and browser-based interaction tests in Chromium",
+        "Component documentation and browser-based interaction testing.",
       ],
     ],
   ],
@@ -160,41 +184,37 @@ const decisions = [
   [
     "Shareable URL state",
     [
-      "Keep search, filters and sort in the URL.",
-      "Results can be bookmarked or shared.",
-      "Improves navigation and user trust.",
+      "Search queries, filters and sorting preferences are stored in the URL, allowing shoppers to bookmark results, share product selections and retain their browsing context when navigating backwards and forwards.",
     ],
   ],
   [
-    "Optimistic interactions",
+    "Optimistic UI updates",
     [
-      "Instant UI updates for actions like favourites.",
-      "Save in the background and handle errors gracefully.",
-      "Keeps the experience fast and responsive.",
+      "Actions such as adding products to favourites update the interface immediately while changes are persisted in the background. This reduces perceived latency while allowing the application to handle unsuccessful requests.",
     ],
   ],
   [
-    "Responsive patterns",
+    "Responsive design",
     [
-      "Mobile-first, flexible layouts that scale from mobile to desktop.",
-      "Consistent interactions and spacing across breakpoints.",
-      "Key flows such as browsing, product selection and checkout work across screen sizes.",
+      "A mobile-first approach provides a consistent shopping experience across screen sizes, adapting product layouts, navigation and checkout interfaces to the available space.",
     ],
   ],
   [
-    "Reusable component design",
+    "Reusable components",
     [
-      "A small, composable library of product cards, filters, inputs and modals.",
-      "Consistent, maintainable and easy to extend.",
-      "Keeps the UI cohesive and reduces duplication.",
+      "Product cards, filters, form controls and modals are built as reusable components, reducing duplication and maintaining consistency across the application.",
     ],
   ],
   [
     "Accessibility and testing",
     [
-      "Semantic HTML, visible focus and keyboard support.",
-      "Automated tests with Jest and React Testing Library.",
-      "Confidence to refactor and extend the app.",
+      "Semantic HTML, keyboard navigation and visible focus states support accessible interactions. Automated tests using Jest and React Testing Library help identify regressions as functionality evolves.",
+    ],
+  ],
+  [
+    "Server-side checkout validation",
+    [
+      "Stock availability, pricing and order totals are validated on the server, ensuring that checkout calculations reflect current product data rather than relying solely on values held in the browser.",
     ],
   ],
 ];
@@ -230,9 +250,9 @@ function Cards({ items, className }) {
     <ul role="list" className={`grid gap-3 ${className}`}>
       {items.map(([icon, title, description]) => (
         <li key={title} className={panel}>
-          <div className="mb-2 flex items-start gap-2">
+          <div className="flex items-start gap-2">
             <Icon name={icon} />
-            <h3 className="font-bold text-slate-900">{title}</h3>
+            <h3>{title}</h3>
           </div>
           <p className="text-sm leading-6">{description}</p>
         </li>
@@ -264,14 +284,17 @@ export default function MiniStoreCaseStudy({ study, children }) {
         <div className="mt-8 grid items-center gap-8 pb-10 md:grid-cols-2 lg:gap-12">
           <div className="min-w-0">
             <StudyIntro study={study}>
-              I built a responsive shop to explore product discovery, basket behaviour and checkout rules. The demonstration checkout takes no real payments.
+              A full-stack e-commerce application built with Next.js, React and
+              TypeScript, covering the complete shopping journey from product
+              discovery and variant selection through to basket management and
+              checkout.
             </StudyIntro>
           </div>
           <figure className="min-w-0 overflow-hidden rounded-xl border border-slate-200 shadow-lg">
             <BrowserBar />
             <CaseStudyScreenshot
               image={catalogue}
-              sizes="(min-width: 1152px) 526px, (min-width: 1024px) calc(50vw - 50px), (min-width: 768px) calc(50vw - 42px), calc(100vw - 50px)"
+              sizes="(min-width: 64rem) min(534px, calc(44.4vw - 26px)), (min-width: 48rem) calc(44.4vw - 18px), calc(100vw - 50px)"
               fetchPriority="high"
               className="h-auto w-full"
             />
@@ -281,17 +304,17 @@ export default function MiniStoreCaseStudy({ study, children }) {
           {[
             [
               "Stack",
-              "Next.js, React, TypeScript, Tailwind CSS, PostgreSQL and SQLite",
+              "React, Next.js, TypeScript, Tailwind CSS, PostgreSQL and SQLite",
               "layers",
             ],
             [
               "Focus",
-              "Search UX, responsive UI, architecture, accessibility and testing",
+              "Product discovery, responsive design, application architecture and accessibility",
               "search",
             ],
             [
               "Highlights",
-              "Shareable filters, optimistic favourites, server-calculated checkout and reusable components",
+              "Shareable search filters, optimistic UI updates, server-side checkout validation and reusable components",
               "heart",
             ],
           ].map(([label, value, icon]) => (
@@ -313,12 +336,19 @@ export default function MiniStoreCaseStudy({ study, children }) {
         <CaseStudySectionLabel sections={sections} id="overview" />
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
           <div>
-            <H2 className={heading}>Why I created MiniStore</H2>
+            <H2 className={heading}>
+              Applying commercial e-commerce experience
+            </H2>
             <p className="leading-7">
-              I wanted to apply my ecommerce experience to a complete shopping
-              journey. That meant helping shoppers discover products, understand
-              what they were buying, and have trust in a clear and intuitive
-              purchase experience.
+              Having spent over a decade developing e-commerce websites for
+              major UK retailers, I wanted to explore how that experience could
+              be applied to a modern React and Next.js application.
+            </p>
+            <p>
+              MiniStore focuses on the practical challenges of online retail,
+              including product discovery, stock availability, basket
+              persistence and checkout validation. The application simulates the
+              complete checkout process without processing real payments.
             </p>
           </div>
           <div>
@@ -330,28 +360,25 @@ export default function MiniStoreCaseStudy({ study, children }) {
 
       <Section id="features" className={rule}>
         <CaseStudySectionLabel sections={sections} id="features" />
-        <H2 className={heading}>Key features and front-end work</H2>
+        <H2 className={heading}>The shopping experience</H2>
         <ul role="list" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-12">
           {features.map(([title, description, style, screenshot]) => (
             <li
               key={title}
               className={`flex min-w-0 flex-col rounded-xl border border-slate-200 p-5 sm:p-6 ${style}`}
             >
-              <h3 className="font-serif text-xl font-medium leading-tight text-slate-900">
-                {title}
-              </h3>
+              <h3>{title}</h3>
               <span
                 aria-hidden="true"
-                className="my-3 block h-0.5 w-7 bg-theme-dark"
+                className="mt-1 mb-3 block h-0.5 w-7 bg-theme-dark"
               />
               <p className="text-sm leading-6">{description}</p>
               {screenshot && (
                 <div className="@container mt-auto pt-4">
-                  <img
-                    src={`/projects/ministore/section-2-${screenshot.name}.webp`}
-                    alt={screenshot.alt}
-                    width={screenshot.width}
-                    height={screenshot.height}
+                  <CaseStudyScreenshot
+                    image={screenshot}
+                    includeOriginal
+                    sizes={`${(15 * screenshot.width) / screenshot.height}rem`}
                     loading="lazy"
                     decoding="async"
                     className={`mx-auto rounded-lg border border-slate-200 ${screenshot.size ?? "h-[min(15rem,76cqw)] w-auto max-w-full object-contain"}`}
@@ -365,10 +392,14 @@ export default function MiniStoreCaseStudy({ study, children }) {
 
       <Section id="architecture" className={rule}>
         <CaseStudySectionLabel sections={sections} id="architecture" />
-        <H2 className={heading}>Architecture at a glance</H2>
+        <H2 className={heading}>
+          Separating presentation, application logic and data
+        </H2>
         <p className="mb-5 leading-7">
-          The app separates UI, state, services and data so the browsing
-          experience stays maintainable and easy to extend.
+          MiniStore separates presentation, state management, application
+          services and data access into distinct responsibilities. This allows
+          individual parts of the application to evolve independently while
+          keeping commercial logic separate from interface components.
         </p>
         <ul
           role="list"
@@ -379,11 +410,11 @@ export default function MiniStoreCaseStudy({ study, children }) {
               key={title}
               className={`relative min-w-0 rounded-xl border border-slate-200 p-3 ${index % 2 ? "bg-theme-soft" : "bg-slate-50"}`}
             >
-              <h3 className="mb-2 text-sm font-bold text-slate-900">{title}</h3>
+              <h3>{title}</h3>
               <dl className="divide-y divide-slate-200 rounded-lg bg-white/80 px-2">
                 {items.map(([label, detail]) => (
                   <div key={label} className="py-2 text-xs leading-5">
-                    <dt className="font-semibold text-slate-900">{label}</dt>
+                    <dt className="font-bold! text-slate-900">{label}</dt>
                     <dd>{detail}</dd>
                   </div>
                 ))}
@@ -403,12 +434,12 @@ export default function MiniStoreCaseStudy({ study, children }) {
 
       <Section id="decisions" className={rule}>
         <CaseStudySectionLabel sections={sections} id="decisions" />
-        <H2 className={heading}>Key front-end decisions</H2>
+        <H2 className={heading}>Frontend architecture and design decisions</H2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {decisions.map(([title, points]) => (
             <div key={title} className={panel}>
-              <h3 className="mb-2 font-bold text-slate-900">{title}</h3>
-              <ul className="list-disc space-y-1 pl-4 text-sm leading-6">
+              <h3>{title}</h3>
+              <ul className="space-y-1 text-sm leading-6">
                 {points.map((point) => (
                   <li key={point}>{point}</li>
                 ))}
@@ -427,26 +458,19 @@ export default function MiniStoreCaseStudy({ study, children }) {
               inverse
             />
             <H2 className="text-left! text-white!">
-              What this project demonstrates for future roles
+              Bringing commercial experience to modern development
             </H2>
           </div>
           <div className="md:border-l md:border-theme-soft/30 md:pl-6">
             <p className="mb-4 leading-7">
-              MiniStore shows the product thinking and front-end engineering
-              that I bring to a role, from helping shoppers find the right
-              product to making checkout feedback clear and predictable.
+              MiniStore gave me the opportunity to revisit familiar e-commerce
+              challenges using a modern JavaScript stack, drawing on my
+              experience developing customer-facing functionality for
+              established UK retailers. A particular focus was balancing
+              immediate feedback in the browser with reliable server-side
+              validation, while keeping the application accessible, maintainable
+              and straightforward to extend.
             </p>
-            <ul role="list" className="flex flex-wrap gap-2">
-              {skills.map((skill) => (
-                <li
-                  key={skill}
-                  className="rounded-full bg-theme-soft/15 px-3 py-1 text-sm"
-                >
-                  <span aria-hidden="true" className="font-sans">✓ </span>
-                  {skill}
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </Section>

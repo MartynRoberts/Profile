@@ -11,7 +11,7 @@ const sitemap = await read('sitemap.xml')
 
 test('production pages have unique project routes, working links and metadata', async () => {
   assert.deepEqual(caseStudies.map(s => s.slug), [
-    'master-site', 'wordpress-starter-framework', 'transfer-dashboard', 'ministore',
+    'master-site', 'custom-wordpress-framework', 'transfer-dashboard', 'ministore',
   ])
   const pages = new Map([['/', home]])
   for (const study of caseStudies) {
@@ -31,6 +31,12 @@ test('production pages have unique project routes, working links and metadata', 
     assert.equal(html.match(/<h1\b/g)?.length, 1)
     assert.doesNotMatch(html, /noindex/i)
     assert.match(html, /lang="en-GB"/)
+    for (const [tag, href] of html.matchAll(/<a\b[^>]*\shref="([^"]+)"[^>]*>/g)) {
+      if (new URL(href, url).origin !== new URL(url).origin) {
+        assert.match(tag, /\starget="_blank"/, href)
+        assert.match(tag, /\srel="[^"]*\bnoopener\b/, href)
+      }
+    }
     const image = html.match(/property="og:image"\s+content="https:\/\/martynroberts.dev\/([^"]+)"/)[1]
     await access(new URL(image, dist))
     for (const [, ref] of html.matchAll(/(?:href|src)="([/#][^"]*)"/g)) {
@@ -42,6 +48,43 @@ test('production pages have unique project routes, working links and metadata', 
   const entities = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
   assert.equal(entities.length, 1)
   assert.equal(JSON.parse(entities[0][1])['@type'], 'Person')
+})
+
+test('llms.txt links to the published profile, CV and all case studies', async () => {
+  const guide = await read('llms.txt')
+  assert.match(guide, /^# Martyn Roberts\n/)
+  const links = [...guide.matchAll(/\]\(([^)]+)\)/g)].map(match => match[1])
+  for (const path of ['/', '/#experience', '/#skills', '/#contact', '/martyn-roberts-cv.pdf', ...caseStudies.map(s => s.path)]) {
+    assert.ok(links.includes('https://martynroberts.dev' + path), path)
+  }
+})
+
+test('only the first project illustration has high fetch priority', () => {
+  const images = home.match(/<img\b[^>]*>/g)
+  for (const [index, study] of caseStudies.entries()) {
+    const tag = images.find(img => img.includes(`src="${study.illustration}"`))
+    assert.ok(tag, study.title)
+    assert.equal(/fetchpriority="high"/i.test(tag), index === 0)
+    assert.ok(tag.includes(index === 0 ? 'loading="eager"' : 'loading="lazy"'))
+  }
+})
+
+test('raster images have responsive sources that exist in the build', async () => {
+  for (const page of ['index.html', ...caseStudies.map(s => s.path.slice(1) + '.html')]) {
+    const html = await read(page)
+    for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
+      if (tag.includes('.svg"')) continue
+      const sources = tag.match(/\bsrcset="([^"]+)"/i)?.[1]
+      assert.ok(sources, tag)
+      if (/\d+w\b/.test(sources)) assert.match(tag, /\bsizes="[^"]+"/)
+      for (const candidate of sources.split(',')) {
+        const [file, descriptor] = candidate.trim().split(/\s+/)
+        await access(new URL(file.slice(1), dist))
+        const width = file.match(/-(\d+)\.webp$/)?.[1]
+        if (width && descriptor.endsWith('w')) assert.equal(descriptor, width + 'w', file)
+      }
+    }
+  }
 })
 
 test('employment dates, summaries and independent disclosures are prerendered', () => {

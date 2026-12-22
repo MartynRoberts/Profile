@@ -3,6 +3,7 @@ import {
   CaseStudyContents,
   StudyIntro,
   CaseStudyFacts,
+  CaseStudyScreenshot,
   CaseStudySectionLabel,
 } from "./CaseStudyUI";
 import { H2 } from "./UI/Header";
@@ -60,7 +61,7 @@ function StepList({ steps }) {
             aria-hidden="true"
             className="font-serif font-semibold text-theme"
           >
-            {String(index + 1).padStart(2, "0")}
+            {String(index + 1)}
           </span>
           <div>
             <span
@@ -122,16 +123,15 @@ function ArchitectureDiagram({ images }) {
 }
 
 const storefrontSizes = {
-  featured: "(min-width: 1152px) 752px, (min-width: 768px) calc(66.67vw - 16px), calc(100vw - 50px)",
-  sidebar: "(min-width: 1152px) 332px, (min-width: 768px) calc(33.33vw - 52px), calc(100vw - 50px)",
-  grid: "(min-width: 1152px) 262px, (min-width: 1024px) calc(25vw - 26px), (min-width: 640px) calc(50vw - 34px), calc(100vw - 50px)",
+  featured:
+    "(min-width: 48rem) min(763px, calc(59.2vw + 16px)), calc(100vw - 50px)",
+  sidebar:
+    "(min-width: 48rem) min(337px, calc(29.6vw - 36px)), calc(100vw - 50px)",
+  grid: "(min-width: 64rem) min(266px, calc(22.2vw - 14px)), (min-width: 48rem) calc(44.4vw - 10px), (min-width: 40rem) calc(50vw - 34px), calc(100vw - 50px)",
 };
 
 function StorefrontImage({ image, position, onEnlarge }) {
   const featured = position === "featured";
-  const base = image.src.replace(".jpg", "-gallery");
-  const widths = featured ? [400, 768, 1200] : [400, 768];
-  const srcSet = widths.map((width) => `${base}-${width}.webp ${width}w`).join(", ");
   return (
     <figure
       className={`min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm ${featured ? "md:row-span-2" : ""}`}
@@ -151,13 +151,10 @@ function StorefrontImage({ image, position, onEnlarge }) {
         onClick={onEnlarge}
         className="group relative block w-full cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-theme-dark"
       >
-        <img
-          src={`${base}-768.webp`}
-          srcSet={srcSet}
+        <CaseStudyScreenshot
+          image={image}
           sizes={storefrontSizes[position]}
           alt=""
-          width={image.width}
-          height={image.height}
           loading="lazy"
           decoding="async"
           className="h-auto w-full"
@@ -207,7 +204,9 @@ export default function MasterSiteCaseStudy({ study, children }) {
         <div className={`mt-10 ${split} items-center pb-10 sm:mt-14 sm:pb-14`}>
           <div className="min-w-0">
             <StudyIntro study={study}>
-              I brought seven separate codebases together on the Aurora Commerce platform. I shared the shopping features while each brand kept its own theme, content and configuration.
+              I brought seven separate codebases together on the Aurora Commerce
+              platform. I shared the shopping features while each brand kept its
+              own theme, content and configuration.
             </StudyIntro>
           </div>
           <ArchitectureDiagram images={study.images} />
@@ -234,8 +233,9 @@ export default function MasterSiteCaseStudy({ study, children }) {
               in a central Smarty library. Smaller template includes handled
               reusable features. Each site’s theme supplied its typography,
               imagery and selected variants, including navigation quick links
-              and social footer content. For example, I could change the checkout
-              template for delivery choices once and keep each shop’s own styling.
+              and social footer content. For example, I could change the
+              checkout template for delivery choices once and keep each shop’s
+              own styling.
             </p>
           </div>
           <figure className={`${themePanel} p-5 sm:p-6`}>
@@ -295,7 +295,7 @@ export default function MasterSiteCaseStudy({ study, children }) {
             <p className="mb-5 leading-7">
               The Smarty configuration loader reads shared settings and language
               files. When a theme file is enabled for that site, the loader
-              applies it in the requested template scope. This keeps
+              applies it and overrides the default settings. This keeps
               brand-specific settings alongside the theme.
             </p>
             <StepList
@@ -316,7 +316,7 @@ export default function MasterSiteCaseStudy({ study, children }) {
             />
           </div>
           <div className={panel}>
-            <h3 className="mb-2 text-xl font-bold">
+            <h3>
               Theme-level design tokens
             </h3>
             <p className="mb-4 leading-7">
@@ -353,7 +353,7 @@ export default function MasterSiteCaseStudy({ study, children }) {
         </p>
         <div className={split}>
           <div className={panel}>
-            <h3 className="mb-4 text-xl font-bold">Stylesheet pipeline</h3>
+            <h3>Stylesheet pipeline</h3>
             <StepList
               steps={[
                 ["Compile Sass or copy CSS"],
@@ -364,7 +364,7 @@ export default function MasterSiteCaseStudy({ study, children }) {
             />
           </div>
           <div className={panel}>
-            <h3 className="mb-4 text-xl font-bold">JavaScript pipeline</h3>
+            <h3>JavaScript pipeline</h3>
             <StepList
               steps={[
                 ["Watch the site’s development scripts"],
@@ -373,8 +373,8 @@ export default function MasterSiteCaseStudy({ study, children }) {
               ]}
             />
             <p className="mt-5 text-sm leading-6 text-slate-600">
-              The shared header selects development or distribution assets
-              according to the site environment.
+              The shared header template selects development or distribution
+              assets according to the site environment.
             </p>
           </div>
         </div>
@@ -392,8 +392,8 @@ export default function MasterSiteCaseStudy({ study, children }) {
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {scope.map(([title, description]) => (
             <li key={title} className={panel}>
-              <h3 className="mb-2 text-lg font-bold">{title}</h3>
-              <p className="leading-7">{description}</p>
+              <h3>{title}</h3>
+              <p>{description}</p>
             </li>
           ))}
         </ul>

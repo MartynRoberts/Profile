@@ -32,15 +32,15 @@ const sections = [
 const qualityChecks = [
   [
     "Business rules",
-    "Jest checks how the app formats transfer fees, handles missing valuations, works out seasons, and calculates player statistics. Tests that depend on the date use a fixed clock so they give repeatable results.",
+    "Jest tests cover transfer fee formatting, missing valuations, season calculations and player statistics. Date-dependent tests use a fixed clock to ensure repeatable results.",
   ],
   [
     "Components and interaction",
-    "React Testing Library checks what users see and interact with. Examples include table headings, labels on mobile, search, menus, and where keyboard focus lands.",
+    "React Testing Library verifies component behaviour from the user's perspective, including table headings, responsive labels, search functionality, menu interactions and keyboard focus.",
   ],
   [
     "Pages and data access",
-    "Page tests use sample data in place of a live database. They check that each page shows the right information, such as keeping future transfers (like the end of a loan) out of the latest transfers list.",
+    "Page-level tests use sample data in place of a live database to verify that routes return the expected information and correctly handle future transfers, including scheduled loan expiries.",
   ],
 ];
 
@@ -129,8 +129,8 @@ function DashboardGallery({ media, openLightbox }) {
               image={image}
               sizes={
                 index === 0
-                  ? "(min-width: 1152px) 844px, (min-width: 640px) calc(77.6vw - 50px), calc(100vw - 48px)"
-                  : "(min-width: 1152px) 244px, (min-width: 640px) calc(22.4vw - 14px), calc(100vw - 48px)"
+                  ? "(min-width: 48rem) min(857px, calc(68.9vw - 12px)), (min-width: 40rem) calc(77.6vw - 50px), calc(100vw - 48px)"
+                  : "(min-width: 48rem) min(248px, calc(19.9vw - 4px)), (min-width: 40rem) calc(22.4vw - 14px), calc(100vw - 48px)"
               }
               alt=""
               loading="lazy"
@@ -158,20 +158,23 @@ export default function TransferDashboardCaseStudy({ study, children }) {
         <div className={`mt-10 pb-10 sm:mt-14 sm:pb-14 ${split}`}>
           <div className="min-w-0">
             <StudyIntro study={study}>
-              I built a full-stack analytics app for Europe’s top five leagues. You can compare clubs in the spending charts, then explore individual transfers and squad valuations.
+              Combining my football and software development interests, I
+              created a full-stack football analytics application covering
+              Europe's five major leagues, combining interactive spending
+              charts, individual transfer records and squad valuations.
             </StudyIntro>
           </div>
           <div aria-hidden="true" className="relative min-w-0 pb-[7%] pr-[15%]">
             <CaseStudyScreenshot
               image={desktop}
-              sizes="(min-width: 1152px) 452px, (min-width: 1024px) calc(42.5vw - 38px), (min-width: 768px) calc(42.5vw - 31px), calc(85vw - 41px)"
+              sizes="(min-width: 64rem) min(459px, calc(37.74vw - 17px)), (min-width: 48rem) calc(37.74vw - 10px), calc(85vw - 41px)"
               alt=""
               fetchPriority="high"
               className="h-auto w-full rounded-xl border border-slate-200 shadow-md"
             />
             <CaseStudyScreenshot
               image={mobile}
-              sizes="(min-width: 1152px) 138px, (min-width: 1024px) calc(13vw - 12px), (min-width: 768px) calc(13vw - 10px), calc(26vw - 13px)"
+              sizes="(min-width: 64rem) min(141px, calc(11.544vw - 5px)), (min-width: 48rem) calc(11.544vw - 3px), calc(26vw - 12px)"
               alt=""
               fetchPriority="low"
               className="absolute right-0 bottom-0 h-auto w-[26%] rounded-xl border border-slate-200 shadow-md"
@@ -194,12 +197,16 @@ export default function TransferDashboardCaseStudy({ study, children }) {
             <CaseStudySectionLabel sections={sections} id="data-architecture" />
             <H2 className={heading}>From source data to structured insights</H2>
             <p className="leading-7">
-              I built the dashboard to make a subject I care about, football
-              analytics, easier to explore. The import starts with leagues,
-              clubs and squads, then enriches player records with transfers,
-              market values, injuries and statistics. Derived metrics run after
-              their inputs are in place. Prisma upserts and season-specific sync
-              markers let selected stages run again without a full refresh.
+              A staged import pipeline establishes leagues, clubs and squad data
+              before enriching player records with transfers, market valuations,
+              injuries and statistics.
+            </p>
+
+            <p className="mt-4 leading-7">
+              Derived metrics are calculated once their dependencies are
+              available. Prisma upserts and season-specific synchronisation
+              markers allow individual stages to be rerun without requiring a
+              full data refresh.
             </p>
           </div>
           <DataPipeline />
@@ -210,12 +217,14 @@ export default function TransferDashboardCaseStudy({ study, children }) {
         <div className={split}>
           <div>
             <CaseStudySectionLabel sections={sections} id="domain-modelling" />
-            <H2 className={heading}>Two season timelines</H2>
+            <H2 className={heading}>
+              Separating transfers from playing seasons
+            </H2>
             <p className="leading-7">
-              Summer transfers can belong to the incoming season while playing
-              statistics will still refer to the previous season. The dashboard
-              tracks transfer and playing seasons separately, so new deals can
-              appear before the playing-season data switches over.
+              Summer transfers can belong to the upcoming season while player
+              performance statistics still relate to the previous one. The
+              dashboard tracks transfer and playing seasons separately, so new
+              deals can appear before the playing-season data switches over.
             </p>
           </div>
           <figure className={darkPanel}>
@@ -236,7 +245,7 @@ export default function TransferDashboardCaseStudy({ study, children }) {
                   2025/26
                 </dd>
                 <dd className="mt-1 text-sm">
-                  Statistics before the season switch
+                  Use last seasons stats until the new season fixtures begin
                 </dd>
               </div>
             </dl>
@@ -248,11 +257,11 @@ export default function TransferDashboardCaseStudy({ study, children }) {
         <CaseStudySectionLabel sections={sections} id="responsive-ui" />
         <H2 className={heading}>One dataset, two presentation modes</H2>
         <p className="mb-6 leading-7">
-          On desktop, aligned columns make it easy to compare fees and
-          valuations across transfers. On smaller screens this is not a feasible
-          approach so the same table rows become cards with visible field
-          labels. The markup keeps its table headers and links to players and
-          clubs.
+          Desktop tables use columns to make transfer fees and player valuations
+          easy to compare. On smaller screens, the same table rows are presented
+          as individual cards with visible field labels, preserving the
+          underlying semantic HTML structure, table headers and links to players
+          and clubs.
         </p>
         <GalleryViewer
           media={study.images}
@@ -263,18 +272,17 @@ export default function TransferDashboardCaseStudy({ study, children }) {
 
       <Section id="accessibility" className={rule}>
         <CaseStudySectionLabel sections={sections} id="accessibility" />
-        <H2 className={heading}>Light and dark themes, accessible controls</H2>
+        <H2 className={heading}>Theming and accessibility</H2>
         <div className={`${split} md:items-stretch`}>
           <div className={panel}>
-            <h3 className="mb-2 text-lg font-bold">
-              System preference and manual control
-            </h3>
+            <h3>System preference and manual control</h3>
             <p className="leading-7">
-              The dashboard follows the device’s colour scheme by default. The
-              theme toggle lets users choose light or dark, stores their choice
-              in a cookie, and restores it on the next visit. CSS custom
-              properties apply the selected palette across the dashboard. The
-              toggle exposes its state through <code>aria-pressed</code>.
+              The dashboard respects the device's colour scheme by default.
+              Users can override this preference using a theme toggle, with
+              their selection stored in a cookie and restored on subsequent
+              visits. CSS custom properties apply the selected colour palette
+              consistently across the application, while{" "}
+              <code>aria-pressed</code> communicates the toggle's state.
             </p>
             <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
               {[
@@ -283,7 +291,8 @@ export default function TransferDashboardCaseStudy({ study, children }) {
               ].map(([theme, caption, alt]) => (
                 <figure key={theme} className="text-center">
                   <img
-                    src={`/projects/transfer-dashboard/theme-toggle-${theme}.png`}
+                    src={`/projects/transfer-dashboard/theme-toggle-${theme}-68.webp`}
+                    srcSet={`/projects/transfer-dashboard/theme-toggle-${theme}-136.webp 2x`}
                     alt={alt}
                     width={68}
                     height={68}
@@ -298,14 +307,14 @@ export default function TransferDashboardCaseStudy({ study, children }) {
             </div>
           </div>
           <div className={panel}>
-            <h3 className="mb-2 text-lg font-bold">Semantic HTML and ARIA</h3>
+            <h3>Semantic HTML and ARIA</h3>
             <p className="leading-7">
-              A skip link leads to the main content. Transfer tables retain
-              scoped headers on small screens, and the duplicate visual card
-              labels are hidden from assistive technology. The menu exposes its
-              expanded state with <code>aria-expanded</code>, and section
-              navigation uses <code>aria-current</code> to identify the active
-              section.
+              A skip link provides direct access to the main content. Responsive
+              tables retain their semantic column headers, with duplicate visual
+              labels hidden from assistive technologies. Navigation controls
+              communicate their expanded state through{" "}
+              <code>aria-expanded</code>, while <code>aria-current</code>{" "}
+              identifies the active section.
             </p>
           </div>
         </div>
@@ -315,47 +324,46 @@ export default function TransferDashboardCaseStudy({ study, children }) {
         <CaseStudySectionLabel sections={sections} id="performance" />
         <H2 className={heading}>Keeping data-heavy pages responsive</H2>
         <p className="mb-6 leading-7">
-          The homepage, leagues index and alphabetical player routes use
-          60-second revalidation. Club and player detail pages let the browser
-          skip rendering selected offscreen sections until they approach the
-          viewport, while reserving space for their content.
+          The homepage, league index and alphabetical player listings use
+          60-second revalidation to balance data freshness with caching
+          efficiency. Club and player detail pages defer rendering selected
+          off-screen sections until they approach the viewport, reserving layout
+          space to minimise unexpected content shifts.
         </p>
         <TransferPerformanceChart live={study.live} />
       </Section>
 
       <Section id="quality" className={rule}>
         <CaseStudySectionLabel sections={sections} id="quality" />
-        <H2 className={heading}>Testing the rules and the interface</H2>
+        <H2 className={heading}>Automated testing and quality assurance</H2>
         <p className="mb-5 leading-7">
-          100 automated tests across 27 test files.
+          The application includes 100 automated tests across 27 test files,
+          covering business logic, component behaviour, data access and
+          accessibility.
         </p>
         <ul className="grid gap-4 md:grid-cols-3">
           {qualityChecks.map(([title, description]) => (
             <li key={title} className={panel}>
-              <h3 className="mb-2 text-lg font-bold">{title}</h3>
+              <h3>{title}</h3>
               <p className="leading-7">{description}</p>
             </li>
           ))}
         </ul>
         <div className="mt-5 grid items-start gap-4 md:grid-cols-2">
           <div className={panel}>
-            <h3 className="mb-2 text-lg font-bold">
-              Automated accessibility checks
-            </h3>
+            <h3>Automated accessibility checks</h3>
             <p className="leading-7">
-              Selected views use jest-axe to catch common accessibility issues.
-              Other checks verify that controls have clear names, announce their
-              state, and sit within recognisable page regions.
+              Selected views use jest-axe to identify common accessibility
+              issues. Additional tests verify accessible names, control states
+              and semantic page landmarks.
             </p>
           </div>
           <div className={panel}>
-            <h3 className="mb-2 text-lg font-bold">
-              Browser and screen-reader review
-            </h3>
+            <h3>Manual accessibility testing</h3>
             <p className="leading-7">
-              For manual review, axe DevTools can scan pages in both themes.
-              NVDA and keyboard navigation can help check what the menus
-              announce, where focus moves, and how transfer tables are read.
+              Manual testing can supplement automated checks through browser
+              accessibility tools, keyboard navigation and NVDA screen-reader
+              testing across both colour schemes.
             </p>
           </div>
         </div>

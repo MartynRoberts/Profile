@@ -8,8 +8,14 @@ const sectionNumber = (index) => String(index + 1).padStart(2, "0");
 
 export function CaseStudyBackLink() {
   return (
-    <a className={`inline-flex min-h-11 items-center text-theme-dark ${link}`} href="/#work">
-      <span aria-hidden="true" className="mr-2">←</span>Back to selected work
+    <a
+      className={`inline-flex min-h-11 items-center text-theme-dark ${link}`}
+      href="/#work"
+    >
+      <span aria-hidden="true" className="mr-2">
+        ←
+      </span>
+      Back to selected work
     </a>
   );
 }
@@ -20,8 +26,11 @@ export function StudyIntro({ study, children }) {
       <p className="context">{study.context}</p>
       <h1>{study.title}</h1>
       <p>{children || study.summary}</p>
-      <p>{study.scope}</p>
-      <ul>{study.stack.map(item => <li key={item}>{item}</li>)}</ul>
+      <ul>
+        {study.stack.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
       {study.live && <CaseStudyProjectLinks {...study} />}
     </div>
   );
@@ -31,7 +40,9 @@ export function CaseStudySectionLabel({ sections, id, inverse = false }) {
   const index = sections.findIndex(([sectionId]) => sectionId === id);
 
   return (
-    <p className={`mb-3 tracking-widest ${labelStyle} ${inverse ? "text-theme-soft!" : ""}`}>
+    <p
+      className={`mb-3 tracking-widest ${labelStyle} ${inverse ? "text-theme-soft!" : ""}`}
+    >
       {sectionNumber(index)} / {sections[index][1]}
     </p>
   );
@@ -68,27 +79,33 @@ function CaseStudyProjectLinks({ live, source, title }) {
       >
         View live project
       </ExternalLink>
-      <ExternalLink
-        href={source}
-        className={`${link} text-theme-dark`}
-      >
+      <ExternalLink href={source} className={`${link} text-theme-dark`}>
         View source
       </ExternalLink>
     </div>
   );
 }
 
-export function CaseStudyScreenshot({ image, sizes, ...props }) {
-  const base = image.src.replace(/(?:-\d+)?\.(?:jpg|webp)$/, "");
-  const srcSet = image.previewWidths
-    .map((width) => `${base}-${width}.webp ${width}w`)
-    .join(", ");
+export function CaseStudyScreenshot({
+  image,
+  sizes,
+  includeOriginal = false,
+  ...props
+}) {
+  const base =
+    image.previewBase ?? image.src.replace(/(?:-\d+)?\.(?:jpg|webp)$/, "");
+  const sources = image.previewWidths.map(
+    (width) => `${base}-${width}.webp ${width}w`,
+  );
+  if (includeOriginal && image.width > image.previewWidths.at(-1)) {
+    sources.push(`${image.src} ${image.width}w`);
+  }
 
   return (
     <img
       src={image.src}
-      srcSet={srcSet}
-      sizes={sizes}
+      srcSet={sources.join(", ")}
+      sizes={props.loading === "lazy" ? `auto, ${sizes}` : sizes}
       alt={image.alt}
       width={image.width}
       height={image.height}

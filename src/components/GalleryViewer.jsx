@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { CaseStudyScreenshot } from "./CaseStudyUI";
 import { trackEvent } from "../utils/analytics";
 
 export function GalleryZoomIcon({ className = "" }) {
@@ -28,6 +29,12 @@ export function ArrowIcon({ direction }) {
       <path d="m12.5 4-6 6 6 6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
+}
+
+// The dialog limits both width and height, including in landscape.
+function enlargedSizes({ width, height }) {
+  const heightLimit = `${82 * width / height}vh`;
+  return `(min-width: 40rem) min(80rem, calc(100vw - 4rem), ${heightLimit}), min(calc(100vw - 1.5rem), ${heightLimit})`;
 }
 
 export default function GalleryViewer({ media, title, preview: Preview }) {
@@ -152,9 +159,10 @@ export default function GalleryViewer({ media, title, preview: Preview }) {
                   aria-label={activeItem.alt}
                 />
               ) : (
-                <img
-                  src={activeItem.src}
-                  alt={activeItem.alt}
+                <CaseStudyScreenshot
+                  image={activeItem}
+                  includeOriginal
+                  sizes={enlargedSizes(activeItem)}
                   className="max-h-[82vh] max-w-full object-contain"
                 />
               )}

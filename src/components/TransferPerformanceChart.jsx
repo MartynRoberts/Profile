@@ -51,7 +51,7 @@ export default function TransferPerformanceChart({ live }) {
       <ul ref={barsRef} role="list" className="mt-4 grid gap-3 md:grid-cols-2">
         {performanceAudits.map(({ name, path, scores }) => (
           <li key={path} className="rounded-lg border border-theme-soft/25 bg-theme-soft/8 p-3 sm:p-4">
-            <h3 className="mb-3 text-sm font-semibold text-white">
+            <h3>
               <ExternalLink
                 href={new URL(path, live).href}
                 className="underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-theme-soft"
