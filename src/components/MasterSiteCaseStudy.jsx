@@ -1,12 +1,6 @@
-import TechnologyTags from "./UI/TechnologyTags";
-import {
-  CaseStudyBackLink,
-  CaseStudyContents,
-  CaseStudyEyebrow,
-  CaseStudyFacts,
-  CaseStudySectionLabel,
-} from "./CaseStudyUI";
-import { H1, H2 } from "./UI/Header";
+import { CaseStudyHeader } from "./CaseStudyHero";
+import { CaseStudyScreenshot, CaseStudySectionLabel } from "./CaseStudyUI";
+import { H2 } from "./UI/Header";
 import Section from "./UI/Section";
 import GalleryViewer, { GalleryZoomIcon } from "./GalleryViewer";
 
@@ -61,7 +55,7 @@ function StepList({ steps }) {
             aria-hidden="true"
             className="font-serif font-semibold text-theme"
           >
-            {String(index + 1).padStart(2, "0")}
+            {String(index + 1)}
           </span>
           <div>
             <span
@@ -79,60 +73,91 @@ function StepList({ steps }) {
   );
 }
 
+function ArchitectureLayer({ title, description, root, paths }) {
+  return (
+    <div className={diagramNode}>
+      <strong className="block text-lg text-white">{title}</strong>
+      <p className="mt-1 text-sm">{description}</p>
+      <div className="mt-4 border-t border-theme-soft/20 pt-3 font-mono text-sm leading-6 [overflow-wrap:anywhere]">
+        <code className="font-semibold text-white">{root}</code>
+        <ul role="list">
+          {paths.map((path, index) => (
+            <li key={path} className="flex gap-2">
+              <span aria-hidden="true" className="text-theme-soft/60">
+                {index === paths.length - 1 ? "└─" : "├─"}
+              </span>
+              <code>{path}</code>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
 function ArchitectureDiagram({ images }) {
   return (
-    <figure className={`${themePanel} p-5 shadow-sm sm:p-6`}>
-      <figcaption className="mb-4 font-serif text-sm font-semibold text-theme-soft">
-        Architecture at a glance
+    <figure className={`${themePanel} mt-6 p-5 shadow-sm sm:p-6`}>
+      <figcaption className="mb-4 flex flex-wrap justify-between gap-x-4 gap-y-1 text-sm">
+        <strong>Architecture at a glance</strong>
+        <span className="text-theme-soft/75">Simplified repository structure</span>
       </figcaption>
-      <div className={diagramNode}>
-        <strong className="block text-lg text-white">Master Site</strong>
-        <span className="text-sm">
-          Shared templates, components and frontend assets
+      <div className="grid items-stretch gap-3 lg:grid-cols-[1fr_auto_1fr_auto_0.9fr]">
+        <ArchitectureLayer
+          title="Master Site"
+          description="Shared templates, components and frontend assets"
+          root="mastersite.cloud/"
+          paths={[
+            "_includes/",
+            "products/components/",
+            "basket/",
+            "checkout/",
+            "_integrations/",
+          ]}
+        />
+        <span aria-hidden="true" className="place-self-center lg:-rotate-90">
+          ↓
         </span>
-      </div>
-      <div className="py-2 text-center" aria-hidden="true">
-        ↓
-      </div>
-      <div className={diagramNode}>
-        <strong className="block text-lg text-white">
-          Configuration and theme layer
-        </strong>
-        <span className="text-sm">
-          Feature settings, language overrides and design tokens
+        <ArchitectureLayer
+          title="Configuration and theme layer"
+          description="Feature settings, language overrides and design tokens"
+          root="brand-domain/theme/"
+          paths={["_config/", "_includes/", "_css/scss/theme.scss", "tracking/"]}
+        />
+        <span aria-hidden="true" className="place-self-center lg:-rotate-90">
+          ↓
         </span>
-      </div>
-      <div className="py-2 text-center" aria-hidden="true">
-        ↓
-      </div>
-      <ul
-        aria-label="Storefronts using Master Site"
-        className="grid grid-cols-2 gap-2 text-center text-xs text-white sm:grid-cols-3"
-      >
-        {images.map(({ brand }) => (
-          <li
-            key={brand}
-            className="grid place-items-center rounded-md border border-theme-soft/25 px-2 py-2"
+        <div className={diagramNode}>
+          <strong className="block text-lg text-white">Brand storefronts</strong>
+          <ul
+            aria-label="Storefronts using Master Site"
+            className="mt-4 grid grid-cols-2 gap-2 text-center text-xs text-white sm:grid-cols-3 lg:grid-cols-2"
           >
-            {brand}
-          </li>
-        ))}
-      </ul>
+            {images.map(({ brand }) => (
+              <li
+                key={brand}
+                className="grid place-items-center rounded-md border border-theme-soft/25 px-2 py-2"
+              >
+                {brand}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </figure>
   );
 }
 
 const storefrontSizes = {
-  featured: "(min-width: 1152px) 752px, (min-width: 768px) calc(66.67vw - 16px), calc(100vw - 50px)",
-  sidebar: "(min-width: 1152px) 332px, (min-width: 768px) calc(33.33vw - 52px), calc(100vw - 50px)",
-  grid: "(min-width: 1152px) 262px, (min-width: 1024px) calc(25vw - 26px), (min-width: 640px) calc(50vw - 34px), calc(100vw - 50px)",
+  featured:
+    "(min-width: 48rem) min(763px, calc(59.2vw + 16px)), calc(100vw - 50px)",
+  sidebar:
+    "(min-width: 48rem) min(337px, calc(29.6vw - 36px)), calc(100vw - 50px)",
+  grid: "(min-width: 64rem) min(266px, calc(22.2vw - 14px)), (min-width: 48rem) calc(44.4vw - 10px), (min-width: 40rem) calc(50vw - 34px), calc(100vw - 50px)",
 };
 
 function StorefrontImage({ image, position, onEnlarge }) {
   const featured = position === "featured";
-  const base = image.src.replace(".jpg", "-gallery");
-  const widths = featured ? [400, 768, 1200] : [400, 768];
-  const srcSet = widths.map((width) => `${base}-${width}.webp ${width}w`).join(", ");
   return (
     <figure
       className={`min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm ${featured ? "md:row-span-2" : ""}`}
@@ -152,13 +177,10 @@ function StorefrontImage({ image, position, onEnlarge }) {
         onClick={onEnlarge}
         className="group relative block w-full cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-theme-dark"
       >
-        <img
-          src={`${base}-768.webp`}
-          srcSet={srcSet}
+        <CaseStudyScreenshot
+          image={image}
           sizes={storefrontSizes[position]}
           alt=""
-          width={image.width}
-          height={image.height}
           loading="lazy"
           decoding="async"
           className="h-auto w-full"
@@ -203,99 +225,27 @@ function StorefrontGallery({ media, openLightbox }) {
 export default function MasterSiteCaseStudy({ study, children }) {
   return (
     <article className="text-slate-600">
-      <header className="px-6 pt-8 sm:pt-12">
-        <CaseStudyBackLink />
-        <div className={`mt-10 ${split} items-center pb-10 sm:mt-14 sm:pb-14`}>
-          <div className="min-w-0">
-            <CaseStudyEyebrow>{study.title} / JD Outdoor</CaseStudyEyebrow>
-            <H1 className="text-slate-900">
-              One framework.
-              <br />
-              <span className="text-theme">Seven storefronts.</span>
-            </H1>
-            <p className="mt-6 max-w-prose text-lg leading-relaxed text-slate-700">
-              I created a framework (dubbed Master Site) at JD Outdoor, bringing
-              shared ecommerce templates and frontend assets together on the
-              Aurora Commerce platform. Each retail brand could use the same
-              shopping features with its own theme, content and configuration.
-            </p>
-            <p className="mt-4 text-sm font-semibold text-slate-700">
-              {study.scope}
-            </p>
-            <TechnologyTags stack={study.stack} />
-          </div>
-          <ArchitectureDiagram images={study.images} />
-        </div>
-        <CaseStudyFacts
-          facts={[
-            ["Rollout", "7 retail brands"],
-            ["Shared core", "Reusable commerce templates"],
-            ["Per theme", "Configuration and asset builds"],
-          ]}
-        />
-        <CaseStudyContents sections={sections} />
-      </header>
+      <CaseStudyHeader study={study} sections={sections} />
 
       <Section id="architecture" className={sectionClass}>
         <div className={split}>
           <div>
             <CaseStudySectionLabel sections={sections} id="architecture" />
-            <H2 className="mb-4 text-black! text-left!">
+            <H2 className="text-black! text-left!">
               Centralised templates. Independent brand themes.
             </H2>
-            <p className="leading-7">
-              I organised product listings, product pages, basket and checkout
-              in a central Smarty library. Smaller template includes handled
-              reusable features. Each site’s theme supplied its typography,
-              imagery and selected variants, including navigation quick links
-              and social footer content.
-            </p>
           </div>
-          <figure className={`${themePanel} p-5 sm:p-6`}>
-            <figcaption className="font-serif text-sm leading-6 text-theme-soft/75">
-              <span aria-hidden="true"># </span>Simplified repository structure
-            </figcaption>
-            <ul role="list" className="space-y-6 font-serif text-sm leading-6">
-              {[
-                [
-                  "mastersite.cloud/",
-                  [
-                    "_includes/",
-                    "products/components/",
-                    "basket/",
-                    "checkout/",
-                    "_integrations/",
-                  ],
-                ],
-                [
-                  "brand-domain/theme/",
-                  [
-                    "_config/",
-                    "_includes/",
-                    "_css/scss/theme.scss",
-                    "tracking/",
-                  ],
-                ],
-              ].map(([root, paths]) => (
-                <li key={root}>
-                  <code className="font-serif">{root}</code>
-                  <ul role="list">
-                    {paths.map((path, index) => (
-                      <li key={path} className="flex gap-2">
-                        <span aria-hidden="true" className="font-mono">
-                          {index === paths.length - 1 ? "└─" : "├─"}
-                        </span>
-                        <code className="min-w-0 font-serif [overflow-wrap:anywhere]">
-                          {path}
-                        </code>
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ul>
-          </figure>
+          <p className="leading-7">
+            I organised product listings, product pages, basket and checkout
+            in a central Smarty library. Smaller template includes handled
+            reusable features. Each site’s theme supplied its typography,
+            imagery and selected variants, including navigation quick links
+            and social footer content. For example, I could change the
+            checkout template for delivery choices once and keep each shop’s
+            own styling.
+          </p>
         </div>
+        <ArchitectureDiagram images={study.images} />
       </Section>
 
       <Section id="configuration" className={sectionClass}>
@@ -308,7 +258,7 @@ export default function MasterSiteCaseStudy({ study, children }) {
             <p className="mb-5 leading-7">
               The Smarty configuration loader reads shared settings and language
               files. When a theme file is enabled for that site, the loader
-              applies it in the requested template scope. This keeps
+              applies it and overrides the default settings. This keeps
               brand-specific settings alongside the theme.
             </p>
             <StepList
@@ -329,9 +279,7 @@ export default function MasterSiteCaseStudy({ study, children }) {
             />
           </div>
           <div className={panel}>
-            <h3 className="mb-2 text-xl font-bold">
-              Theme-level design tokens
-            </h3>
+            <h3>Theme-level design tokens</h3>
             <p className="mb-4 leading-7">
               CSS custom properties give shared components access to each
               brand’s typography, header colours and button styling.
@@ -366,7 +314,7 @@ export default function MasterSiteCaseStudy({ study, children }) {
         </p>
         <div className={split}>
           <div className={panel}>
-            <h3 className="mb-4 text-xl font-bold">Stylesheet pipeline</h3>
+            <h3>Stylesheet pipeline</h3>
             <StepList
               steps={[
                 ["Compile Sass or copy CSS"],
@@ -377,7 +325,7 @@ export default function MasterSiteCaseStudy({ study, children }) {
             />
           </div>
           <div className={panel}>
-            <h3 className="mb-4 text-xl font-bold">JavaScript pipeline</h3>
+            <h3>JavaScript pipeline</h3>
             <StepList
               steps={[
                 ["Watch the site’s development scripts"],
@@ -386,8 +334,8 @@ export default function MasterSiteCaseStudy({ study, children }) {
               ]}
             />
             <p className="mt-5 text-sm leading-6 text-slate-600">
-              The shared header selects development or distribution assets
-              according to the site environment.
+              The shared header template selects development or distribution
+              assets according to the site environment.
             </p>
           </div>
         </div>
@@ -405,8 +353,8 @@ export default function MasterSiteCaseStudy({ study, children }) {
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {scope.map(([title, description]) => (
             <li key={title} className={panel}>
-              <h3 className="mb-2 text-lg font-bold">{title}</h3>
-              <p className="leading-7">{description}</p>
+              <h3>{title}</h3>
+              <p>{description}</p>
             </li>
           ))}
         </ul>
@@ -419,8 +367,8 @@ export default function MasterSiteCaseStudy({ study, children }) {
         </H2>
         <p className="mb-6 leading-7">
           Compare the navigation and search across the seven outdoor brands.
-          Note, these screens show the sites before the business moved the sites
-          onto the Shopify platform.
+          These archived screenshots show the storefronts before JD Outdoor’s
+          migration to Shopify.
         </p>
         <GalleryViewer
           media={study.images}
@@ -428,7 +376,7 @@ export default function MasterSiteCaseStudy({ study, children }) {
           preview={StorefrontGallery}
         />
       </Section>
-      <div className="px-6 pb-8">{children}</div>
+      {children}
     </article>
   );
 }

@@ -1,93 +1,104 @@
-import {
-  CaseStudyBackLink,
-  CaseStudyContents,
-  CaseStudyEyebrow,
-  CaseStudyProjectLinks,
-  CaseStudyScreenshot,
-  CaseStudySectionLabel,
-} from "./CaseStudyUI";
-import { H1, H2 } from "./UI/Header";
+import useActiveSection from "./useActiveSection";
+import TransferPerformanceChart from "./TransferPerformanceChart";
+import { mobileCatalogue } from "../data/caseStudies";
+import { CaseStudyHeader } from "./CaseStudyHero";
+import { CaseStudyScreenshot, CaseStudySectionLabel } from "./CaseStudyUI";
+import { H2 } from "./UI/Header";
 import Section from "./UI/Section";
 
 const sections = [
-  ["overview", "Overview"],
-  ["features", "Feature highlights"],
-  ["architecture", "Architecture at a glance"],
-  ["decisions", "Key front-end decisions"],
-  ["front-end-value", "Developer value"],
+  {
+    id: "overview",
+    link: "Overview",
+    label: "Overview",
+    title: "Applying commercial e-commerce experience",
+    Content: Overview,
+  },
+  {
+    id: "features",
+    link: "Shopping",
+    label: "Shopping journey",
+    title: "From search to checkout",
+    Content: Shopping,
+  },
+  {
+    id: "architecture",
+    link: "Architecture",
+    label: "Architecture",
+    title: "How MiniStore is organised",
+    Content: Architecture,
+  },
+  {
+    id: "decisions",
+    link: "Decisions",
+    label: "Engineering decisions",
+    title: "Key decisions and trade-offs",
+    Content: Decisions,
+  },
+  {
+    id: "performance",
+    link: "Performance",
+    label: "Performance and accessibility",
+    title: "Page performance and keyboard access",
+    Content: Performance,
+  },
+  {
+    id: "testing",
+    link: "Testing",
+    label: "Testing and reliability",
+    title: "Testing real-world shopping scenarios",
+    Content: Testing,
+  },
+  {
+    id: "front-end-value",
+    link: "Reflection",
+    label: "Reflection",
+    title: "Revisiting familiar challenges",
+    Content: Reflection,
+  },
 ];
 
-const panel = "min-w-0 rounded-xl border border-slate-200 bg-white p-4";
-const rule = "border-t border-slate-200";
-const heading = "mb-4 text-black! text-left!";
+const navigation = sections.map(({ id, link }) => [id, link]);
+const labels = sections.map(({ id, label }) => [id, label]);
+const notes = "grid gap-6 md:grid-cols-2";
 
-const icons = {
-  search: "M21 21l-4.4-4.4m2.4-5.6a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z",
-  basket: "M2 4h3l3 12h11l3-9H6m4 13h.01M18 20h.01",
-  screen: "M3 4h18v12H3zM12 16v4m-5 0h10",
-  code: "m8 6-6 6 6 6m8-12 6 6-6 6m-2-14-4 16",
-  image: "M3 4h18v16H3zM4 17l5-5 3 3 3-4 5 6M8 8h.01",
-  heart:
-    "M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8Z",
-  layers: "m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5",
-  data: "M20 5c0 1.7-3.6 3-8 3S4 6.7 4 5s3.6-3 8-3 8 1.3 8 3ZM4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",
-  test: "M9 3h6m-5 0v7l-5 8a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-8V3M8 15h8",
-  access: "M12 4h.01M4 8l8 2 8-2m-8 2v5m0 0-4 6m4-6 4 6",
-  bolt: "m13 2-9 12h7l-1 8 10-12h-7l1-8Z",
-};
+function Overview() {
+  return (
+    <div className="max-w-[68ch] space-y-4">
+      <p>
+        After more than a decade developing e-commerce sites for UK retailers, I
+        wanted to try my hand at creating my own e-commerce experience using
+        React and Next.js. How do you keep a shop feeling responsive when prices
+        and stock can change between browsing and checkout?
+      </p>
+      <p>MiniStore simulates the order process without taking payments.</p>
+    </div>
+  );
+}
 
-const goals = [
+const steps = [
   [
-    "search",
-    "Product discovery",
-    "Help shoppers find the right products quickly with search and filters.",
+    "Find a product",
+    "Search the catalogue, narrow the results with filters and choose how to sort them.",
+    mobileCatalogue,
   ],
   [
-    "basket",
-    "Basket and checkout",
-    "Make the path from product to order clear, with stock and price checks.",
-  ],
-  [
-    "screen",
-    "Responsive experience",
-    "Keep the experience usable across desktop, tablet and mobile.",
-  ],
-  [
-    "code",
-    "Realistic constraints",
-    "Work with an external product feed, persistence and code that can be maintained.",
-  ],
-];
-
-const features = [
-  [
-    "Responsive and accessible UI",
-    "Responsive layouts that work across desktop, tablet and mobile, with keyboard-friendly controls and clear, semantic markup.",
-    "lg:col-span-4",
+    "Choose a variant",
+    "Review product images and check which sizes are available before adding an item.",
     {
-      name: "responsive",
-      alt: "MiniStore’s mobile shirts catalogue with search, category and sorting controls",
-      width: 371,
-      height: 664,
-    },
-  ],
-  [
-    "Product pages and variants",
-    "Detailed product pages with images, variants such as clothing sizes, and server-backed stock availability.",
-    "lg:col-span-4",
-    {
-      name: "product",
+      src: "/projects/ministore/section-2-product.webp",
+      previewWidths: [288, 448],
       alt: "MiniStore product gallery showing a red check shirt and four photo thumbnails",
       width: 611,
       height: 523,
     },
   ],
   [
-    "Basket and checkout",
-    "A persistent basket with server-calculated totals, delivery and validation for stock and price changes.",
-    "lg:col-span-4",
+    "Review the basket",
+    "Check quantities and the total cost before checkout.",
     {
-      name: "basket",
+      src: "/projects/ministore/section-2-basket.webp",
+      previewWidths: [224, 352],
       alt: "MiniStore basket drawer with a watch, quantity controls, subtotal and Checkout button",
       width: 502,
       height: 534,
@@ -95,118 +106,59 @@ const features = [
   ],
 ];
 
+function Shopping() {
+  return (
+    <div className="grid gap-8 min-[900px]:grid-cols-3 min-[900px]:gap-6">
+      {steps.map(([title, description, image]) => (
+        <figure key={title}>
+          <div className="mb-5 flex h-72 items-center justify-center rounded-xl bg-white p-4">
+            <CaseStudyScreenshot
+              image={image}
+              includeOriginal
+              sizes={`${(16 * image.width) / image.height}rem`}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-auto max-w-full rounded-lg object-contain"
+            />
+          </div>
+          <figcaption>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+const icons = {
+  screen: "M3 4h18v12H3zM12 16v4m-5 0h10",
+  code: "m8 6-6 6 6 6m8-12 6 6-6 6m-2-14-4 16",
+  data: "M20 5c0 1.7-3.6 3-8 3S4 6.7 4 5s3.6-3 8-3 8 1.3 8 3ZM4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",
+  bolt: "m13 2-9 12h7l-1 8 10-12h-7l1-8Z",
+};
+
 const architecture = [
   [
-    "UI layer",
-    [
-      ["Next.js / React", "Catalogue, product, checkout and admin pages"],
-      ["Reusable components", "Product cards, controls and forms"],
-      ["Responsive layouts", "Desktop, tablet and mobile"],
-    ],
+    "screen",
+    "Interface",
+    "Next.js pages share React components for product cards, filters, forms and modals.",
   ],
   [
-    "State strategy",
-    [
-      ["URL state", "Filters, search and sorting (shareable and persistent)"],
-      ["Local UI state", "Selections and temporary UI (e.g. variants, forms)"],
-      [
-        "Server-driven totals",
-        "Stock, pricing and checkout totals from the server",
-      ],
-    ],
+    "bolt",
+    "State management",
+    "The application separates browser navigation state, temporary selections and server-managed data.",
   ],
   [
-    "Application layer",
-    [
-      ["Catalogue service", "Search, filter and paginate products"],
-      ["Basket service", "Add, update and remove items"],
-      [
-        "Checkout service",
-        "Create and track simulated orders with validated data",
-      ],
-    ],
+    "code",
+    "Application services",
+    "Catalogue, basket and checkout services handle product queries, basket changes and simulated orders.",
   ],
   [
-    "Data layer",
-    [
-      [
-        "Normalised product data",
-        "Consistent shape for catalogue and variants",
-      ],
-      ["API adapter", "Typed access to product data with error handling"],
-      [
-        "Persistence",
-        "PostgreSQL / SQLite for shopping sessions, stock and orders",
-      ],
-    ],
+    "data",
+    "Data access",
+    "A typed adapter converts external product records into a consistent format. The database stores shopping sessions, stock and orders.",
   ],
-  [
-    "Delivery / quality",
-    [
-      ["Vercel deployment", "Production build and hosting"],
-      ["GitHub Actions", "Automated checks and tests on pushes to main"],
-      [
-        "Jest and React Testing Library",
-        "Unit and integration tests for key user flows",
-      ],
-      [
-        "Storybook and Playwright",
-        "Component examples and browser-based interaction tests in Chromium",
-      ],
-    ],
-  ],
-];
-
-const decisions = [
-  [
-    "Shareable URL state",
-    [
-      "Keep search, filters and sort in the URL.",
-      "Results can be bookmarked or shared.",
-      "Improves navigation and user trust.",
-    ],
-  ],
-  [
-    "Optimistic interactions",
-    [
-      "Instant UI updates for actions like favourites.",
-      "Save in the background and handle errors gracefully.",
-      "Keeps the experience fast and responsive.",
-    ],
-  ],
-  [
-    "Responsive patterns",
-    [
-      "Mobile-first, flexible layouts that scale from mobile to desktop.",
-      "Consistent interactions and spacing across breakpoints.",
-      "Key flows such as browsing, product selection and checkout work across screen sizes.",
-    ],
-  ],
-  [
-    "Reusable component design",
-    [
-      "A small, composable library of product cards, filters, inputs and modals.",
-      "Consistent, maintainable and easy to extend.",
-      "Keeps the UI cohesive and reduces duplication.",
-    ],
-  ],
-  [
-    "Accessibility and testing",
-    [
-      "Semantic HTML, visible focus and keyboard support.",
-      "Automated tests with Jest and React Testing Library.",
-      "Confidence to refactor and extend the app.",
-    ],
-  ],
-];
-
-const skills = [
-  "Component architecture",
-  "State management",
-  "Accessible UI",
-  "Responsive design",
-  "API integration",
-  "Testing and maintainability",
 ];
 
 function Icon({ name }) {
@@ -226,242 +178,228 @@ function Icon({ name }) {
   );
 }
 
-function Cards({ items, className }) {
+function Architecture() {
   return (
-    <ul role="list" className={`grid gap-3 ${className}`}>
-      {items.map(([icon, title, description]) => (
-        <li key={title} className={panel}>
-          <div className="mb-2 flex items-start gap-2">
+    <ul role="list" className="grid gap-5 md:grid-cols-2">
+      {architecture.map(([icon, title, description]) => (
+        <li
+          key={title}
+          className="rounded-xl border border-slate-200 bg-white p-5 md:p-6"
+        >
+          <h3 className="flex items-center gap-3">
             <Icon name={icon} />
-            <h3 className="font-bold text-slate-900">{title}</h3>
-          </div>
-          <p className="text-sm leading-6">{description}</p>
+            {title}
+          </h3>
+          <p>{description}</p>
         </li>
       ))}
     </ul>
   );
 }
 
-function BrowserBar() {
+const decisions = [
+  [
+    "Keeping searches shareable",
+    "I stored search terms, filters and sort order in the URL so shoppers could bookmark a search or share it with someone else. Keeping those choices in component state alone would lose them on a page reload.",
+  ],
+  [
+    "Saving favourites immediately",
+    "I used optimistic updates so the heart changes as soon as a shopper selects it. Saving in the background makes the interaction feel faster, but it also means the interface needs to recover if the request fails.",
+  ],
+  [
+    "Checking the order total",
+    "A price or stock level can change while a product sits in the basket. I kept the final checks and calculations on the server so the order uses current figures, even when the shopper has left the page open.",
+  ],
+];
+
+function Decisions() {
   return (
-    <div
-      aria-hidden="true"
-      className="flex gap-1.5 border-b border-slate-200 bg-slate-50 px-3 py-2"
-    >
-      <span className="size-2 rounded-full bg-red-400" />
-      <span className="size-2 rounded-full bg-amber-400" />
-      <span className="size-2 rounded-full bg-emerald-400" />
+    <div className="divide-y divide-slate-200">
+      {decisions.map(([title, reasoning]) => (
+        <div
+          key={title}
+          className="grid py-6 first:pt-0 last:pb-0 md:grid-cols-[3fr_7fr] md:gap-8"
+        >
+          <h3>{title}</h3>
+          <p>{reasoning}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+const audits = [
+  {
+    name: "Product catalogue (/products)",
+    path: "/products",
+    scores: [
+      { score: 100, lcp: "1.73 s", tbt: "6.5 ms", cls: "0" },
+      { score: 100, lcp: "0.49 s", tbt: "0 ms", cls: "0" },
+    ],
+  },
+];
+
+function Performance({ live }) {
+  return (
+    <>
+      {audits.length > 0 && (
+        <div className="mb-8">
+          <TransferPerformanceChart
+            live={live}
+            performanceAudits={audits}
+            caption="MiniStore catalogue performance"
+            methodology="I tested a local production build with cached product images, local catalogue data and analytics blocked. Each figure is the median of three Lighthouse 13.8.0 runs per device preset on 22 December 2026. These are lab results. Real shoppers’ experiences can vary."
+          />
+        </div>
+      )}
+      <div className={notes}>
+        <div>
+          <h3>Catalogue performance</h3>
+          <p>
+            I gave the first product image priority and reserved a square space
+            for each photo. That keeps the product name and price in place as
+            the image loads.
+          </p>
+        </div>
+        <div>
+          <h3>Keyboard navigation</h3>
+          <p>
+            I could see which category and size controls had focus. Adding a
+            product variant to the basket moved focus to the basket’s close
+            button. Pressing Escape returned it to the button I’d used to add
+            the variant.
+          </p>
+        </div>
+      </div>
+    </>
+  );
+}
+
+const scenarios = [
+  [
+    "Basket quantity exceeds available stock",
+    "In the stock test, checkout rejected 11 shirts across two sizes when only 10 were available.",
+  ],
+  [
+    "A price changes",
+    "The automated checkout test confirmed that the server rejected the order and kept the item in the basket.",
+  ],
+  [
+    "A favourite fails to save",
+    "In a component test, a failed removal restored the favourite and triggered an alert.",
+  ],
+  [
+    "The shopper reloads the page",
+    "In Chromium, the basket still contained the shirt in size M after I reloaded the page.",
+  ],
+  [
+    "A variant becomes unavailable",
+    "In a local simulation, changing a product’s available options marked an existing basket item as unavailable and blocked checkout.",
+  ],
+  [
+    "Checkout details are invalid",
+    "Server tests caught an invalid email address and postcode. In Chromium, submitting an empty form focused the first required field and showed a prompt.",
+  ],
+];
+
+function Testing() {
+  return (
+    <>
+      <p className="max-w-[68ch]">
+        A checkout can work perfectly when the catalogue stays unchanged. The
+        more revealing cases arise when availability changes, a request fails or
+        a shopper returns to an earlier session.
+      </p>
+      <table className="my-8 w-full table-fixed text-left text-sm sm:text-base">
+        <caption className="mb-3 text-left text-white">
+          Automated tests, a local simulation and a Chromium walkthrough
+        </caption>
+        <thead className="bg-white">
+          <tr>
+            <th scope="col" className="w-2/5 p-2 sm:w-1/3 sm:p-4">
+              Scenario
+            </th>
+            <th scope="col" className="p-2 sm:p-4">
+              Result
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {scenarios.map(([scenario, result]) => (
+            <tr key={scenario} className="border-b border-slate-200 align-top">
+              <th scope="row" className="p-2 font-normal text-white sm:p-4">
+                {scenario}
+              </th>
+              <td className="p-2 sm:p-4">{result}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div className={notes}>
+        <div>
+          <h3>Automated testing</h3>
+          <p>
+            Node.js tests cover basket and checkout logic. Jest and React
+            Testing Library cover component behaviour. Storybook documents
+            components, while Playwright exercises interactions in the browser.
+          </p>
+        </div>
+        <div>
+          <h3>Build and deployment</h3>
+          <p>
+            GitHub Actions runs checks and tests on pull requests and changes to
+            the main branch, then builds and deploys the application to Vercel.
+          </p>
+        </div>
+      </div>
+    </>
+  );
+}
+
+function Reflection() {
+  return (
+    <div className="max-w-[68ch] space-y-4">
+      <p>
+        Having spent much of my career working on established e-commerce
+        platforms, I enjoyed the opportunity to build a smaller application from
+        the ground up and make my own decisions about how it should be
+        structured.
+      </p>
+      <p>
+        The process allowed me to draw on that commercial experience while
+        exploring the practicalities of using React, Next.js and TypeScript to
+        approach many of the same development challenges.
+      </p>
     </div>
   );
 }
 
 export default function MiniStoreCaseStudy({ study, children }) {
-  const [catalogue] = study.images;
+  const activeSection = useActiveSection(sections);
 
   return (
     <article className="text-slate-600">
-      <header className="px-6 pt-8 sm:pt-12">
-        <CaseStudyBackLink />
-        <div className="mt-8 grid items-center gap-8 pb-10 md:grid-cols-2 lg:gap-12">
-          <div className="min-w-0">
-            <CaseStudyEyebrow>
-              Personal project / Ecommerce / Front-end case study
-            </CaseStudyEyebrow>
-            <H1 className="break-words text-slate-900 sm:text-4xl! lg:text-5xl!">
-              Custom built ecommerce.{" "}
-              <span className="text-theme-dark">Ministore</span>
-            </H1>
-            <p className="mt-4 max-w-prose leading-7 text-slate-700">
-              MiniStore is a responsive ecommerce demo built to explore product
-              discovery, basket behaviour, checkout and real-world front-end
-              architecture decisions.
-            </p>
-            <CaseStudyProjectLinks live={study.live} source={study.source} />
+      <CaseStudyHeader
+        study={study}
+        sections={navigation}
+        activeSection={activeSection}
+      />
+      {sections.map(({ id, title, Content }) => (
+        <Section key={id} id={id} className="border-t border-slate-200">
+          <div
+            className={
+              Content === Reflection
+                ? "rounded-xl bg-white p-5 md:p-10"
+                : undefined
+            }
+          >
+            <CaseStudySectionLabel sections={labels} id={id} />
+            <H2 className="mb-6 text-left! text-black!">{title}</H2>
+            <Content live={study.live} />
           </div>
-          <figure className="min-w-0 overflow-hidden rounded-xl border border-slate-200 shadow-lg">
-            <BrowserBar />
-            <CaseStudyScreenshot
-              image={catalogue}
-              sizes="(min-width: 1152px) 526px, (min-width: 1024px) calc(50vw - 50px), (min-width: 768px) calc(50vw - 42px), calc(100vw - 50px)"
-              fetchPriority="high"
-              className="h-auto w-full"
-            />
-          </figure>
-        </div>
-        <dl className="grid gap-x-5 gap-y-4 border-y border-slate-200 py-5 sm:grid-cols-1 lg:grid-cols-3">
-          {[
-            [
-              "Stack",
-              "Next.js, React, TypeScript, Tailwind CSS, PostgreSQL and SQLite",
-              "layers",
-            ],
-            [
-              "Focus",
-              "Search UX, responsive UI, architecture, accessibility and testing",
-              "search",
-            ],
-            [
-              "Highlights",
-              "Shareable filters, optimistic favourites, server-calculated checkout and reusable components",
-              "heart",
-            ],
-          ].map(([label, value, icon]) => (
-            <div key={label}>
-              <dt className="flex items-center gap-2 font-serif text-xs font-semibold uppercase tracking-wide text-theme-dark">
-                <Icon name={icon} />
-                {label}
-              </dt>
-              <dd className="mt-1 pl-8 text-sm leading-6 text-slate-800">
-                {value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <CaseStudyContents sections={sections} />
-      </header>
-
-      <Section id="overview" className={rule}>
-        <CaseStudySectionLabel sections={sections} id="overview" />
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-          <div>
-            <H2 className={heading}>Why I created MiniStore</H2>
-            <p className="leading-7">
-              I wanted to apply my ecommerce experience to a complete shopping
-              journey. That meant helping shoppers discover products, understand
-              what they were buying, and have trust in a clear and intuitive
-              purchase experience.
-            </p>
-          </div>
-          <div>
-            <p className="mb-3 font-semibold text-slate-900">Project goals</p>
-            <Cards items={goals} className="sm:grid-cols-2" />
-          </div>
-        </div>
-      </Section>
-
-      <Section id="features" className={rule}>
-        <CaseStudySectionLabel sections={sections} id="features" />
-        <H2 className={heading}>Key features and front-end work</H2>
-        <ul role="list" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-12">
-          {features.map(([title, description, style, screenshot]) => (
-            <li
-              key={title}
-              className={`flex min-w-0 flex-col rounded-xl border border-slate-200 p-5 sm:p-6 ${style}`}
-            >
-              <h3 className="font-serif text-xl font-medium leading-tight text-slate-900">
-                {title}
-              </h3>
-              <span
-                aria-hidden="true"
-                className="my-3 block h-0.5 w-7 bg-theme-dark"
-              />
-              <p className="text-sm leading-6">{description}</p>
-              {screenshot && (
-                <div className="@container mt-auto pt-4">
-                  <img
-                    src={`/projects/ministore/section-2-${screenshot.name}.webp`}
-                    alt={screenshot.alt}
-                    width={screenshot.width}
-                    height={screenshot.height}
-                    loading="lazy"
-                    decoding="async"
-                    className={`mx-auto rounded-lg border border-slate-200 ${screenshot.size ?? "h-[min(15rem,76cqw)] w-auto max-w-full object-contain"}`}
-                  />
-                </div>
-              )}
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section id="architecture" className={rule}>
-        <CaseStudySectionLabel sections={sections} id="architecture" />
-        <H2 className={heading}>Architecture at a glance</H2>
-        <p className="mb-5 leading-7">
-          The app separates UI, state, services and data so the browsing
-          experience stays maintainable and easy to extend.
-        </p>
-        <ul
-          role="list"
-          className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4"
-        >
-          {architecture.map(([title, items], index) => (
-            <li
-              key={title}
-              className={`relative min-w-0 rounded-xl border border-slate-200 p-3 ${index % 2 ? "bg-theme-soft" : "bg-slate-50"}`}
-            >
-              <h3 className="mb-2 text-sm font-bold text-slate-900">{title}</h3>
-              <dl className="divide-y divide-slate-200 rounded-lg bg-white/80 px-2">
-                {items.map(([label, detail]) => (
-                  <div key={label} className="py-2 text-xs leading-5">
-                    <dt className="font-semibold text-slate-900">{label}</dt>
-                    <dd>{detail}</dd>
-                  </div>
-                ))}
-              </dl>
-              {index < architecture.length - 1 && (
-                <span
-                  aria-hidden="true"
-                  className="absolute top-1/2 -right-4 hidden w-4 -translate-y-1/2 text-center text-slate-700 lg:block"
-                >
-                  →
-                </span>
-              )}
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section id="decisions" className={rule}>
-        <CaseStudySectionLabel sections={sections} id="decisions" />
-        <H2 className={heading}>Key front-end decisions</H2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-          {decisions.map(([title, points]) => (
-            <div key={title} className={panel}>
-              <h3 className="mb-2 font-bold text-slate-900">{title}</h3>
-              <ul className="list-disc space-y-1 pl-4 text-sm leading-6">
-                {points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section id="front-end-value" className={rule}>
-        <div className="grid gap-6 rounded-xl bg-theme-deep p-5 text-theme-soft sm:p-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-          <div>
-            <CaseStudySectionLabel
-              sections={sections}
-              id="front-end-value"
-              inverse
-            />
-            <H2 className="text-left! text-white!">
-              What this project demonstrates for future roles
-            </H2>
-          </div>
-          <div className="md:border-l md:border-theme-soft/30 md:pl-6">
-            <p className="mb-4 leading-7">
-              MiniStore shows the product thinking and front-end engineering
-              that I bring to a role, from helping shoppers find the right
-              product to making checkout feedback clear and predictable.
-            </p>
-            <ul role="list" className="flex flex-wrap gap-2">
-              {skills.map((skill) => (
-                <li
-                  key={skill}
-                  className="rounded-full bg-theme-soft/15 px-3 py-1 text-sm"
-                >
-                  <span aria-hidden="true" className="font-sans">✓ </span>
-                  {skill}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </Section>
-      <div className="px-6 pb-8">{children}</div>
+        </Section>
+      ))}
+      {children}
     </article>
   );
 }

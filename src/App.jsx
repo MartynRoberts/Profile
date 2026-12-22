@@ -8,19 +8,18 @@ import Experience from "./components/Experience";
 import Skills from "./components/Skills";
 import SelectedWork from "./components/SelectedWork";
 import Contact from "./components/Contact";
-import BackToTop from "./components/BackToTop";
 
 function App({ caseStudy }) {
   return (
-    <div className="mx-auto max-w-6xl">
+    <div id="top">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-white focus:px-4 focus:py-2"
+        className="skip"
       >
         Skip to main content
       </a>
       <Header homePrefix={caseStudy ? "/" : ""} />
-      <main id="main-content" tabIndex={-1} className="scroll-mt-20">
+      <main id="main-content" tabIndex={-1} className={caseStudy ? "study" : "home"}>
         {caseStudy ?? (
           <>
             <Hero />
@@ -33,7 +32,6 @@ function App({ caseStudy }) {
         )}
       </main>
       <Footer />
-      <BackToTop />
     </div>
   );
 }

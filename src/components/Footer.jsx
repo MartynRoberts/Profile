@@ -1,16 +1,11 @@
 import ExternalLink from "./UI/ExternalLink";
+
 export default function Footer() {
   return (
-    <footer id="footer" className="px-6 py-8">
-      <p className="text-center">
-        View the source code on{" "}
-        <ExternalLink
-          href="https://github.com/martynroberts/profile"
-          className="font-semibold underline-offset-4 hover:underline"
-        >
-          GitHub
-        </ExternalLink>
-      </p>
+    <footer id="footer">
+      <span>© {new Date().getFullYear()} Martyn Roberts</span>
+      <ExternalLink href="https://github.com/martynroberts/profile">Portfolio source</ExternalLink>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </footer>
   );
 }

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360">
+
+<g transform="translate(36 35)">
+<g fill="#202a45" stroke="#a2abec" stroke-width="1.8"><rect width="408" height="290" rx="13"/><path d="M0 34H408"/></g>
+<circle cx="17" cy="17" r="4" fill="#e1e3ff"/>
+<circle cx="31" cy="17" r="4" fill="#e1e3ff"/>
+<circle cx="45" cy="17" r="4" fill="#e1e3ff"/>
+<path d="M279 34V290M319 53h9l7 24h26l5-17h-34" fill="none" stroke="#a9aff2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="339" cy="85" r="3" fill="#e1e3ff"/><circle cx="357" cy="85" r="3" fill="#e1e3ff"/>
+<rect x="19" y="56" width="112" height="99" rx="5" fill="#495581"/>
+<rect x="150" y="56" width="112" height="99" rx="5" fill="#495581"/>
+<rect x="19" y="172" width="112" height="99" rx="5" fill="#495581"/>
+<rect x="150" y="172" width="112" height="99" rx="5" fill="#495581"/>
+<g fill="#a0aaef">
+<path id="tee" d="M47 80l17-8q11 15 22 0l16 8 13 17-13 11-7-7v36H55v-36l-7 7-13-11z"/>
+<use href="#tee" y="116" fill-opacity=".8"/>
+<path d="M166 112q26-5 41-32l18 14 14-4 6 30q-27 11-80 2zM172 251l5-40h57l5 40z"/>
+</g>
+<path d="M166 116q32 6 77-4M192 93l8 9M199 87l9 9" fill="none" stroke="#485783" stroke-width="4"/>
+<path d="M189 212q0-40 33 0" fill="none" stroke="#a0aaef" stroke-width="5"/>
+<rect x="298" y="106" width="27" height="27" rx="5" fill="#495581"/><path d="M338 113h47m-47 12h27" fill="none" stroke="#a9aff2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="298" y="146" width="27" height="27" rx="5" fill="#495581"/><path d="M338 153h47m-47 12h27" fill="none" stroke="#a9aff2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="298" y="186" width="27" height="27" rx="5" fill="#495581"/><path d="M338 193h47m-47 12h27" fill="none" stroke="#a9aff2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="298" y="232" width="92" height="34" rx="5" fill="#a0aaef"/>
+</g>
+</svg>

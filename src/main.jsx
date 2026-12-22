@@ -4,13 +4,14 @@ import './index.css'
 import App from './App.jsx'
 import { findCaseStudy } from './data/caseStudies.js'
 import { Analytics } from '@vercel/analytics/react'
+import { analyticsEnabled } from './utils/analytics.js'
 
 function startApp(caseStudy) {
   const root = document.getElementById('root')
   const page = (
     <StrictMode>
       <App caseStudy={caseStudy} />
-      <Analytics />
+      {analyticsEnabled && <Analytics />}
     </StrictMode>
   )
 

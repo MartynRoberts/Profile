@@ -33,8 +33,8 @@ for (const study of caseStudies) {
   const title = escapeHtml(`${study.title} Case Study | Martyn Roberts`)
   const description = escapeHtml(study.summary)
   const canonical = origin + study.path
-  const image = origin + study.images[0].src
-  const alt = escapeHtml(study.images[0].alt)
+  const image = `${origin}/projects/${study.slug}-social.png`
+  const alt = escapeHtml(`${study.title} by Martyn Roberts`)
   const metadata = `<meta name="description" content="${description}">
     <meta name="author" content="Martyn Roberts">
     <link rel="canonical" href="${canonical}">
@@ -45,7 +45,11 @@ for (const study of caseStudies) {
     <meta property="og:description" content="${description}">
     <meta property="og:image" content="${image}">
     <meta property="og:image:alt" content="${alt}">
-    <meta name="twitter:card" content="summary_large_image">`
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="${title}">
+    <meta name="twitter:description" content="${description}">
+    <meta name="twitter:image" content="${image}">
+    <meta name="twitter:image:alt" content="${alt}">`
 
   const page = shell.replace(metaBlock, () => metadata)
     .replace(/<title>[^<]*<\/title>/, () => `<title>${title}</title>`)

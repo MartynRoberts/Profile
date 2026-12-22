@@ -1,16 +1,9 @@
-import TechnologyTags from "./UI/TechnologyTags";
+import ProcessSteps from "./ProcessSteps";
+import { CaseStudyHeader } from "./CaseStudyHero";
 import TransferPerformanceChart from "./TransferPerformanceChart";
-import {
-  CaseStudyBackLink,
-  CaseStudyContents,
-  CaseStudyEyebrow,
-  CaseStudyFacts,
-  CaseStudyProjectLinks,
-  CaseStudyScreenshot,
-  CaseStudySectionLabel,
-} from "./CaseStudyUI";
+import { CaseStudyScreenshot, CaseStudySectionLabel } from "./CaseStudyUI";
 import GalleryViewer, { GalleryZoomIcon } from "./GalleryViewer";
-import { H1, H2 } from "./UI/Header";
+import { H2 } from "./UI/Header";
 import Section from "./UI/Section";
 
 const split = "grid items-center gap-6 md:grid-cols-2 lg:gap-10";
@@ -34,15 +27,15 @@ const sections = [
 const qualityChecks = [
   [
     "Business rules",
-    "Jest checks how the app formats transfer fees, handles missing valuations, works out seasons, and calculates player statistics. Tests that depend on the date use a fixed clock so they give repeatable results.",
+    "Jest tests cover transfer fee formatting, missing valuations, season calculations and player statistics. Date-dependent tests use a fixed clock to ensure repeatable results.",
   ],
   [
     "Components and interaction",
-    "React Testing Library checks what users see and interact with. Examples include table headings, labels on mobile, search, menus, and where keyboard focus lands.",
+    "React Testing Library verifies component behaviour from the user's perspective, including table headings, responsive labels, search functionality, menu interactions and keyboard focus.",
   ],
   [
     "Pages and data access",
-    "Page tests use sample data in place of a live database. They check that each page shows the right information, such as keeping future transfers (like the end of a loan) out of the latest transfers list.",
+    "Page-level tests use sample data in place of a live database to verify search results and league information. Separate tests check that future transfers are excluded from the latest transfers and that scheduled moves are reflected correctly in current squads.",
   ],
 ];
 
@@ -53,60 +46,13 @@ const pipelineStages = [
   ["Next.js", "dashboard", "window"],
 ];
 
-const pipelineIcons = {
-  database:
-    "M20 5c0 1.7-3.6 3-8 3S4 6.7 4 5s3.6-3 8-3 8 1.3 8 3ZM4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",
-  layers:
-    "m12 2 10 5-10 5L2 7l10-5Zm-6 7-4 3 10 5 10-5-4-3M6 14l-4 3 10 5 10-5-4-3",
-  window:
-    "M4 3h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm-2 5h20",
-};
-
 function DataPipeline() {
   return (
     <figure className={darkPanel}>
       <figcaption className={`${figureCaption} uppercase tracking-wide`}>
         Data pipeline
       </figcaption>
-      <ol role="list" className="grid gap-6 xl:grid-cols-4">
-        {pipelineStages.map(([title, detail, icon], index) => (
-          <li
-            key={title}
-            className="relative flex min-w-0 flex-col items-center justify-center gap-2 rounded-lg border border-theme-soft/25 bg-theme-soft/8 px-1.5 py-3 text-center"
-          >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              className="size-6"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d={pipelineIcons[icon]} />
-            </svg>
-            <span className="text-sm leading-5 xl:text-xs">
-              <span className="block text-white">{title}</span>
-              {detail}
-            </span>
-            {index < pipelineStages.length - 1 && (
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                className="absolute left-1/2 top-full mt-1 size-4 -translate-x-1/2 rotate-90 xl:left-full xl:top-1/2 xl:ml-1 xl:mt-0 xl:translate-x-0 xl:-translate-y-1/2 xl:rotate-0"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M3 12h17m-6-6 6 6-6 6" />
-              </svg>
-            )}
-          </li>
-        ))}
-      </ol>
+      <ProcessSteps stages={pipelineStages} />
     </figure>
   );
 }
@@ -131,8 +77,8 @@ function DashboardGallery({ media, openLightbox }) {
               image={image}
               sizes={
                 index === 0
-                  ? "(min-width: 1152px) 844px, (min-width: 640px) calc(77.6vw - 50px), calc(100vw - 48px)"
-                  : "(min-width: 1152px) 244px, (min-width: 640px) calc(22.4vw - 14px), calc(100vw - 48px)"
+                  ? "(min-width: 48rem) min(857px, calc(68.9vw - 12px)), (min-width: 40rem) calc(77.6vw - 50px), calc(100vw - 48px)"
+                  : "(min-width: 48rem) min(248px, calc(19.9vw - 4px)), (min-width: 40rem) calc(22.4vw - 14px), calc(100vw - 48px)"
               }
               alt=""
               loading="lazy"
@@ -151,55 +97,9 @@ function DashboardGallery({ media, openLightbox }) {
 }
 
 export default function TransferDashboardCaseStudy({ study, children }) {
-  const [desktop, mobile] = study.images;
-
   return (
     <article className="text-slate-600">
-      <header className="px-6 pt-8 sm:pt-12">
-        <CaseStudyBackLink />
-        <div className={`mt-10 pb-10 sm:mt-14 sm:pb-14 ${split}`}>
-          <div className="min-w-0">
-            <CaseStudyEyebrow>{study.scope}</CaseStudyEyebrow>
-            <H1 className="text-slate-900">
-              Football data.
-              <br />
-              <span className="text-theme">Meaningful insights.</span>
-            </H1>
-            <p className="mt-4 font-serif text-xl font-semibold text-slate-900">
-              {study.title}
-            </p>
-            <p className="mt-3 max-w-prose text-lg leading-relaxed text-slate-700">
-              {study.summary}
-            </p>
-            <TechnologyTags stack={study.stack} />
-            <CaseStudyProjectLinks live={study.live} source={study.source} />
-          </div>
-          <div aria-hidden="true" className="relative min-w-0 pb-[7%] pr-[15%]">
-            <CaseStudyScreenshot
-              image={desktop}
-              sizes="(min-width: 1152px) 452px, (min-width: 1024px) calc(42.5vw - 38px), (min-width: 768px) calc(42.5vw - 31px), calc(85vw - 41px)"
-              alt=""
-              fetchPriority="high"
-              className="h-auto w-full rounded-xl border border-slate-200 shadow-md"
-            />
-            <CaseStudyScreenshot
-              image={mobile}
-              sizes="(min-width: 1152px) 138px, (min-width: 1024px) calc(13vw - 12px), (min-width: 768px) calc(13vw - 10px), calc(26vw - 13px)"
-              alt=""
-              fetchPriority="low"
-              className="absolute right-0 bottom-0 h-auto w-[26%] rounded-xl border border-slate-200 shadow-md"
-            />
-          </div>
-        </div>
-        <CaseStudyFacts
-          facts={[
-            ["Scope", "Five European leagues"],
-            ["Data pipeline", "Staged data imports"],
-            ["Analysis", "Fee versus valuation"],
-          ]}
-        />
-        <CaseStudyContents sections={sections} />
-      </header>
+      <CaseStudyHeader study={study} sections={sections} />
 
       <Section id="data-architecture" className={rule}>
         <div className={split}>
@@ -207,12 +107,16 @@ export default function TransferDashboardCaseStudy({ study, children }) {
             <CaseStudySectionLabel sections={sections} id="data-architecture" />
             <H2 className={heading}>From source data to structured insights</H2>
             <p className="leading-7">
-              I built the dashboard to make a subject I care about, football
-              analytics, easier to explore. The import starts with leagues,
-              clubs and squads, then enriches player records with transfers,
-              market values, injuries and statistics. Derived metrics run after
-              their inputs are in place. Prisma upserts and season-specific sync
-              markers let selected stages run again without a full refresh.
+              A staged import pipeline establishes leagues, clubs and squad data
+              before enriching player records with transfers, market valuations,
+              injuries and statistics.
+            </p>
+
+            <p className="mt-4 leading-7">
+              Derived metrics are calculated once their dependencies are
+              available. Prisma upserts and season-specific synchronisation
+              markers allow individual stages to be rerun without requiring a
+              full data refresh.
             </p>
           </div>
           <DataPipeline />
@@ -223,12 +127,14 @@ export default function TransferDashboardCaseStudy({ study, children }) {
         <div className={split}>
           <div>
             <CaseStudySectionLabel sections={sections} id="domain-modelling" />
-            <H2 className={heading}>Two season timelines</H2>
+            <H2 className={heading}>
+              Separating transfers from playing seasons
+            </H2>
             <p className="leading-7">
-              Summer transfers can belong to the incoming season while playing
-              statistics will still refer to the previous season. The dashboard
-              tracks transfer and playing seasons separately, so new deals can
-              appear before the playing-season data switches over.
+              Summer transfers can belong to the upcoming season while player
+              performance statistics still relate to the previous one. The
+              dashboard tracks transfer and playing seasons separately, so new
+              deals can appear before the playing-season data switches over.
             </p>
           </div>
           <figure className={darkPanel}>
@@ -249,7 +155,7 @@ export default function TransferDashboardCaseStudy({ study, children }) {
                   2025/26
                 </dd>
                 <dd className="mt-1 text-sm">
-                  Statistics before the season switch
+                  Use last season's stats until the new season fixtures begin
                 </dd>
               </div>
             </dl>
@@ -261,11 +167,11 @@ export default function TransferDashboardCaseStudy({ study, children }) {
         <CaseStudySectionLabel sections={sections} id="responsive-ui" />
         <H2 className={heading}>One dataset, two presentation modes</H2>
         <p className="mb-6 leading-7">
-          On desktop, aligned columns make it easy to compare fees and
-          valuations across transfers. On smaller screens this is not a feasible
-          approach so the same table rows become cards with visible field
-          labels. The markup keeps its table headers and links to players and
-          clubs.
+          Desktop tables use columns to make transfer fees and player valuations
+          easy to compare. On smaller screens, the same table rows are presented
+          as individual cards with visible field labels, preserving the
+          underlying semantic HTML structure, table headers and links to players
+          and clubs.
         </p>
         <GalleryViewer
           media={study.images}
@@ -276,18 +182,17 @@ export default function TransferDashboardCaseStudy({ study, children }) {
 
       <Section id="accessibility" className={rule}>
         <CaseStudySectionLabel sections={sections} id="accessibility" />
-        <H2 className={heading}>Light and dark themes, accessible controls</H2>
+        <H2 className={heading}>Theming and accessibility</H2>
         <div className={`${split} md:items-stretch`}>
           <div className={panel}>
-            <h3 className="mb-2 text-lg font-bold">
-              System preference and manual control
-            </h3>
+            <h3>System preference and manual control</h3>
             <p className="leading-7">
-              The dashboard follows the device’s colour scheme by default. The
-              theme toggle lets users choose light or dark, stores their choice
-              in a cookie, and restores it on the next visit. CSS custom
-              properties apply the selected palette across the dashboard. The
-              toggle exposes its state through <code>aria-pressed</code>.
+              The dashboard respects the device's colour scheme by default.
+              Users can override this preference using a theme toggle, with
+              their selection stored in a cookie and restored on subsequent
+              visits. CSS custom properties apply the selected colour palette
+              consistently across the application, while{" "}
+              <code>aria-pressed</code> communicates the toggle's state.
             </p>
             <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
               {[
@@ -296,7 +201,8 @@ export default function TransferDashboardCaseStudy({ study, children }) {
               ].map(([theme, caption, alt]) => (
                 <figure key={theme} className="text-center">
                   <img
-                    src={`/projects/transfer-dashboard/theme-toggle-${theme}.png`}
+                    src={`/projects/transfer-dashboard/theme-toggle-${theme}-68.webp`}
+                    srcSet={`/projects/transfer-dashboard/theme-toggle-${theme}-136.webp 2x`}
                     alt={alt}
                     width={68}
                     height={68}
@@ -311,14 +217,14 @@ export default function TransferDashboardCaseStudy({ study, children }) {
             </div>
           </div>
           <div className={panel}>
-            <h3 className="mb-2 text-lg font-bold">Semantic HTML and ARIA</h3>
+            <h3>Semantic HTML and ARIA</h3>
             <p className="leading-7">
-              A skip link leads to the main content. Transfer tables retain
-              scoped headers on small screens, and the duplicate visual card
-              labels are hidden from assistive technology. The menu exposes its
-              expanded state with <code>aria-expanded</code>, and section
-              navigation uses <code>aria-current</code> to identify the active
-              section.
+              A skip link provides direct access to the main content. Responsive
+              tables retain their semantic column headers, with duplicate visual
+              labels hidden from assistive technologies. Navigation controls
+              communicate their expanded state through{" "}
+              <code>aria-expanded</code>, while <code>aria-current</code>{" "}
+              identifies the active section.
             </p>
           </div>
         </div>
@@ -328,52 +234,51 @@ export default function TransferDashboardCaseStudy({ study, children }) {
         <CaseStudySectionLabel sections={sections} id="performance" />
         <H2 className={heading}>Keeping data-heavy pages responsive</H2>
         <p className="mb-6 leading-7">
-          The homepage, leagues index and alphabetical player routes use
-          60-second revalidation. Club and player detail pages let the browser
-          skip rendering selected offscreen sections until they approach the
-          viewport, while reserving space for their content.
+          The homepage, league index and alphabetical player listings use
+          60-second revalidation to balance data freshness with caching
+          efficiency. Club and player detail pages defer rendering selected
+          off-screen sections until they approach the viewport, reserving layout
+          space to minimise unexpected content shifts.
         </p>
         <TransferPerformanceChart live={study.live} />
       </Section>
 
       <Section id="quality" className={rule}>
         <CaseStudySectionLabel sections={sections} id="quality" />
-        <H2 className={heading}>Testing the rules and the interface</H2>
+        <H2 className={heading}>Automated testing and quality assurance</H2>
         <p className="mb-5 leading-7">
-          100 automated tests across 27 test files.
+          The application includes over 100 automated tests across 27 test
+          files, covering business logic, component behaviour, data access and
+          accessibility.
         </p>
         <ul className="grid gap-4 md:grid-cols-3">
           {qualityChecks.map(([title, description]) => (
             <li key={title} className={panel}>
-              <h3 className="mb-2 text-lg font-bold">{title}</h3>
+              <h3>{title}</h3>
               <p className="leading-7">{description}</p>
             </li>
           ))}
         </ul>
         <div className="mt-5 grid items-start gap-4 md:grid-cols-2">
           <div className={panel}>
-            <h3 className="mb-2 text-lg font-bold">
-              Automated accessibility checks
-            </h3>
+            <h3>Automated accessibility checks</h3>
             <p className="leading-7">
-              Selected views use jest-axe to catch common accessibility issues.
-              Other checks verify that controls have clear names, announce their
-              state, and sit within recognisable page regions.
+              Selected views use jest-axe to identify common accessibility
+              issues. Additional tests verify accessible names, control states
+              and semantic page landmarks.
             </p>
           </div>
           <div className={panel}>
-            <h3 className="mb-2 text-lg font-bold">
-              Browser and screen-reader review
-            </h3>
+            <h3>Manual accessibility testing</h3>
             <p className="leading-7">
-              For manual review, axe DevTools can scan pages in both themes.
-              NVDA and keyboard navigation can help check what the menus
-              announce, where focus moves, and how transfer tables are read.
+              Manual testing can supplement automated checks through browser
+              accessibility tools, keyboard navigation and NVDA screen-reader
+              testing across both colour schemes.
             </p>
           </div>
         </div>
       </Section>
-      <div className="px-6 pb-8">{children}</div>
+      {children}
     </article>
   );
 }

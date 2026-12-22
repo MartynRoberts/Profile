@@ -1,6 +1,3 @@
-export const caseStudyAction =
-  "inline-flex min-h-11 items-center justify-center rounded-lg bg-theme-dark px-4 py-2 text-sm font-semibold text-white hover:bg-theme-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-dark";
-
 const masterSiteImages = [
   ["go-outdoors", "GO Outdoors"],
   ["blacks", "Blacks"],
@@ -11,6 +8,16 @@ const masterSiteImages = [
   ["peter-storm", "Peter Storm"],
 ].map(([slug, brand]) => ({
   src: `/projects/aurora/${slug}.jpg`,
+  previewBase: `/projects/aurora/${slug}-gallery`,
+  previewWidths: [
+    ...(["blacks", "millets"].includes(slug) ? [208] : []),
+    288,
+    400,
+    544,
+    768,
+    1024,
+    ...(slug === "go-outdoors" ? [1200] : []),
+  ],
   alt: `${brand} storefront showing its branded header, navigation and homepage campaign`,
   brand,
   type: "image",
@@ -19,104 +26,187 @@ const masterSiteImages = [
   height: 900,
 }));
 
-export const caseStudies = [
+function wordpressImage(name, alt, width, height, previewWidths) {
+  return {
+    type: "image",
+    src: `/projects/wordpress/${name}.webp`,
+    alt, width, height, previewWidths,
+  };
+}
+
+const dashboard = wordpressImage(
+  "merebank-dashboard",
+  "Merebank’s WordPress dashboard with visitor trends, quick actions and website health checks.",
+  1719, 1262, [400, 768, 1120],
+);
+const homepage = wordpressImage(
+  "homepage-mobile",
+  "Merebank Civil Works mobile homepage promoting civil engineering and specialist paving.",
+  390, 844, [96, 192, 288],
+);
+
+const transferDesktop = {
+  type: "image",
+  src: "/projects/transfer-dashboard/case-study-desktop.jpg",
+  previewWidths: [288, 400, 480, 608, 768, 928, 1200],
+  alt: "Latest transfers shown as a table with clubs, fee, valuation and rating columns",
+  caption: "Desktop",
+  width: 1440,
+  height: 900,
+};
+
+const transferMobile = {
+  type: "image",
+  src: "/projects/transfer-dashboard/case-study-mobile.jpg",
+  previewWidths: [96, 144, 192, 288, 390],
+  alt: "Latest transfers shown as individually labelled cards on a phone-sized screen",
+  caption: "Mobile",
+  width: 390,
+  height: 844,
+};
+
+const catalogue = {
+  src: "/projects/ministore/case-study-catalogue.jpg",
+  previewWidths: [288, 400, 544, 768, 928, 1152],
+  alt: "MiniStore catalogue showing its product grid and product discovery controls",
+  caption:
+    "The live catalogue brings search, filters and product results together",
+  width: 1440,
+  height: 900,
+};
+
+export const mobileCatalogue = {
+  src: "/projects/ministore/section-2-responsive.webp",
+  previewWidths: [136, 272],
+  alt: "MiniStore’s mobile shirts catalogue with search, category and sorting controls",
+  width: 371,
+  height: 664,
+};
+
+/** @typedef {import("../components/ProjectSummary").ProjectSummaryProps["items"]} SummaryItems */
+
+/** @satisfies {Array<{ summaryItems: SummaryItems, media: import("../components/CaseStudyHero").CaseStudyMediaProps, [key: string]: unknown }>} */
+const projects = [
   {
     slug: "master-site",
-    title: "Master Site Framework",
-    summary:
-      "A shared ecommerce frontend I created at JD Outdoor and rolled out across seven retail brands.",
-    scope: "Senior Front-End Developer · JD Outdoor",
-    stack: [
-      "Smarty",
-      "Sass",
-      "CSS custom properties",
-      "JavaScript / jQuery",
-      "Grunt",
-    ],
-    preview: {
-      classification: "Professional work / JD Outdoor",
-      description:
-        "A shared front-end architecture supporting seven outdoor retail brands, improving consistency and maintainability through reusable templates, shared assets and a common development framework.",
-      technologies: ["JavaScript", "CSS", "HTML", "Smarty"],
-      cover: "/projects/aurora/selected-work-cover.webp",
-      mediumCover: "/projects/aurora/selected-work-medium.webp",
-      thumbnail: "/projects/aurora/selected-work-thumbnail.webp",
-      alt: "Archived storefronts for GO Outdoors, Blacks, Millets and Ultimate Outdoors arranged in a two-by-two grid",
+    description:
+      "I brought seven separate front-end codebases together into a central framework on the Aurora Commerce platform. All shared the core shopping features while each brand kept its own theme, content and configuration.",
+    media: {
+      variant: "illustration",
+      image: {
+        src: "/projects/master-site.svg",
+        width: 480,
+        height: 360,
+        alt: "",
+      },
     },
+    title: "Master Site",
+    summaryItems: [
+      { label: "Scope", value: "Seven retail brands" },
+      { label: "Consolidation", value: "One shared frontend" },
+      { label: "Configuration", value: "Brand-level overrides" },
+    ],
+    summary:
+      "A shared frontend framework enabling seven UK retail brands to benefit from centralised development while maintaining their individual identity and functionality.",
     images: masterSiteImages,
+    context: "JD Outdoor / Frontend architecture",
+    technologies: ["JavaScript", "Sass", "Smarty"],
+    extra: ["CSS custom properties", "Grunt", "jQuery"],
+  },
+  {
+    slug: "custom-wordpress-framework",
+    description:
+      "A reusable WordPress block theme and companion plugin for building bespoke small-business websites. A custom dashboard brings together visitor analytics, website health checks and everyday editing tasks.",
+    media: {
+      variant: "responsive",
+      desktop: dashboard,
+      mobile: homepage,
+      mobileAlt: homepage.alt,
+    },
+    title: "Custom WordPress Framework",
+    summaryItems: [
+      { label: "Site generation", value: "Configuration-driven setup" },
+      { label: "Architecture", value: "Block theme and plugin" },
+      { label: "Client experience", value: "Custom dashboard" },
+    ],
+    summary:
+      "A reusable WordPress block theme and plugin for small-business websites, with automated setup, a custom client dashboard and a working demo.",
+    live: "https://wordpress-employer-demo.vercel.app/",
+    liveLabel: "Try the demo",
+    images: {
+      frontend: [
+        wordpressImage("services", "Merebank’s desktop Services index with six links in two rows.", 1440, 960, [400, 768, 928]),
+        wordpressImage("services-mobile", "The same Services index with full-width links on mobile.", 390, 844, [288]),
+      ],
+      "block-editor": [
+        wordpressImage("editor", "WordPress block editor with the read-only Services toolbar and Manage Services link.", 1440, 960, [400, 768, 1120]),
+      ],
+      dashboard: [dashboard],
+      "business-details": [
+        wordpressImage("details", "Business details on desktop with the Profile tab selected and public contact fields.", 1440, 970, [400, 768, 928]),
+        wordpressImage("details-mobile", "Business details on mobile with Profile, Locations, Opening hours, Links and Legal tabs.", 390, 844, [288]),
+      ],
+    },
+    context: "Personal project / WordPress development",
+    technologies: ["WordPress", "PHP", "JavaScript", "CSS"],
+    extra: [],
   },
   {
     slug: "transfer-dashboard",
+    description:
+      "Bringing together my interests in football and software development, I created a full-stack analytics application for exploring transfer activity, comparing club expenditure and analysing player valuations.",
+    media: {
+      variant: "responsive",
+      desktop: transferDesktop,
+      mobile: transferMobile,
+    },
     title: "Transfer Dashboard",
+    summaryItems: [
+      { label: "Scope", value: "Five European leagues" },
+      { label: "Data pipeline", value: "Staged data imports" },
+      { label: "Analysis", value: "Fee versus valuation" },
+    ],
     summary:
-      "A full-stack analytics app for exploring transfers, squad valuations and club spending across Europe’s top five leagues.",
-    scope: "Personal project / Full-stack development",
-    stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Recharts"],
+      "An interactive football analytics dashboard for exploring transfer activity, comparing club expenditure and visualising historical trends.",
     live: "https://football-transfer-dashboard.vercel.app/",
     source: "https://github.com/MartynRoberts/football-transfer-dashboard",
-    preview: {
-      classification: "Personal project / Data visualisation",
-      description:
-        "A football analytics platform that transforms complex transfer, club and player data into responsive, accessible interfaces, combining interactive visualisations with detailed statistical analysis.",
-      technologies: ["React", "Next.js", "TypeScript", "Recharts", "PostgreSQL"],
-      cover: "/projects/transfer-dashboard/selected-work-cover.webp",
-      mediumCover: "/projects/transfer-dashboard/selected-work-medium.webp",
-      thumbnail: "/projects/transfer-dashboard/selected-work-thumbnail.webp",
-      alt: "Transfer Dashboard club spending view with charts ranking the biggest spenders and most efficient club spending",
-    },
-    images: [
-      {
-        type: "image",
-        src: "/projects/transfer-dashboard/case-study-desktop.jpg",
-        previewWidths: [400, 768, 1200],
-        alt: "Latest transfers shown as a table with clubs, fee, valuation and rating columns",
-        caption: "Desktop",
-        width: 1440,
-        height: 900,
-      },
-      {
-        type: "image",
-        src: "/projects/transfer-dashboard/case-study-mobile.jpg",
-        previewWidths: [192, 390],
-        alt: "Latest transfers shown as individually labelled cards on a phone-sized screen",
-        caption: "Mobile",
-        width: 390,
-        height: 844,
-      },
-    ],
+    images: [transferDesktop, transferMobile],
+    context: "Personal project / Data visualisation",
+    technologies: ["React", "Next.js", "TypeScript", "PostgreSQL", "Recharts"],
+    extra: ["Prisma"],
   },
   {
     slug: "ministore",
+    description:
+      "A full-stack e-commerce application built with Next.js, React and TypeScript, covering the complete shopping journey from product discovery and variant selection through to basket management and checkout.",
+    media: {
+      variant: "responsive",
+      desktop: catalogue,
+      mobile: mobileCatalogue,
+    },
     title: "MiniStore",
+    summaryItems: [
+      { label: "Product discovery", value: "Shareable search filters" },
+      { label: "User experience", value: "Optimistic UI updates" },
+      { label: "Checkout", value: "Server-side validation" },
+    ],
     summary:
-      "An ecommerce demo that puts product discovery, basket feedback and checkout rules into practice.",
-    scope: "Personal project · Full-stack development",
-    stack: ["Next.js", "TypeScript", "PostgreSQL", "SQLite", "Tailwind CSS"],
+      "A modern React e-commerce application covering the complete shopping journey, from product discovery and basket management to checkout.",
     live: "https://ministore-eight.vercel.app/",
     source: "https://github.com/MartynRoberts/ministore",
-    preview: {
-      classification: "Personal project / Ecommerce",
-      description:
-        "A responsive ecommerce application exploring the complete shopping journey, from product discovery and interactive shopping controls to reliable checkout behaviour and maintainable front-end architecture.",
-      technologies: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
-      cover: "/projects/ministore/selected-work-cover.webp",
-      mediumCover: "/projects/ministore/selected-work-medium.webp",
-      thumbnail: "/projects/ministore/selected-work-thumbnail.webp",
-      alt: "MiniStore homepage showing the storefront hero, catalogue navigation and popular product categories",
-    },
-    images: [
-      {
-        src: "/projects/ministore/case-study-catalogue.jpg",
-        previewWidths: [400, 768, 1152],
-        alt: "MiniStore catalogue showing its product grid and product discovery controls",
-        caption:
-          "The live catalogue brings search, filters and product results together",
-        width: 1440,
-        height: 900,
-      },
-    ],
+    images: [catalogue],
+    context: "Personal project / E-commerce",
+    technologies: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+    extra: ["PostgreSQL", "SQLite"],
   },
-].map((study) => ({ ...study, path: `/projects/${study.slug}` }));
+];
+
+export const caseStudies = projects.map((study) => ({
+  ...study,
+  path: `/projects/${study.slug}`,
+  illustration: `/projects/${study.slug}.svg`,
+  stack: [...study.technologies, ...study.extra],
+}));
 
 export function findCaseStudy(pathname) {
   return caseStudies.find(

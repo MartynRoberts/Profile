@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { CaseStudyScreenshot } from "./CaseStudyUI";
 import { trackEvent } from "../utils/analytics";
 
 export function GalleryZoomIcon({ className = "" }) {
@@ -30,7 +31,14 @@ export function ArrowIcon({ direction }) {
   );
 }
 
-export default function GalleryViewer({ media, title, preview: Preview }) {
+// The dialog limits both width and height, including in landscape.
+function enlargedSizes({ width, height }) {
+  const heightLimit = `${82 * width / height}vh`;
+  return `(min-width: 40rem) min(80rem, calc(100vw - 4rem), ${heightLimit}), min(calc(100vw - 1.5rem), ${heightLimit})`;
+}
+
+export default function GalleryViewer({ media, title, preview: Preview, allowZoom = false }) {
+  const [zoomed, setZoomed] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [reduceMotion, setReduceMotion] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -99,6 +107,7 @@ export default function GalleryViewer({ media, title, preview: Preview }) {
   }
 
   function handleLightboxClose() {
+    setZoomed(false);
     setLightboxOpen(false);
     openerRef.current?.focus();
   }
@@ -135,7 +144,33 @@ export default function GalleryViewer({ media, title, preview: Preview }) {
           ×
         </button>
 
-        {lightboxOpen && (
+        {allowZoom && (
+          <button
+            type="button"
+            className="absolute left-4 top-4 z-10 min-h-11 cursor-pointer rounded-full px-4 text-sm text-white"
+            onClick={() => setZoomed(!zoomed)}
+          >
+            {zoomed ? "Fit to screen" : "View full size"}
+          </button>
+        )}
+
+        {lightboxOpen && zoomed && (
+          <div
+            role="region"
+            aria-label="Full-size screenshot"
+            tabIndex={0}
+            className="absolute inset-x-4 top-20 bottom-4 overflow-auto"
+          >
+            <CaseStudyScreenshot
+              image={activeItem}
+              includeOriginal
+              sizes={`${activeItem.width}px`}
+              className="mx-auto max-w-none"
+            />
+          </div>
+        )}
+
+        {lightboxOpen && !zoomed && (
           <figure className="flex max-h-full w-full max-w-7xl flex-col items-center">
             <div className="relative flex min-h-0 w-full flex-1 items-center justify-center">
               {activeItem.type === "video" ? (
@@ -152,9 +187,10 @@ export default function GalleryViewer({ media, title, preview: Preview }) {
                   aria-label={activeItem.alt}
                 />
               ) : (
-                <img
-                  src={activeItem.src}
-                  alt={activeItem.alt}
+                <CaseStudyScreenshot
+                  image={activeItem}
+                  includeOriginal
+                  sizes={enlargedSizes(activeItem)}
                   className="max-h-[82vh] max-w-full object-contain"
                 />
               )}

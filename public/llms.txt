@@ -1,0 +1,18 @@
+# Martyn Roberts
+
+> Senior web developer with over 15 years of experience building WordPress websites, e-commerce platforms and React applications. Martyn spent more than a decade working across retail brands at JD Outdoor.
+
+## Professional profile
+
+- [Portfolio](https://martynroberts.dev/): Overview of Martyn's work and background.
+- [Experience](https://martynroberts.dev/#experience): Roles, dates and achievements.
+- [Technical skills](https://martynroberts.dev/#skills): Frontend development, WordPress, architecture, data visualisation and development tools.
+- [Download CV (PDF)](https://martynroberts.dev/martyn-roberts-cv.pdf)
+- [Contact Martyn](https://martynroberts.dev/#contact): Contact form and professional links.
+
+## Case studies
+
+- [Master Site](https://martynroberts.dev/projects/master-site): A shared frontend framework for seven UK retail brands at JD Outdoor.
+- [Custom WordPress Framework](https://martynroberts.dev/projects/custom-wordpress-framework): A reusable theme and plugin framework that helps small businesses manage their websites.
+- [Transfer Dashboard](https://martynroberts.dev/projects/transfer-dashboard): An interactive dashboard for comparing football clubs' spending and exploring transfer trends.
+- [MiniStore](https://martynroberts.dev/projects/ministore): A React shopping application covering product search, filtering, basket management and checkout.
