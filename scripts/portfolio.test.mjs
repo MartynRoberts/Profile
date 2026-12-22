@@ -149,3 +149,22 @@ test('MiniStore keeps its summary, section links and shopping sequence in the pr
   assert.equal(sections[3][2].match(/<h3\b/g)?.length, 3)
   assert.doesNotMatch(html, /Project goals|Lighthouse performance across four live pages/)
 })
+
+test('WordPress shows distinct admin and public views and links to nine sections', async () => {
+  const html = await read('projects/custom-wordpress-framework.html')
+  const header = html.split('<header class="case-study-header">')[1].split('</header>')[0]
+  const sources = [...header.matchAll(/<img\b[^>]*?\ssrc="([^"]+)"/g)].map(match => match[1])
+  assert.deepEqual(sources, [
+    '/projects/wordpress/merebank-dashboard.webp',
+    '/projects/wordpress/homepage-mobile.webp',
+  ])
+  const ids = ['overview', 'architecture', 'site-generation', 'frontend', 'block-editor',
+    'dashboard', 'business-details', 'testing', 'reflection']
+  assert.deepEqual([...header.matchAll(/href="#([^"]+)"/g)].map(match => match[1]), ids)
+  assert.deepEqual([...html.matchAll(/<section id="([^"]+)"/g)].map(match => match[1]), ids)
+  for (const alias of ['problem', 'starting-point', 'editing-content']) {
+    assert.ok(html.includes('id="' + alias + '"'))
+  }
+  const study = findCaseStudy('/projects/custom-wordpress-framework')
+  assert.equal(html.split('href="' + study.live + '"').length - 1, 2)
+})

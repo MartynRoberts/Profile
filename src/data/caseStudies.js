@@ -26,15 +26,24 @@ const masterSiteImages = [
   height: 900,
 }));
 
-const businessDetails = {
-  src: "/projects/business-details-1120.webp",
-  width: 1120,
-  height: 741,
-  previewWidths: [288, 400, 544, 768, 928, 1120],
-  alt: "WordPress Business details editor showing the public telephone, email, contact page and service areas for Example Joinery.",
-  caption:
-    "The Profile tab groups the details a client can update in one place.",
-};
+function wordpressImage(name, alt, width, height, previewWidths) {
+  return {
+    type: "image",
+    src: `/projects/wordpress/${name}.webp`,
+    alt, width, height, previewWidths,
+  };
+}
+
+const dashboard = wordpressImage(
+  "merebank-dashboard",
+  "Merebank’s WordPress dashboard with visitor trends, quick actions and website health checks.",
+  1719, 1262, [400, 768, 1120],
+);
+const homepage = wordpressImage(
+  "homepage-mobile",
+  "Merebank Civil Works mobile homepage promoting civil engineering and specialist paving.",
+  390, 844, [96, 192, 288],
+);
 
 const transferDesktop = {
   type: "image",
@@ -107,17 +116,37 @@ const projects = [
   {
     slug: "custom-wordpress-framework",
     description:
-      "I developed a reusable theme and plugin framework for bespoke small-business websites. I wanted a quicker starting point for development and a simpler way for clients to edit their sites.",
-    media: { variant: "browser", desktop: businessDetails },
+      "A reusable WordPress block theme and companion plugin for building bespoke small-business websites. A custom dashboard brings together visitor analytics, website health checks and everyday editing tasks.",
+    media: {
+      variant: "responsive",
+      desktop: dashboard,
+      mobile: homepage,
+      mobileAlt: homepage.alt,
+    },
     title: "Custom WordPress Framework",
     summaryItems: [
-      { label: "Architecture", value: "Theme and plugin framework" },
-      { label: "Development", value: "Reusable components" },
-      { label: "Client experience", value: "Simplified content editing" },
+      { label: "Site generation", value: "Configuration-driven setup" },
+      { label: "Architecture", value: "Block theme and plugin" },
+      { label: "Client experience", value: "Custom dashboard" },
     ],
     summary:
-      "A reusable WordPress theme and plugin framework designed to streamline the development of bespoke small-business websites and simplify content management for clients.",
-    images: [businessDetails],
+      "A reusable WordPress block theme and plugin for small-business websites, with automated setup, a custom client dashboard and a working demo.",
+    live: "https://wordpress-employer-demo.vercel.app/",
+    liveLabel: "Try the demo",
+    images: {
+      frontend: [
+        wordpressImage("services", "Merebank’s desktop Services index with six links in two rows.", 1440, 960, [400, 768, 928]),
+        wordpressImage("services-mobile", "The same Services index with full-width links on mobile.", 390, 844, [288]),
+      ],
+      "block-editor": [
+        wordpressImage("editor", "WordPress block editor with the read-only Services toolbar and Manage Services link.", 1440, 960, [400, 768, 1120]),
+      ],
+      dashboard: [dashboard],
+      "business-details": [
+        wordpressImage("details", "Business details on desktop with the Profile tab selected and public contact fields.", 1440, 970, [400, 768, 928]),
+        wordpressImage("details-mobile", "Business details on mobile with Profile, Locations, Opening hours, Links and Legal tabs.", 390, 844, [288]),
+      ],
+    },
     context: "Personal project / WordPress development",
     technologies: ["WordPress", "PHP", "JavaScript", "CSS"],
     extra: [],

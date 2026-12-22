@@ -15,7 +15,7 @@ type Screenshot = StudyImage & { previewWidths: readonly number[] };
 export type CaseStudyMediaProps =
   | { variant: "illustration"; image: StudyImage }
   | { variant: "browser"; desktop: Screenshot }
-  | { variant: "responsive"; desktop: Screenshot; mobile: Screenshot };
+  | { variant: "responsive"; desktop: Screenshot; mobile: Screenshot; mobileAlt?: string };
 
 interface HeroProject {
   context: string;
@@ -23,6 +23,7 @@ interface HeroProject {
   description: string;
   stack: readonly string[];
   live?: string;
+  liveLabel?: string;
   source?: string;
   media: CaseStudyMediaProps;
 }
@@ -48,7 +49,7 @@ export function CaseStudyMedia(media: CaseStudyMediaProps) {
           image={media.mobile}
           sizes="(min-width: 900px) min(140px, 12vw), min(167px, 25vw)"
           includeOriginal
-          alt=""
+          alt={media.mobileAlt ?? ""}
         />
       )}
     </figure>
@@ -75,7 +76,7 @@ export function CaseStudyHero({ study }: { study: HeroProject }) {
                 href={live}
                 onClick={() => trackEvent("Live Project Visited", { project: title })}
               >
-                View live project
+                {study.liveLabel ?? "View live project"}
               </ExternalLink>
             )}
             {source && <ExternalLink href={source}>View source</ExternalLink>}

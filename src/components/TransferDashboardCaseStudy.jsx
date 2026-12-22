@@ -1,3 +1,4 @@
+import ProcessSteps from "./ProcessSteps";
 import { CaseStudyHeader } from "./CaseStudyHero";
 import TransferPerformanceChart from "./TransferPerformanceChart";
 import { CaseStudyScreenshot, CaseStudySectionLabel } from "./CaseStudyUI";
@@ -45,60 +46,13 @@ const pipelineStages = [
   ["Next.js", "dashboard", "window"],
 ];
 
-const pipelineIcons = {
-  database:
-    "M20 5c0 1.7-3.6 3-8 3S4 6.7 4 5s3.6-3 8-3 8 1.3 8 3ZM4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",
-  layers:
-    "m12 2 10 5-10 5L2 7l10-5Zm-6 7-4 3 10 5 10-5-4-3M6 14l-4 3 10 5 10-5-4-3",
-  window:
-    "M4 3h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm-2 5h20",
-};
-
 function DataPipeline() {
   return (
     <figure className={darkPanel}>
       <figcaption className={`${figureCaption} uppercase tracking-wide`}>
         Data pipeline
       </figcaption>
-      <ol role="list" className="grid gap-6 xl:grid-cols-4">
-        {pipelineStages.map(([title, detail, icon], index) => (
-          <li
-            key={title}
-            className="relative flex min-w-0 flex-col items-center justify-center gap-2 rounded-lg border border-theme-soft/25 bg-theme-soft/8 px-1.5 py-3 text-center"
-          >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              className="size-6"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d={pipelineIcons[icon]} />
-            </svg>
-            <span className="text-sm leading-5 xl:text-xs">
-              <span className="block text-white">{title}</span>
-              {detail}
-            </span>
-            {index < pipelineStages.length - 1 && (
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                className="absolute left-1/2 top-full mt-1 size-4 -translate-x-1/2 rotate-90 xl:left-full xl:top-1/2 xl:ml-1 xl:mt-0 xl:translate-x-0 xl:-translate-y-1/2 xl:rotate-0"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M3 12h17m-6-6 6 6-6 6" />
-              </svg>
-            )}
-          </li>
-        ))}
-      </ol>
+      <ProcessSteps stages={pipelineStages} />
     </figure>
   );
 }

@@ -254,7 +254,7 @@ input:focus, textarea:focus { border-color: #e1dcff; }
 .study :is(.font-semibold, .font-bold, .font-medium) { font-weight: 400; }
 .study :is(.uppercase, .tracking-widest) { text-transform: none; letter-spacing: normal; }
 .study .font-serif:not(h2) { font-family: inherit; }
-.wordpress section p { margin-top: 1rem; }
+
 
 .case-study-header {
   display: grid;
@@ -424,10 +424,6 @@ input:focus, textarea:focus { border-color: #e1dcff; }
   color: #e2e4ed;
   margin: 0;
 }
-.wordpress section + section { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
-.wordpress section figure { margin-top: 2rem; }
-.wordpress section img { border-radius: .75rem; }
-.wordpress figcaption { margin-top: .75rem; }
 
 @media (min-width: 48rem) and (max-width: 63.99rem) {
   #skills dl, .contact-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 2rem; }
