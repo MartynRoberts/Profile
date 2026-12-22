@@ -73,45 +73,77 @@ function StepList({ steps }) {
   );
 }
 
+function ArchitectureLayer({ title, description, root, paths }) {
+  return (
+    <div className={diagramNode}>
+      <strong className="block text-lg text-white">{title}</strong>
+      <p className="mt-1 text-sm">{description}</p>
+      <div className="mt-4 border-t border-theme-soft/20 pt-3 font-mono text-sm leading-6 [overflow-wrap:anywhere]">
+        <code className="font-semibold text-white">{root}</code>
+        <ul role="list">
+          {paths.map((path, index) => (
+            <li key={path} className="flex gap-2">
+              <span aria-hidden="true" className="text-theme-soft/60">
+                {index === paths.length - 1 ? "└─" : "├─"}
+              </span>
+              <code>{path}</code>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
 function ArchitectureDiagram({ images }) {
   return (
-    <figure className={`${themePanel} p-5 shadow-sm sm:p-6`}>
-      <figcaption className="mb-4 font-serif text-sm font-semibold text-theme-soft">
-        Architecture at a glance
+    <figure className={`${themePanel} mt-6 p-5 shadow-sm sm:p-6`}>
+      <figcaption className="mb-4 flex flex-wrap justify-between gap-x-4 gap-y-1 text-sm">
+        <strong>Architecture at a glance</strong>
+        <span className="text-theme-soft/75">Simplified repository structure</span>
       </figcaption>
-      <div className={diagramNode}>
-        <strong className="block text-lg text-white">Master Site</strong>
-        <span className="text-sm">
-          Shared templates, components and frontend assets
+      <div className="grid items-stretch gap-3 lg:grid-cols-[1fr_auto_1fr_auto_0.9fr]">
+        <ArchitectureLayer
+          title="Master Site"
+          description="Shared templates, components and frontend assets"
+          root="mastersite.cloud/"
+          paths={[
+            "_includes/",
+            "products/components/",
+            "basket/",
+            "checkout/",
+            "_integrations/",
+          ]}
+        />
+        <span aria-hidden="true" className="place-self-center lg:-rotate-90">
+          ↓
         </span>
-      </div>
-      <div className="py-2 text-center" aria-hidden="true">
-        ↓
-      </div>
-      <div className={diagramNode}>
-        <strong className="block text-lg text-white">
-          Configuration and theme layer
-        </strong>
-        <span className="text-sm">
-          Feature settings, language overrides and design tokens
+        <ArchitectureLayer
+          title="Configuration and theme layer"
+          description="Feature settings, language overrides and design tokens"
+          root="brand-domain/theme/"
+          paths={["_config/", "_includes/", "_css/scss/theme.scss", "tracking/"]}
+        />
+        <span aria-hidden="true" className="place-self-center lg:-rotate-90">
+          ↓
         </span>
-      </div>
-      <div className="py-2 text-center" aria-hidden="true">
-        ↓
-      </div>
-      <ul
-        aria-label="Storefronts using Master Site"
-        className="grid grid-cols-2 gap-2 text-center text-xs text-white sm:grid-cols-3"
-      >
-        {images.map(({ brand }) => (
-          <li
-            key={brand}
-            className="grid place-items-center rounded-md border border-theme-soft/25 px-2 py-2"
+        <div className={diagramNode}>
+          <strong className="block text-lg text-white">Brand storefronts</strong>
+          <ul
+            aria-label="Storefronts using Master Site"
+            className="mt-4 grid grid-cols-2 gap-2 text-center text-xs text-white sm:grid-cols-3 lg:grid-cols-2"
           >
-            {brand}
-          </li>
-        ))}
-      </ul>
+            {images.map(({ brand }) => (
+              <li
+                key={brand}
+                className="grid place-items-center rounded-md border border-theme-soft/25 px-2 py-2"
+              >
+                {brand}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </figure>
   );
 }
@@ -199,67 +231,21 @@ export default function MasterSiteCaseStudy({ study, children }) {
         <div className={split}>
           <div>
             <CaseStudySectionLabel sections={sections} id="architecture" />
-            <H2 className="mb-4 text-black! text-left!">
+            <H2 className="text-black! text-left!">
               Centralised templates. Independent brand themes.
             </H2>
-            <p className="leading-7">
-              I organised product listings, product pages, basket and checkout
-              in a central Smarty library. Smaller template includes handled
-              reusable features. Each site’s theme supplied its typography,
-              imagery and selected variants, including navigation quick links
-              and social footer content. For example, I could change the
-              checkout template for delivery choices once and keep each shop’s
-              own styling.
-            </p>
-            <div className="mt-6">
-              <ArchitectureDiagram images={study.images} />
-            </div>
           </div>
-          <figure className={`${themePanel} p-5 sm:p-6`}>
-            <figcaption className="font-serif text-sm leading-6 text-theme-soft/75">
-              <span aria-hidden="true"># </span>Simplified repository structure
-            </figcaption>
-            <ul role="list" className="space-y-6 font-serif text-sm leading-6">
-              {[
-                [
-                  "mastersite.cloud/",
-                  [
-                    "_includes/",
-                    "products/components/",
-                    "basket/",
-                    "checkout/",
-                    "_integrations/",
-                  ],
-                ],
-                [
-                  "brand-domain/theme/",
-                  [
-                    "_config/",
-                    "_includes/",
-                    "_css/scss/theme.scss",
-                    "tracking/",
-                  ],
-                ],
-              ].map(([root, paths]) => (
-                <li key={root}>
-                  <code className="font-serif">{root}</code>
-                  <ul role="list">
-                    {paths.map((path, index) => (
-                      <li key={path} className="flex gap-2">
-                        <span aria-hidden="true" className="font-mono">
-                          {index === paths.length - 1 ? "└─" : "├─"}
-                        </span>
-                        <code className="min-w-0 font-serif [overflow-wrap:anywhere]">
-                          {path}
-                        </code>
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ul>
-          </figure>
+          <p className="leading-7">
+            I organised product listings, product pages, basket and checkout
+            in a central Smarty library. Smaller template includes handled
+            reusable features. Each site’s theme supplied its typography,
+            imagery and selected variants, including navigation quick links
+            and social footer content. For example, I could change the
+            checkout template for delivery choices once and keep each shop’s
+            own styling.
+          </p>
         </div>
+        <ArchitectureDiagram images={study.images} />
       </Section>
 
       <Section id="configuration" className={sectionClass}>
