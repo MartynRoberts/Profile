@@ -12,10 +12,11 @@ const sections = [
     id: "overview",
     link: "Overview",
     alias: "problem",
-    title: "A starting point for small-business websites",
+    title: "Faster to build, easier to keep up to date",
     paragraphs: [
-      "A contractor and a café might need very different homepages, but both need a simple way to keep their contact details and opening hours up to date.",
-      "I built this framework to spend less time repeating setup tasks and more time on what makes each business different. Merebank Civil Works, a fictional contractor based in Salford, gave me a way to test it with a range of services and completed projects.",
+      "I built this framework to give me a head start on each new website. I choose the pages the client needs and the framework automatically creates editable WordPress drafts from reusable layouts. That gives me more time to tailor the design and content to the client’s business.",
+      "Clients can manage their contact details and opening hours in one place in WordPress. If they change their Saturday opening hours, for example, the new times appear on both the Contact page and the site footer. There’s no need to update each separately.",
+      "I built a demo site for Merebank Civil Works, a fictional contractor in Salford, to show how this works in practice.",
     ],
   },
   {
