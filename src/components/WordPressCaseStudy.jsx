@@ -313,7 +313,8 @@ export default function WordPressCaseStudy({ study, children }) {
                   hours, then switch to the public site to see your changes.
                 </p>
                 <p>
-                  Your copy lasts 30 minutes. Reloading starts a fresh session.
+                  Your copy of the site lasts 30 minutes. Reloading starts a
+                  fresh session.
                 </p>
                 <ExternalLink href={study.live} className="inline-block">
                   Launch demo
