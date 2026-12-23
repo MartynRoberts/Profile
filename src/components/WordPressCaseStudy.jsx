@@ -28,10 +28,11 @@ const sections = [
   {
     id: "site-generation",
     link: "Site generation",
-    title: "From client brief to draft pages",
+    title: "A quick setup process lets me focus on customisation",
     paragraphs: [
-      "I describe the pages, colours and optional features for each site in a JSON file. The setup script checks the configuration for issues such as insufficient colour contrast before creating draft pages.",
-      "I can run the script again to add a feature without overwriting the client’s existing edits.",
+      "Once I’ve agreed the site requirements with the client, I list the pages, brand colours and optional features in a JSON file.",
+      "When I run the setup script, it checks those settings for issues such as poor colour contrast. It then matches each page in the list to a reusable layout I built with WordPress blocks and saves it as an editable draft.",
+      "For example, the Services layout includes an introduction, three service cards and a contact banner. I replace the placeholder text with the client’s content before publishing. If I run the script again to add another page, it leaves existing edits intact.",
     ],
   },
   {
@@ -103,10 +104,10 @@ const labels = sections.map(({ id, link, label }) => [id, label ?? link]);
 const panel = "rounded-xl border border-slate-200 bg-white p-5 sm:p-6";
 const grid = "mt-8 grid gap-5 md:grid-cols-2";
 const stages = [
-  ["Client brief", null, "brief"],
-  ["JSON settings", null, "settings"],
-  ["Validation", null, "validation"],
-  ["Draft pages", null, "layers"],
+  ["Agree requirements", null, "brief"],
+  ["Write JSON settings", null, "settings"],
+  ["Validate settings", null, "validation"],
+  ["Create WordPress drafts", null, "layers"],
 ];
 
 const features = [
