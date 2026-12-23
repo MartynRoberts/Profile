@@ -23,8 +23,10 @@ const sections = [
     id: "architecture",
     link: "Architecture",
     alias: "starting-point",
-    title: "Separating design from business data",
-    paragraphs: [],
+    title: "What happens when a client wants a redesign?",
+    paragraphs: [
+      "I built a block theme for the page templates and styles, and a companion plugin to manage business details. That means I can replace the entire theme without asking the client to re-enter their details.",
+    ],
   },
   {
     id: "site-generation",
@@ -258,19 +260,20 @@ function Architecture() {
   return (
     <div className={grid}>
       <div className={panel}>
-        <h3>Client Starter · Block theme</h3>
+        <h3>What changes with the theme?</h3>
         <p>
-          Templates and block patterns provide reusable page layouts. I use
-          WordPress’s <code>theme.json</code> settings to define each site’s
-          colours, typography and spacing.
+          The new theme controls the layout, typography and colours. I can also
+          reuse the block theme on projects that don’t need the plugin. An automated
+          check loads the homepage with just the theme installed.
         </p>
       </div>
       <div className={panel}>
-        <h3>SME Core · Companion plugin</h3>
+        <h3>What carries over?</h3>
         <p>
-          The plugin stores business information, including locations and
-          opening hours. Keeping this data separate from the theme means it
-          remains available if the site’s design changes.
+          I can add the plugin’s business details block to the new layout wherever
+          it’s needed. To verify that the data survives a redesign, an automated
+          test switches to WordPress’s Twenty Twenty-Five theme and checks that
+          the plugin can still retrieve the saved business name and email address.
         </p>
       </div>
     </div>
